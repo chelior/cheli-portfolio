@@ -4,8 +4,11 @@ import { ArrowLeft, Rocket, TrendingUp, LifeBuoy } from "lucide-react";
 import { Link } from "react-router-dom";
 import ZoomableImage from "@/components/portfolio/ZoomableImage";
 import ImageLightbox from "@/components/portfolio/ImageLightbox";
-import BeforeAfterSlider from "@/components/portfolio/BeforeAfterSlider";
 import PrototypeSection from "@/components/portfolio/PrototypeSection";
+import SectionHeader from "@/components/portfolio/SectionHeader";
+import StatementBanner from "@/components/portfolio/StatementBanner";
+import BeforeAfterBlock from "@/components/portfolio/BeforeAfterBlock";
+import TakeawayGrid from "@/components/portfolio/TakeawayGrid";
 import DevHubPrototype from "@/components/portfolio/DevHubPrototype";
 import ContactModal from "@/components/portfolio/ContactModal";
 import MoreProjects from "@/components/portfolio/MoreProjects";
@@ -209,9 +212,7 @@ export default function CaseStudyDevHub() {
           {/* Same layout as User Creation: text left, 2×2 screens right (shared cs-split grid) */}
           <div className="cs-split items-center">
             <motion.div>
-              <h2 className="font-heading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.2] tracking-[-0.02em] mt-0 mb-6">
-                The Starting Point: The Legacy Tool
-              </h2>
+              <SectionHeader as="h2" size="feature" title="The Starting Point: The Legacy Tool" className="mb-6" />
               <div className="space-y-4 max-w-xl">
                 <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
                   Tipalti’s legacy DevHub was originally built for a simple "single-app, single-user" model.
@@ -263,16 +264,11 @@ export default function CaseStudyDevHub() {
       </section>
 
       {/* ── The Problem: pure editorial, no cards ── */}
-      <section className="w-full my-0 py-16 md:py-24">
+      <section className="w-full py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
-              <span className="font-label text-[11px] tracking-widest uppercase block mb-5 text-[#F8FAFC]/45">
-                The Problem
-              </span>
-              <h3 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.02em] mb-7">
-                Scaling Beyond Single-Developer Limits
-              </h3>
+              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Scaling Beyond Single-Developer Limits" className="mb-7" />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed">
                 As enterprise engineering teams grew, the single-user architecture created immediate operational bottlenecks across environments.
               </p>
@@ -311,32 +307,19 @@ export default function CaseStudyDevHub() {
       </section>
 
       {/* ── The Challenge — Top Hero (solid DevHub pink) ── */}
-      <section className="w-full my-0 py-20 md:py-28 min-h-[50vh] flex flex-col justify-center bg-[#FF4E7E]" style={{ backgroundColor: "#FF4E7E" }}>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div>
-            <h2 className="font-subheading text-white text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
-              The Challenge
-            </h2>
-            <p className="font-label text-xs text-white/80 mb-12 block">
-              A Rigid, Legacy Single-App & Single-User Tool
-            </p>
-          </motion.div>
-          <motion.div className="w-full max-w-full mb-0">
-            <p className="font-sans text-2xl sm:text-3xl md:text-4xl font-medium text-white tracking-tight leading-snug w-full max-w-full mb-0">
-              How might we evolve a rigid single-app, single-user tool into a scalable, multi-tenant<br className="hidden md:block" />developer portal without missing our tight MVP deadline?
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <StatementBanner
+        bg="#FF4E7E"
+        kicker="A Rigid, Legacy Single-App & Single-User Tool"
+        statement={
+          <>How might we evolve a rigid single-app, single-user tool into a scalable, multi-tenant<br className="hidden md:block" />developer portal without missing our tight MVP deadline?</>
+        }
+      />
       {/* ── Research & Business ROI ── */}
       <section className="w-full py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-center mb-0">
             <motion.div>
-              {/* Heading sits directly above the text, same 24px gap as the other sections */}
-              <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-6">
-                Research & Business ROI
-              </h2>
+              <SectionHeader title="Research & Business ROI" className="mb-6" />
               <div className="space-y-6 max-w-[450px]">
                 {[
                   {
@@ -355,9 +338,9 @@ export default function CaseStudyDevHub() {
                       </span>
                     </div>
                     <div>
-                      <h4 className="font-heading text-[#94A3B8] text-base mb-1">
+                      <h3 className="font-heading text-[#94A3B8] text-base mb-1">
                         {item.label}
-                      </h4>
+                      </h3>
                       <p className="font-body text-[#94A3B8] text-sm leading-relaxed">
                         {item.body}
                       </p>
@@ -384,16 +367,10 @@ export default function CaseStudyDevHub() {
       {/* ── Key Solutions & Features — rich alternating with mockups like Sdarim ── */}
       <section className="py-14 md:py-20 bg-[#090D16]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#F1F5F9] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Key Solutions & Features
-            </h2>
-          </motion.div>
-          <motion.p className="font-body text-[#94A3B8] text-[16px] leading-relaxed max-w-[640px] mb-16 md:mb-20">
-            I built the new developer portal around three solutions, each
-            addressing a bottleneck from the legacy system and preparing it for
-            future scale.
-          </motion.p>
+          <SectionHeader
+            title="Key Solutions & Features"
+            subtitle="I built the new developer portal around three solutions, each addressing a bottleneck from the legacy system and preparing it for future scale."
+          />
 
           <div className="space-y-20 md:space-y-28">
             {SOLUTIONS.map((sol, i) => (
@@ -482,15 +459,10 @@ export default function CaseStudyDevHub() {
       <ImageLightbox src={lightbox?.src} alt={lightbox?.alt || ""} isOpen={!!lightbox} onClose={() => setLightbox(null)} />
 
       {/* ── Detailed Design: 3-column component craft showcase ── */}
-      <section className="w-full py-16 md:py-24">
+      <section className="w-full py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div>
-            <span className="font-label text-[11px] tracking-widest uppercase block mb-5 text-[#F8FAFC]/45">
-              Component Craft &amp; Edge Cases
-            </span>
-            <h3 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.02em] mb-5">
-              Detailed Design
-            </h3>
+            <SectionHeader as="h3" size="feature" eyebrow="Component Craft & Edge Cases" title="Detailed Design" className="mb-5" />
             <p className="font-body text-[#94A3B8] text-base leading-relaxed max-w-[720px]">
               Precision at the component level: balancing enterprise data density with developer clarity.
             </p>
@@ -574,54 +546,13 @@ export default function CaseStudyDevHub() {
       </PrototypeSection>
 
       {/* ── Before & After ── */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-heading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Before & After
-            </h2>
-            <span className="font-label text-xs text-[#F8FAFC]/50 mt-2 block">
-              Drag to compare before and after
-            </span>
-          </motion.div>
-          <motion.div>
-            <BeforeAfterSlider
-              beforeImage={{ src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "Before — Legacy DevHub portal" }}
-              afterImage={{ src: "images/devhub/devhub.after.mockup.svg", alt: "After — Modern DevHub" }}
-            />
-          </motion.div>
-        </div>
-      </section>
+      <BeforeAfterBlock
+        beforeImage={{ src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "Before — Legacy DevHub portal" }}
+        afterImage={{ src: "images/devhub/devhub.after.mockup.svg", alt: "After — Modern DevHub" }}
+      />
 
       {/* ── Key Takeaways ── */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="flex items-center gap-6 mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Key Takeaways
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {TAKEAWAYS.map((item, i) => (
-              <motion.div
-                key={i}
-                className="group"
-              >
-                <div className="w-10 h-10 rounded-full border border-white/[0.08] group-hover:border-[#FF4E7E] group-hover:bg-[#FF4E7E]/10 flex items-center justify-center mb-5 transition-all duration-300 text-[#F8FAFC]/60 group-hover:text-[#FF4E7E]">
-                  {item.icon}
-                </div>
-                <h3 className="font-heading text-[#E2E8F0] text-[22px] leading-[1.3] tracking-[-0.02em] mb-3 transition-colors duration-300 group-hover:text-[#FF4E7E]">
-                  {item.title}
-                </h3>
-                <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  {item.body}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TakeawayGrid items={TAKEAWAYS} accent="#FF4E7E" />
 
       <MoreProjects currentSlug="/case-study/dev-hub" />
 

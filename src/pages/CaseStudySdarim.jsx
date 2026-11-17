@@ -4,11 +4,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Type, Split, Columns, Palette, Lightbulb, Scale, ExternalLink, Search, Compass, Layers, Layout, Rocket, CheckCircle, PlayCircle, Play, Workflow, GitFork, Route, LayoutTemplate, LayoutDashboard, Maximize2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ImageLightbox from "@/components/portfolio/ImageLightbox";
-import BeforeAfterSlider from "@/components/portfolio/BeforeAfterSlider";
 import ContactModal from "@/components/portfolio/ContactModal";
 import MoreProjects from "@/components/portfolio/MoreProjects";
 import SiteFooter from "@/components/portfolio/SiteFooter";
 import AnimatedCounter from "@/components/portfolio/AnimatedCounter";
+import SectionHeader from "@/components/portfolio/SectionHeader";
+import StatementBanner from "@/components/portfolio/StatementBanner";
+import BeforeAfterBlock from "@/components/portfolio/BeforeAfterBlock";
+import TakeawayGrid from "@/components/portfolio/TakeawayGrid";
 
 
 const CHALLENGES = [
@@ -316,20 +319,15 @@ export default function CaseStudySdarim() {
       {/* ── How It Started — narrative legacy-state block ── */}
       <section className="py-14 md:py-20 overflow-hidden" style={{ boxSizing: "border-box" }}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 overflow-hidden">
-          <motion.div className="mb-12 relative z-10">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              How It Started
-            </h2>
-            <span className="font-label text-xs text-[#F8FAFC]/50 mt-2 block">
-              The original system before the redesign
-            </span>
-          </motion.div>
+          <SectionHeader
+            title="How It Started"
+            subtitle="The original system before the redesign"
+            className="relative z-10"
+          />
 
           <motion.div className="cs-split items-center">
             <div>
-              <h3 className="font-heading text-[#E2E8F0] text-[26px] md:text-[30px] leading-[1.25] tracking-[-0.02em] mb-5">
-                The Legacy State: 4 Years of Organic Tech Debt
-              </h3>
+              <SectionHeader as="h3" size="feature" title="The Legacy State: 4 Years of Organic Tech Debt" className="mb-5" />
               <p className="font-body text-[#94A3B8] text-base leading-[1.75]">
                 Built without dedicated design for four years, features were just added as they came. The result was a messy dashboard with cluttered charts and confusing tables that overwhelmed admins.
               </p>
@@ -347,16 +345,11 @@ export default function CaseStudySdarim() {
       </section>
 
       {/* ── The Problem: pure editorial, no cards ── */}
-      <section className="w-full my-0 py-16 md:py-24">
+      <section className="w-full py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
-              <span className="font-label text-[11px] tracking-widest uppercase block mb-5 text-[#F8FAFC]/45">
-                The Problem
-              </span>
-              <h3 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.02em] mb-7">
-                Bridging the Gap for Non-Technical Educators
-              </h3>
+              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Bridging the Gap for Non-Technical Educators" className="mb-7" />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed">
                 The primary users are not digital natives; they are school administrators and educators managing hundreds of Avrechim. They did not need a complex analytics dashboard. They needed clear, dependable answers to daily operational tasks.
               </p>
@@ -395,32 +388,16 @@ export default function CaseStudySdarim() {
       </section>
 
       {/* ── The Challenge — Top Hero (solid Sdarim blue) ── */}
-      <section className="w-full my-0 py-20 md:py-28 min-h-[50vh] flex flex-col justify-center bg-[#0077FF]" style={{ backgroundColor: "#0077FF" }}>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div>
-            <h2 className="font-subheading text-white text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
-              The Challenge
-            </h2>
-            <p className="font-label text-xs text-white/80 mb-12 block">
-              Feature Bloat, Hidden Features, Rigid Flows
-            </p>
-          </motion.div>
-          <motion.div className="w-full max-w-full mb-0">
-            <p className="font-sans text-2xl sm:text-3xl md:text-4xl font-medium text-white tracking-tight leading-snug w-full max-w-full mb-0">
-              How might we make a complex admin system intuitive for non-technical users?
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <StatementBanner
+        bg="#0077FF"
+        kicker="Feature Bloat, Hidden Features, Rigid Flows"
+        statement="How might we make a complex admin system intuitive for non-technical users?"
+      />
 
       {/* ── Design Process — Alternating Timeline ── */}
       <section className="py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Design Process
-            </h2>
-          </motion.div>
+          <SectionHeader title="Design Process" className="mb-12" />
 
           <div className="relative max-w-[900px] mx-auto">
             {/* Continuous center spine — bold vertical behind nodes */}
@@ -486,9 +463,9 @@ export default function CaseStudySdarim() {
                         >
                           {phase.num}
                         </span>
-                        <h4 className="font-heading text-[#94A3B8] text-[16px] leading-[1.3]">
+                        <h3 className="font-heading text-[#94A3B8] text-[16px] leading-[1.3]">
                           {phase.title}
-                        </h4>
+                        </h3>
                         <p className="font-body text-[#94A3B8] text-[13px] leading-[1.6] mt-2">{phase.desc}</p>
                       </motion.div>
                     </div>
@@ -529,11 +506,7 @@ export default function CaseStudySdarim() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <div>
-              <motion.div>
-                <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-                  Research & Discovery
-                </h2>
-              </motion.div>
+              <SectionHeader title="Research & Discovery" />
 
               <div className="space-y-6 max-w-[450px] mt-8">
             {RESEARCH.map((item, i) => (
@@ -547,9 +520,9 @@ export default function CaseStudySdarim() {
                   </span>
                 </div>
                 <div>
-                  <h4 className="font-heading text-[#94A3B8] text-base mb-2 leading-[1.4]">
+                  <h3 className="font-heading text-[#94A3B8] text-base mb-2 leading-[1.4]">
                     {item.label}
-                  </h4>
+                  </h3>
                   <p className="font-body text-[#94A3B8] text-sm leading-[1.7] mt-1">
                     {item.body}
                   </p>
@@ -766,14 +739,7 @@ export default function CaseStudySdarim() {
       <section className="py-14 md:py-20">
         <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div className="flex items-start justify-between gap-6 mb-12">
-            <div>
-              <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
-                Old System Mapping
-              </h2>
-              <span className="font-label text-xs text-[#F8FAFC]/50 block">
-                Legacy information architecture, full system site map
-              </span>
-            </div>
+            <SectionHeader title="Old System Mapping" subtitle="Legacy information architecture, full system site map" className="mb-0" />
             {/* Reused expand button — identical to WizardStepsMockup image preview expand */}
             <button
               onClick={() => setSurveyLightbox({ src: "images/sdarim/old system mapping2.svg", alt: "Old System Mapping" })}
@@ -803,11 +769,7 @@ export default function CaseStudySdarim() {
       {/* ── Key Solutions & Design Decisions ── */}
       <section className="py-14 md:py-20 bg-[#111827] border-y border-white/[0.06]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Key Solutions & Design Decisions
-            </h2>
-          </motion.div>
+          <SectionHeader title="Key Solutions & Design Decisions" className="mb-12" />
 
           <motion.div className="mb-16 md:mb-20">
             <div className="inline-flex items-center gap-2 bg-[#111827] rounded-full px-4 py-2 border border-white/[0.08]">
@@ -969,10 +931,8 @@ export default function CaseStudySdarim() {
       {/* ── Visual Architecture ── */}
       <section className="py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-10">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-6">
-              Clarity Over Decoration
-            </h2>
+          <div className="mb-10">
+            <SectionHeader title="Clarity Over Decoration" className="mb-6" />
             {/* Both paragraphs stacked in the left column of the shared grid */}
             <div className="cs-split">
               <div className="space-y-4">
@@ -984,7 +944,7 @@ export default function CaseStudySdarim() {
               </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Primary screen — full-width anchor */}
           <motion.div className="mt-14 md:mt-16">
@@ -1150,55 +1110,13 @@ export default function CaseStudySdarim() {
       </section>
 
       {/* ── Before & After ── */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Before & After
-            </h2>
-            <span className="font-label text-xs text-[#F8FAFC]/50 mt-2 block">
-              Drag to compare before and after
-            </span>
-          </motion.div>
-
-          <motion.div>
-            <BeforeAfterSlider
-              beforeImage={{ src: "images/sdarim/771c2c716_Oldsystem-HomePage.png", alt: "Before — Old System Home Page" }}
-              afterImage={{ src: "images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After — Redesigned Home Page" }}
-            />
-          </motion.div>
-        </div>
-      </section>
+      <BeforeAfterBlock
+        beforeImage={{ src: "images/sdarim/771c2c716_Oldsystem-HomePage.png", alt: "Before — Old System Home Page" }}
+        afterImage={{ src: "images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After — Redesigned Home Page" }}
+      />
 
       {/* ── Key Takeaways ── */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Key Takeaways
-            </h2>
-          </motion.div>
-
-          <div className="cs-split">
-            {TAKEAWAYS.map((item, i) => (
-              <motion.div
-                key={i}
-                className="group"
-              >
-                <div className="w-10 h-10 rounded-full border border-white/[0.08] group-hover:border-[#0077FF] group-hover:bg-[#0077FF]/10 flex items-center justify-center mb-5 transition-all duration-300 text-[#F8FAFC]/60 group-hover:text-[#0077FF]">
-                  {item.icon}
-                </div>
-                <h3 className="font-subheading text-[#E2E8F0] text-[24px] leading-[1.3] tracking-[-0.02em] mb-3 transition-colors duration-300 group-hover:text-[#0077FF]">
-                  {item.title}
-                </h3>
-                <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  {item.body}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TakeawayGrid items={TAKEAWAYS} accent="#0077FF" />
 
       <MoreProjects currentSlug="/case-study/sdarim" />
 

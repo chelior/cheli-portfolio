@@ -1,15 +1,19 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ChevronDown, Users, LayoutGrid, Eye, Check, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, Users, LayoutGrid, Eye, Check } from "lucide-react";
 import ddUserPlusUrl from "@/assets/dd-menu/user-round-plus.svg";
 import { Link } from "react-router-dom";
 import StartingPointSection from "@/components/portfolio/StartingPointSection";
 import ImageLightbox from "@/components/portfolio/ImageLightbox";
-import BeforeAfterSlider from "@/components/portfolio/BeforeAfterSlider";
 import UserCreationPrototype from "@/components/portfolio/UserCreationPrototype";
 import ContactModal from "@/components/portfolio/ContactModal";
 import MoreProjects from "@/components/portfolio/MoreProjects";
 import SiteFooter from "@/components/portfolio/SiteFooter";
+import SectionHeader from "@/components/portfolio/SectionHeader";
+import StatementBanner from "@/components/portfolio/StatementBanner";
+import BeforeAfterBlock from "@/components/portfolio/BeforeAfterBlock";
+import TakeawayGrid from "@/components/portfolio/TakeawayGrid";
+import PrototypeSection from "@/components/portfolio/PrototypeSection";
 
 const STARTING_POINT_IMAGES = [
   { src: "images/user-creation/starting point/1.svg", alt: "Step 1 — Profile" },
@@ -234,7 +238,6 @@ export default function CaseStudyUserCreation() {
   const [startingLightbox, setStartingLightbox] = useState(null);
   const [solutionsLightbox, setSolutionsLightbox] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
-  const [prototypeFullscreen, setPrototypeFullscreen] = useState(false);
 
   const spreadRef = useRef(null);
   const spreadInView = useInView(spreadRef, { once: true, amount: 0.3 });
@@ -375,9 +378,7 @@ export default function CaseStudyUserCreation() {
               vertical line as every other section's right column. */}
           <div className="cs-split items-center">
               <div>
-                <h2 className="font-heading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.2] tracking-[-0.02em] mt-0 mb-6">
-                  The Starting Point: The Road to V1
-                </h2>
+                <SectionHeader as="h2" size="feature" title="The Starting Point: The Road to V1" className="mb-6" />
                 <ul className="space-y-5 max-w-xl">
                   {[
                     {
@@ -447,12 +448,7 @@ export default function CaseStudyUserCreation() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
-              <span className="font-label text-[11px] tracking-widest uppercase block mb-5 text-[#F8FAFC]/45">
-                The Problem
-              </span>
-              <h3 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.02em] mb-7">
-                A Slow Flow for a Simple Task
-              </h3>
+              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="A Slow Flow for a Simple Task" className="mb-7" />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed">
                 Adding a user should take under a minute. Instead, admins faced a 4-step wizard with disabled screens, long checklists, and empty steps, driving high drop-offs.
               </p>
@@ -491,30 +487,20 @@ export default function CaseStudyUserCreation() {
       </section>
 
       {/* ── 4. The Challenge — full-width orange banner: the "How might we" mission ── */}
-      <section className="w-full py-20 md:py-28 min-h-[50vh] flex flex-col justify-center" style={{ backgroundColor: "#F17E63" }}>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div>
-            <p className="font-heading text-white/80 text-[22px] md:text-[24px] tracking-[-0.02em] mt-0 mb-6">
-              The Challenge
-            </p>
-            <p className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-medium text-white tracking-tight leading-[1.15] max-w-[1100px] text-balance">
-              How might we simplify a complex <span className="whitespace-nowrap">4-step</span> wizard into a seamless user flow?
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <StatementBanner
+        bg="#F17E63"
+        statement={
+          <>How might we simplify a complex <span className="whitespace-nowrap">4-step</span> wizard into a seamless user flow?</>
+        }
+      />
 
       {/* ── 4. Design Explorations & Trade-offs ── */}
       <section className="w-full py-14 md:py-20 overflow-x-clip">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div>
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
-              Design Explorations & Trade-offs
-            </h2>
-            <p className="font-body text-[#94A3B8] text-[16px] leading-relaxed mb-12 md:mb-16">
-              I evaluated 3 structural patterns for platform consistency, cognitive load, and edge cases.
-            </p>
-          </motion.div>
+          <SectionHeader
+            title="Design Explorations & Trade-offs"
+            subtitle="I evaluated 3 structural patterns for platform consistency, cognitive load, and edge cases."
+          />
 
           <div ref={spreadRef} className="grid md:grid-cols-3 gap-8 md:gap-6 mb-0 items-stretch pr-5 md:pr-0">
             {ITERATIONS.map((iter, i) => {
@@ -643,14 +629,10 @@ export default function CaseStudyUserCreation() {
       {/* ── 5. Key Solutions ── */}
       <section className="w-full py-14 md:py-20 bg-[#0F172A] border-y border-white/[0.06]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div>
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
-              Key Solutions & Features
-            </h2>
-            <p className="font-body text-[#94A3B8] text-[16px] leading-relaxed max-w-[640px] mb-12 md:mb-16">
-              How the redesigned flow solved the core problems
-            </p>
-          </motion.div>
+          <SectionHeader
+            title="Key Solutions & Features"
+            subtitle="How the redesigned flow solved the core problems"
+          />
 
           <div className="space-y-20 md:space-y-28">
             {USER_CREATION_SOLUTIONS.map((sol, i) => (
@@ -678,7 +660,7 @@ export default function CaseStudyUserCreation() {
                       <div className="relative">
                         <div className="grid grid-cols-2 gap-3 md:gap-4">
                           <div className="bg-white/[0.03] backdrop-blur-sm border border-white/[0.07] rounded-2xl p-4">
-                            <p className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] font-semibold mb-2">
+                            <p className="text-[11px] font-label uppercase tracking-wider text-[#64748B] font-semibold mb-2">
                               BEFORE (PAIN)
                             </p>
                             <p className="text-sm text-[#94A3B8] leading-relaxed">
@@ -686,7 +668,7 @@ export default function CaseStudyUserCreation() {
                             </p>
                           </div>
                           <div className="bg-[#F17E63]/10 backdrop-blur-sm border border-[#F17E63]/20 rounded-2xl p-4">
-                            <p className="text-[11px] font-mono uppercase tracking-wider text-[#F17E63] font-bold mb-2">
+                            <p className="text-[11px] font-label uppercase tracking-wider text-[#F17E63] font-bold mb-2">
                               AFTER (SOLUTION)
                             </p>
                             <p className="text-sm font-medium text-[#E2E8F0] leading-relaxed">
@@ -717,7 +699,7 @@ export default function CaseStudyUserCreation() {
                     <div className="relative">
                       <div className="grid grid-cols-2 gap-3 md:gap-4">
                         <div className="bg-white/[0.03] backdrop-blur-sm border border-white/[0.07] rounded-2xl p-4">
-                          <p className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] font-semibold mb-2">
+                          <p className="text-[11px] font-label uppercase tracking-wider text-[#64748B] font-semibold mb-2">
                             BEFORE (PAIN)
                           </p>
                           <p className="text-sm text-[#94A3B8] leading-relaxed">
@@ -725,7 +707,7 @@ export default function CaseStudyUserCreation() {
                           </p>
                         </div>
                         <div className="bg-[#F17E63]/10 backdrop-blur-sm border border-[#F17E63]/20 rounded-2xl p-4">
-                          <p className="text-[11px] font-mono uppercase tracking-wider text-[#F17E63] font-bold mb-2">
+                          <p className="text-[11px] font-label uppercase tracking-wider text-[#F17E63] font-bold mb-2">
                             AFTER (SOLUTION)
                           </p>
                           <p className="text-sm font-medium text-[#E2E8F0] leading-relaxed">
@@ -767,170 +749,50 @@ export default function CaseStudyUserCreation() {
       </section>
 
       {/* ── 6. Final Experience: narrative merged into the live prototype showcase ── */}
-      <section className="w-full py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="flex items-start justify-between gap-6">
-            <div>
-              <div className="flex flex-wrap items-center gap-3 mb-5">
-                <span className="font-label text-[11px] tracking-widest uppercase text-[#F8FAFC]/45">
-                  Final Experience
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/25 bg-[#3B82F6]/10 px-3 py-1">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3B82F6] opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.5)]" />
-                  </span>
-                  <span className="font-label text-[10px] tracking-widest uppercase text-blue-400">
-                    Live Prototype
-                  </span>
-                </span>
-              </div>
-              <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.02em] mb-6">
-                The Unified Flow: Designed for Speed and Certainty
-              </h2>
-            </div>
-          </motion.div>
-
-          <motion.p className="font-body text-[#94A3B8] text-base leading-[1.75] max-w-[760px] mb-5">
-            We combined the entire setup into one continuous screen instead of a rigid wizard. Complex settings only appear when relevant, cutting admin setup time down to 30 seconds.
-          </motion.p>
-
-          <motion.div className="max-w-[760px] mb-6">
-            <p className="font-heading text-[#F8FAFC] text-[22px] md:text-[26px] leading-tight tracking-[-0.02em] mb-2">
-              Try it yourself:
-            </p>
-            <p className="font-body text-sm text-[#94A3B8] leading-[2.1]">
-              This is a fully interactive prototype: click the{" "}
-              {/* Visual replica of the prototype's yellow "Add user" button */}
-              <span
-                aria-label="Add user button"
-                className="inline-flex items-center gap-1 h-7 px-3 mx-0.5 align-middle rounded-[4px] bg-[#FFBC00] text-[13px] text-[#021D2D] leading-none whitespace-nowrap"
-                style={{ fontFamily: "Lato, system-ui, sans-serif" }}
-              >
-                Add user <ChevronDown size={13} />
-              </span>{" "}
-              button in the toolbar, then select{" "}
-              {/* Visual replica of the dropdown's "Add users manually" menu item */}
-              <span
-                aria-label="Add users manually menu item"
-                className="inline-flex items-center gap-2 h-8 px-2.5 mx-0.5 align-middle rounded-[4px] bg-white border border-[#E1E7EA] shadow-[0px_1px_6px_rgba(0,0,0,0.1)] text-[14px] text-[#021D2D] leading-none whitespace-nowrap"
-                style={{ fontFamily: "Lato, system-ui, sans-serif" }}
-              >
-                <img src={ddUserPlusUrl} alt="" width={16} height={16} className="block w-4 h-4" />
-                Add users manually
-              </span>{" "}
-              to open the single-screen flow below.
-            </p>
-          </motion.div>
-
-          <motion.div className="flex justify-end mb-3">
-            <button
-              onClick={() => setPrototypeFullscreen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-label text-sm text-[#0A0F1D] shadow-sm hover:bg-white/85 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16]"
-              aria-label="Expand prototype to fullscreen"
+      <PrototypeSection
+        title="The Unified Flow: Designed for Speed and Certainty"
+        subtitle="We combined the entire setup into one continuous screen instead of a rigid wizard. Complex settings only appear when relevant, cutting admin setup time down to 30 seconds."
+        instructions={
+          <>
+            This is a fully interactive prototype: click the{" "}
+            {/* Visual replica of the prototype's yellow "Add user" button */}
+            <span
+              aria-label="Add user button"
+              className="inline-flex items-center gap-1 h-7 px-3 mx-0.5 align-middle rounded-[4px] bg-[#FFBC00] text-[13px] text-[#021D2D] leading-none whitespace-nowrap"
+              style={{ fontFamily: "Lato, system-ui, sans-serif" }}
             >
-              <Maximize2 size={16} />
-              Expand prototype
-            </button>
-          </motion.div>
-
-          <motion.div className="rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
-            <UserCreationPrototype />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Fullscreen modal — reuses ImageLightbox view (fixed inset-0 z-[100] bg-black/80) */}
-      <AnimatePresence>
-        {prototypeFullscreen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setPrototypeFullscreen(false)}
-            className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-2 md:p-4 lg:p-6"
-          >
-            <button
-              onClick={() => setPrototypeFullscreen(false)}
-              className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white/80 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              aria-label="Close"
+              Add user <ChevronDown size={13} />
+            </span>{" "}
+            button in the toolbar, then select{" "}
+            {/* Visual replica of the dropdown's "Add users manually" menu item */}
+            <span
+              aria-label="Add users manually menu item"
+              className="inline-flex items-center gap-2 h-8 px-2.5 mx-0.5 align-middle rounded-[4px] bg-white border border-[#E1E7EA] shadow-[0px_1px_6px_rgba(0,0,0,0.1)] text-[14px] text-[#021D2D] leading-none whitespace-nowrap"
+              style={{ fontFamily: "Lato, system-ui, sans-serif" }}
             >
-              <X size={22} />
-            </button>
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[1400px] max-h-[94vh] overflow-auto rounded-xl bg-white shadow-2xl"
-            >
-              <UserCreationPrototype />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <img src={ddUserPlusUrl} alt="" width={16} height={16} className="block w-4 h-4" />
+              Add users manually
+            </span>{" "}
+            to open the single-screen flow below.
+          </>
+        }
+        expandable
+      >
+        <UserCreationPrototype />
+      </PrototypeSection>
 
       {/* ── 7. Before & After ── */}
-      <section className="w-full py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div>
-            <h2 className="font-heading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
-              Before & After
-            </h2>
-            <p className="font-body text-[#94A3B8] text-[16px] leading-relaxed max-w-[640px] mb-12 md:mb-16">
-              Drag to compare before and after
-            </p>
-          </motion.div>
-          <motion.div className="mb-0">
-            <BeforeAfterSlider
-              beforeImage={{ src: "images/user-creation/0ea01fb79_AddnewuserTM4.png", alt: "Before — 4-Step Wizard user creation flow" }}
-              afterImage={{ src: "images/user-creation/202bc23cf_Addnewusercollapes.svg", alt: "After — single-screen dynamic modal" }}
-            />
-            <div className="max-w-[1024px] mx-auto grid md:grid-cols-2 gap-6 md:gap-8 mt-6">
-              <div className="flex items-start gap-2.5">
-                <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#94A3B8] shrink-0" />
-                <span className="font-body text-sm text-[#94A3B8] leading-relaxed">4 disconnected steps, high drop-offs, zero context.</span>
-              </div>
-              <div className="flex items-start justify-end gap-2.5">
-                <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                <span className="font-body text-sm text-[#94A3B8] leading-relaxed">A single unified modal with progressive disclosure.</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <BeforeAfterBlock
+        beforeImage={{ src: "images/user-creation/0ea01fb79_AddnewuserTM4.png", alt: "Before — 4-Step Wizard user creation flow" }}
+        afterImage={{ src: "images/user-creation/202bc23cf_Addnewusercollapes.svg", alt: "After — single-screen dynamic modal" }}
+        captions={{
+          before: "4 disconnected steps, high drop-offs, zero context.",
+          after: "A single unified modal with progressive disclosure.",
+        }}
+      />
 
       {/* ── Key Takeaways ── */}
-      <section className="w-full py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="flex items-center gap-6 mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0">
-              Key Takeaways
-            </h2>
-
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8 mb-0">
-            {TAKEAWAYS.map((item, i) => (
-              <motion.div
-                key={i}
-                className="group"
-              >
-                <div className="w-10 h-10 rounded-full border border-white/[0.08] group-hover:border-[#F17E63] group-hover:bg-[#F17E63]/10 flex items-center justify-center mb-5 transition-all duration-300 text-[#F8FAFC]/60 group-hover:text-[#F17E63]">
-                  {item.icon}
-                </div>
-                <h3 className="font-subheading text-[#E2E8F0] text-[24px] leading-[1.3] tracking-[-0.02em] mb-3 transition-colors duration-300 group-hover:text-[#F17E63]">
-                  {item.title}
-                </h3>
-                <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  {item.body}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TakeawayGrid items={TAKEAWAYS} accent="#F17E63" />
 
       <MoreProjects currentSlug="/case-study/user-creation" />
 

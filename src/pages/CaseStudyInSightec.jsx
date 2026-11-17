@@ -3,12 +3,14 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Split, TrendingDown, Layers, Compass, Users, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import CaseStudyHero from "@/components/portfolio/CaseStudyHero";
-import BeforeAfterSlider from "@/components/portfolio/BeforeAfterSlider";
 import StartingPointSection from "@/components/portfolio/StartingPointSection";
 import { CoreQuestionSpotlightDark } from "@/components/portfolio/CoreQuestionSpotlight";
 import ContactModal from "@/components/portfolio/ContactModal";
 import MoreProjects from "@/components/portfolio/MoreProjects";
 import SiteFooter from "@/components/portfolio/SiteFooter";
+import SectionHeader from "@/components/portfolio/SectionHeader";
+import BeforeAfterBlock from "@/components/portfolio/BeforeAfterBlock";
+import TakeawayGrid from "@/components/portfolio/TakeawayGrid";
 
 
 const CHALLENGES = [
@@ -131,36 +133,19 @@ export default function CaseStudyInSightec() {
       />
 
       {/* ── Before & After ── */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-heading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Before & After
-            </h2>
-            <span className="font-label text-xs text-[#F8FAFC]/50 mt-2 block">
-              Drag to compare before and after
-            </span>
-          </motion.div>
-          <motion.div>
-            <BeforeAfterSlider
-              beforeImage={{ src: "images/insightec/e970e184d_INSIGHTCHDESKTOPMOCKUP.png", alt: "Before — Legacy analytics dashboard" }}
-              afterImage={{ src: "images/insightec/05f6d6da5_insightechiphoneMOCKUP.png", alt: "After — Redesigned dual-audience dashboard" }}
-            />
-          </motion.div>
-        </div>
-      </section>
+      <BeforeAfterBlock
+        beforeImage={{ src: "images/insightec/e970e184d_INSIGHTCHDESKTOPMOCKUP.png", alt: "Before — Legacy analytics dashboard" }}
+        afterImage={{ src: "images/insightec/05f6d6da5_insightechiphoneMOCKUP.png", alt: "After — Redesigned dual-audience dashboard" }}
+      />
 
       {/* ── The Starting Point & The Problem ── */}
       <section className="py-14 md:py-20 bg-[#0A0F1D]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-heading text-white text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              The Starting Point & The Problem
-            </h2>
-            <span className="font-label text-xs text-white/70 mt-2 block">
-              Audience Mismatch, Hidden Revenue Leaks, Visual Clutter
-            </span>
-          </motion.div>
+          <SectionHeader
+            title="The Starting Point & The Problem"
+            subtitle="Audience Mismatch, Hidden Revenue Leaks, Visual Clutter"
+            color="text-white"
+          />
 
           <CoreQuestionSpotlightDark
             accent="#B47AFF"
@@ -178,9 +163,9 @@ export default function CaseStudyInSightec() {
                 key={i}
                 className="border-l-2 border-[#3B82F6]/40 pl-5"
               >
-                <h4 className="font-heading text-white text-base mb-2">
+                <h3 className="font-heading text-white text-base mb-2">
                   {challenge.title}
-                </h4>
+                </h3>
                 <p className="font-body text-white/75 text-sm leading-relaxed">
                   {challenge.body}
                 </p>
@@ -193,11 +178,7 @@ export default function CaseStudyInSightec() {
       {/* ── Research & Discovery ── */}
       <section className="py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Research & Discovery
-            </h2>
-          </motion.div>
+          <SectionHeader title="Research & Discovery" className="mb-12" />
 
           <div className="space-y-6 max-w-[450px]">
             {RESEARCH.map((item, i) => (
@@ -211,9 +192,9 @@ export default function CaseStudyInSightec() {
                   </span>
                 </div>
                 <div>
-                  <h4 className="font-heading text-[#94A3B8] text-base mb-1">
+                  <h3 className="font-heading text-[#94A3B8] text-base mb-1">
                     {item.label}
-                  </h4>
+                  </h3>
                   <p className="font-body text-[#94A3B8] text-sm leading-relaxed">
                     {item.body}
                   </p>
@@ -227,11 +208,7 @@ export default function CaseStudyInSightec() {
       {/* ── Key Solutions & Design Decisions ── */}
       <section className="py-14 md:py-20 bg-[#111827] border-y border-white/[0.06]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Key Solutions & Design Decisions
-            </h2>
-          </motion.div>
+          <SectionHeader title="Key Solutions & Design Decisions" className="mb-12" />
 
           <div className="cs-split">
             {SOLUTIONS.map((solution, i) => (
@@ -262,34 +239,7 @@ export default function CaseStudyInSightec() {
       />
 
       {/* ── Key Takeaways ── */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div className="mb-12">
-            <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em]">
-              Key Takeaways
-            </h2>
-          </motion.div>
-
-          <div className="cs-split">
-            {TAKEAWAYS.map((item, i) => (
-              <motion.div
-                key={i}
-                className="group"
-              >
-                <div className="w-10 h-10 rounded-full border border-white/[0.08] group-hover:border-[#B47AFF] group-hover:bg-[#B47AFF]/10 flex items-center justify-center mb-5 transition-all duration-300 text-[#F8FAFC]/60 group-hover:text-[#B47AFF]">
-                  {item.icon}
-                </div>
-                <h3 className="font-subheading text-[#E2E8F0] text-[24px] leading-[1.3] tracking-[-0.02em] mb-3 transition-colors duration-300 group-hover:text-[#B47AFF]">
-                  {item.title}
-                </h3>
-                <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  {item.body}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TakeawayGrid items={TAKEAWAYS} accent="#B47AFF" />
 
       <MoreProjects currentSlug="/case-study/insightec" />
 
