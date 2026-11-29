@@ -926,7 +926,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
       </section>
       </div>
 
-      <MoreProjects currentSlug="/case-study/user-creation-double-diamond" />
+      <MoreProjects currentSlug="/case-study/user-creation" />
 
       <SiteFooter />
 

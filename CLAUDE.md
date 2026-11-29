@@ -1,7 +1,7 @@
 # Design System Rules
 
 This is a Vite + React + Tailwind portfolio site (dark theme, `#090D16` canvas).
-**User Creation** (`src/pages/CaseStudyUserCreation.jsx`) is the visual reference
+**User Creation** (`src/pages/CaseStudyUserCreationDoubleDiamond.jsx`) is the visual reference
 for spacing and typography — when in doubt, match it. These rules exist so
 every page (homepage + 4 case studies) stays visually consistent. Read this
 before touching layout, typography, spacing, or adding a new section.
