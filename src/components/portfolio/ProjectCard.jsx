@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
 // Refined dark elevated surface — soft muted slate, subtle border, no harsh white
 const CARD_OUTER = "relative overflow-hidden rounded-[20px] border border-white/[0.08] transition-colors duration-300 ease-in-out aspect-[4/3] flex items-center justify-center p-6 md:p-8 lg:p-10 bg-[#161B26]";
@@ -28,14 +29,37 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
     <motion.article
       animate={{ opacity: dimmed ? 0.3 : 1 }}
       transition={{ duration: 0.3 }}
-      className="group relative h-full flex flex-col transition-opacity duration-300"
+      style={{ "--accent": accent }}
+      className="group relative transition-opacity duration-300"
     >
       <button
         onClick={handleClick}
         onMouseEnter={() => !isWip && setIsHovered(true)}
         onMouseLeave={() => !isWip && setIsHovered(false)}
-        className={`w-full h-full flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 rounded-lg ${isWip ? "cursor-default" : ""}`}
+        className={`cs-split items-center w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 rounded-lg ${isWip ? "cursor-default" : ""}`}
       >
+        {/* Text — title, meta, short impact line, CTA */}
+        <div>
+          <p className="font-label text-[11px] md:text-xs text-[#94A3B8] tracking-widest uppercase mb-4">
+            {project.category}
+            {project.year ? ` · ${project.year}` : ""}
+          </p>
+          <h3 className="font-heading text-[#F8FAFC] text-[26px] md:text-[32px] lg:text-[36px] tracking-[-0.02em] leading-[1.15] mb-4 transition-colors duration-300 group-hover:text-[var(--accent)]">
+            {project.title}
+          </h3>
+          {project.impact && (
+            <p className="font-body text-[#94A3B8] text-base leading-[1.7] max-w-[480px] mb-6">
+              {project.impact}
+            </p>
+          )}
+          {!isWip && (
+            <span className="inline-flex items-center gap-1.5 font-label text-xs uppercase tracking-wide text-[#F8FAFC]/70 transition-colors duration-300 group-hover:text-[var(--accent)]">
+              View Case Study
+              <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          )}
+        </div>
+
         {/* Image container — mockup stays 100% visible, no overlay; background tints edge-to-edge */}
         <div
           className={`${CARD_OUTER} ${showAccent ? "border-white/[0.12] shadow-[0_0_28px_rgba(59,130,246,0.18),0_16px_40px_rgba(0,0,0,0.5)] -translate-y-1" : "shadow-[0_8px_24px_rgba(0,0,0,0.35)]"} transition-colors duration-300 ease-in-out`}
@@ -110,26 +134,6 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
               </span>
               <span className="font-label text-[11px] text-white/70 uppercase tracking-wide">Coming soon</span>
             </div>
-          )}
-          {/* Title — always visible inside the card, header-style type */}
-          {!isWip && (
-            <div className="absolute inset-x-0 bottom-0 z-10 p-5 md:p-6 bg-gradient-to-t from-black/95 via-black/80 to-black/50">
-              <p className="font-subheading text-white text-[17px] md:text-[19px] lg:text-[21px] leading-[1.25] tracking-[-0.02em]">
-                {project.title}
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* Meta — muted gray headers as requested */}
-        <div className="mt-4 min-h-[20px] flex items-start justify-between gap-4 w-full">
-          <p className="font-label text-[11px] md:text-xs text-[#94A3B8] tracking-wide uppercase flex-1 min-w-0">
-            {project.category}
-          </p>
-          {!isWip && (
-            <span className="font-label text-xs font-normal text-[#94A3B8] shrink-0 text-right">
-              {project.year}
-            </span>
           )}
         </div>
       </button>

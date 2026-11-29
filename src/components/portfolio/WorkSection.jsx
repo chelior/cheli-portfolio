@@ -15,9 +15,9 @@ export default function WorkSection({ projects, onOpenProject }) {
           </h2>
         </motion.div>
 
-        {/* Project grid — 2 per row (2 rows), compact so all 4 visible together — spotlight hover */}
+        {/* Project grid — one per row, full-width showcase — spotlight hover */}
         <div
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
+          className="grid grid-cols-1 gap-4 md:gap-6"
           onMouseLeave={() => setHoveredId(null)}
         >
           {projects.map((project, i) => (

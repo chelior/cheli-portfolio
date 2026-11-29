@@ -119,8 +119,17 @@ export default function SiteFooter({ sheetBg = "#0F172A" }) {
         >
           {/* Contact CTA */}
           <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-24 md:pt-32 text-center">
-            <p className="font-label text-sm text-[#F8FAFC]/70 tracking-wide mb-4 md:mb-6">
-              Open for my next role. Let's connect.
+            <div className="inline-flex items-center gap-2 bg-[#3B82F6]/10 border border-[#3B82F6]/25 rounded-full px-4 py-2 mb-3">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3B82F6] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.5)]"></span>
+              </span>
+              <span className="font-label text-xs text-blue-400 uppercase tracking-wide">
+                Open for my next role
+              </span>
+            </div>
+            <p className="font-label text-sm text-[#F8FAFC]/70 tracking-wide mb-1 md:mb-2">
+              Let's connect.
             </p>
 
             <div

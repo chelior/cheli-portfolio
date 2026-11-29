@@ -10,9 +10,9 @@ import ProjectLightbox from "@/components/portfolio/ProjectLightbox";
 const PROJECTS = [
   {
     id: 1,
-    title: "Simplifying User Management: Turning a Rigid Wizard into a Frictionless Flow",
+    title: "Simplifying User Creation Flow",
     slug: "/case-study/user-creation",
-    category: "B2B SaaS - UX/UI Design",
+    category: "B2B SaaS · Admin Experience",
     year: "2026",
     image: "images/user-creation/TM mockup.png",
     accent: "#F17E63",
@@ -22,9 +22,9 @@ const PROJECTS = [
   },
   {
     id: 2,
-    title: "Modernizing DevHub: From a Legacy Single-App Tool to a Flexible Developer Portal",
+    title: "Modernizing DevHub",
     slug: "/case-study/dev-hub",
-    category: "B2B SaaS - Developer Portal",
+    category: "B2B SaaS · MVP to Scale",
     year: "2025",
     image: "images/devhub/devhub - my apps.png",
     accent: "#FF4E7E",
@@ -34,32 +34,15 @@ const PROJECTS = [
   },
   {
     id: 5,
-    title: "Sdarim: From Feature Bloat to Intuitive Workflow",
+    title: "Simplifying Sdarim's Workflow",
     slug: "/case-study/sdarim",
-    category: "B2B/Enterprise SaaS - UX/UI Design",
+    category: "B2B/Enterprise SaaS · System Redesign",
     year: "2023",
     image: "images/sdarim/1.1 Home Page_1x.png",
     accent: "#0077FF",
     problem: "A cluttered, uncharacterized 4-year-old enterprise platform with feature bloat and hidden power features.",
     solution: "Redesigned with text-first navigation, dual-path onboarding, master-details model, and a modern aesthetic while keeping all existing functionality.",
     impact: "Reduced cognitive load for non-tech-savvy users, uncovered hidden features, and gave the system a structure people could follow.",
-  },
-  {
-    id: 6,
-    title: "InSightec: Uncovering Revenue Leaks Through Data Visualization",
-    slug: "/case-study/insightec",
-    category: "B2B/Enterprise SaaS - UX/UI & Data Visualization",
-    year: "2022",
-    wip: true,
-    image: "images/insightec/Insightech mockup.png",
-    composite: {
-      desktop: "images/insightec/desktop.png",
-      mobile: "images/insightec/mobile.png",
-    },
-    accent: "#B47AFF",
-    problem: "A complex medical equipment sales analytics platform with audience mismatch, hidden revenue leaks, and visual clutter overwhelming non-analyst users.",
-    solution: "Separated the experience into dual-audience dashboards, visualized revenue leaks with gap analysis, and reworked the multi-dimensional data views within platform constraints.",
-    impact: "Revealed unrealized service revenue streams and gave executives their own view of the numbers alongside analyst-level tools.",
   },
 ];
 

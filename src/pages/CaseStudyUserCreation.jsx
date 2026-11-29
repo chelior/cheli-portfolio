@@ -79,7 +79,7 @@ const ITERATIONS = [
     tradeOff: "High Cognitive Load",
     reason: "The full-screen page hid the data table, so users lost their place.",
     image: "images/user-creation/Design Explorations & Trade-offs /Full page 1.svg",
-    alt: "Full-Screen Page — hand-drawn sketch",
+    alt: "Full-Screen Page — wireframe concept",
     isWinner: false,
   },
   {
@@ -89,7 +89,7 @@ const ITERATIONS = [
     tradeOff: "Layout Shifts",
     reason: "Configuring dynamic, conditional roles caused page jumping and layout shifts.",
     image: "images/user-creation/Design Explorations & Trade-offs /Accordeon 1.svg",
-    alt: "Accordion inline expansion — hand-drawn sketch",
+    alt: "Accordion inline expansion — wireframe concept",
     isWinner: false,
   },
   {
@@ -99,7 +99,7 @@ const ITERATIONS = [
     tradeOff: "Selected Direction",
     reason: "Kept users in their workspace, collapsed 4 steps into 1 screen, and matched the design system.",
     image: "images/user-creation/Design Explorations & Trade-offs /Selected 1.svg",
-    alt: "Dynamic single-screen modal — hand-drawn sketch",
+    alt: "Dynamic single-screen modal — wireframe concept",
     isWinner: true,
   },
 ];
@@ -234,7 +234,6 @@ function SolutionTabbedPreview({ preview, onOpenLightbox }) {
 }
 
 export default function CaseStudyUserCreation() {
-  const [scrolled, setScrolled] = useState(false);
   const [startingLightbox, setStartingLightbox] = useState(null);
   const [solutionsLightbox, setSolutionsLightbox] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
@@ -253,12 +252,6 @@ export default function CaseStudyUserCreation() {
     return () => mql.removeEventListener("change", onChange);
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const isStartingLightboxOpen = startingLightbox !== null;
   const startingPrev = () =>
     setStartingLightbox((prev) => (prev - 1 + STARTING_POINT_IMAGES.length) % STARTING_POINT_IMAGES.length);
@@ -268,13 +261,7 @@ export default function CaseStudyUserCreation() {
   return (
     <main className="bg-[#090D16] min-h-screen">
       {/* Navbar */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-[#090D16]/80 backdrop-blur-md border-b border-white/[0.06]"
-            : "bg-transparent"
-        }`}
-      >
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#090D16]/80 backdrop-blur-md border-b border-white/[0.06]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between h-16 md:h-20">
           <Link
             to="/"
@@ -292,36 +279,19 @@ export default function CaseStudyUserCreation() {
 
       {/* ── 1. Hero — vertical ambient gradient from accent tint to dark canvas ── */}
       <div className="lg:min-h-[743px] xl:min-h-[647px] bg-gradient-to-b overflow-hidden relative pb-16 pt-12" style={{ background: "linear-gradient(to bottom, rgba(241,126,99,0.12) 0%, #090D16 75%)" }}>
-        {/* Background Graphic Watermark — soft elegant texture */}
-        <div
-          aria-hidden="true"
-          className="text-[120px] font-black tracking-tighter text-[#F8FAFC]/[0.04] select-none pointer-events-none absolute top-16 md:top-20 left-1/2 -translate-x-1/2 whitespace-nowrap leading-none"
-        >
-          USER CREATION
-        </div>
 
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-16 md:pt-20">
           <div className="cs-split items-center">
             {/* Left Column */}
             <div>
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="font-label text-xs tracking-widest uppercase mb-4"
-                style={{ color: "#F17E63" }}
-              >
-                B2B SAAS · UX/UI DESIGN · 2026
-              </motion.p>
-
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.15 }}
                 className="text-[32px] sm:text-[42px] lg:text-[56px] font-extrabold tracking-tight leading-[1.1] mb-5"
               >
-                <span className="text-[#E2E8F0]">Simplifying User Management: Turning a Rigid Wizard into a</span>{" "}
-                <span className="text-[#F17E63]">Frictionless Flow</span>
+                <span className="text-[#E2E8F0]">Simplifying</span>{" "}
+                <span className="text-[#F17E63]">User Creation Flow</span>
               </motion.h1>
 
               <motion.p
@@ -586,7 +556,7 @@ export default function CaseStudyUserCreation() {
                     )}
 
                     <div className="relative z-[1] flex flex-col flex-1">
-                      {/* Hand-drawn sketch preview — fully visible, no cropping */}
+                      {/* Wireframe concept preview — fully visible, no cropping */}
                       <div className="w-full bg-[#111827] border-b border-white/[0.08] p-3 flex items-center justify-center rounded-t-[10px] overflow-hidden">
                         <img
                           src={iter.image}

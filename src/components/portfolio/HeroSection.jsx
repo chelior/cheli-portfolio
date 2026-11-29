@@ -26,22 +26,6 @@ export default function HeroSection() {
       <FloatingShapes springX={springX} springY={springY} />
 
       <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col items-center text-center">
-        {/* Status badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-2 bg-[#3B82F6]/10 border border-[#3B82F6]/25 rounded-full px-4 py-2 mb-8"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3B82F6] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.5)]"></span>
-          </span>
-          <span className="font-label text-xs text-blue-400 uppercase tracking-wide">
-            Available for new challenges
-          </span>
-        </motion.div>
-
         <h1 className="font-heading text-[#F8FAFC] tracking-[-0.02em] text-[9vw] sm:text-[64px] md:text-[112px] lg:text-[148px] leading-[1.05] md:leading-[0.95] max-w-[1400px]">
           <Line delay={0.4}>Hi, I'm Cheli Gan Mor,</Line>{" "}
           <Line delay={0.55}>
@@ -57,27 +41,6 @@ export default function HeroSection() {
         >
           Untangling complex tech into clear, human experiences
         </motion.p>
-
-        {/* Skill tags */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.5 }}
-          className="flex flex-wrap items-center justify-center gap-3 mt-12"
-        >
-          {["4+ Years Experience", "End-to-End Design", "Data-Informed", "User Research", "AI Tools", "Cross-Functional Teams"].map((skill, i) => (
-            <motion.span
-              key={i}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: 1.6 + i * 0.1 }}
-              whileHover={{ y: -3 }}
-              className="font-label text-xs text-slate-300 uppercase tracking-wide bg-white/[0.04] border border-white/[0.08] rounded-full px-4 py-2 hover:bg-[#3B82F6]/10 hover:border-[#3B82F6]/30 hover:text-[#3B82F6] transition-colors cursor-default"
-            >
-              {skill}
-            </motion.span>
-          ))}
-        </motion.div>
       </div>
 
       <motion.button

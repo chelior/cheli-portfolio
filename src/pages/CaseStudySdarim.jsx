@@ -200,26 +200,13 @@ function ImagePlaceholder({ alt, className = "" }) {
 
 export default function CaseStudySdarim() {
 
-  const [scrolled, setScrolled] = useState(false);
   const [surveyLightbox, setSurveyLightbox] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <main className="bg-[#090D16] min-h-screen">
       {/* Navbar */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-[#090D16]/80 backdrop-blur-md border-b border-white/[0.06]"
-            : "bg-transparent"
-        }`}
-      >
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#090D16]/80 backdrop-blur-md border-b border-white/[0.06]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between h-16 md:h-20">
           <Link
             to="/"
@@ -237,36 +224,19 @@ export default function CaseStudySdarim() {
 
       {/* ── Hero — vertical ambient gradient from accent tint to dark canvas ── */}
       <div className="lg:min-h-[743px] xl:min-h-[647px] bg-gradient-to-b overflow-hidden relative pb-16 pt-12" style={{ background: "linear-gradient(to bottom, rgba(0,119,255,0.12) 0%, #090D16 75%)" }}>
-        {/* Background Watermark — SDARIM */}
-        <div
-          aria-hidden="true"
-          className="text-[120px] font-black tracking-tighter text-[#F8FAFC]/[0.04] select-none pointer-events-none absolute top-16 md:top-20 left-1/2 -translate-x-1/2 whitespace-nowrap leading-none"
-        >
-          SDARIM
-        </div>
 
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-16 md:pt-20">
           <div className="cs-split items-center">
             {/* Left Column */}
             <div>
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="font-label text-xs tracking-widest uppercase mb-4"
-                style={{ color: "#0077FF" }}
-              >
-                B2B/ENTERPRISE SAAS · UX/UI DESIGN · 2023
-              </motion.p>
-
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.15 }}
                 className="text-[32px] sm:text-[42px] lg:text-[56px] font-extrabold tracking-tight leading-[1.1] mb-5"
               >
-                <span className="text-[#E2E8F0]">Sdarim: From Feature Bloat to </span>
-                <span className="text-[#0077FF]">Intuitive Workflow</span>
+                <span className="text-[#E2E8F0]">Simplifying </span>
+                <span className="text-[#0077FF]">Sdarim's Workflow</span>
               </motion.h1>
 
               <motion.p

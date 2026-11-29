@@ -31,14 +31,17 @@
     --radius: 0.5rem;
 
     /* Type system:
-       DM Serif Display (single weight, 400) -> display + headings
-       Google Sans Flex                      -> body, UI chrome, labels
-       JetBrains Mono                        -> code and data only */
-    --font-heading: 'DM Serif Display', 'Iowan Old Style', Georgia, serif;
-    --font-body: 'Google Sans Flex', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'DM Serif Display', 'Iowan Old Style', Georgia, serif;
-    --font-subheading: 'DM Serif Display', 'Iowan Old Style', Georgia, serif;
-    --font-label: 'Google Sans Flex', ui-sans-serif, system-ui, sans-serif;
+       DM Sans (variable, optical size) -> headings, body, labels
+         display / headings  600, tight tracking
+         subheadings         500
+         body                400
+         labels              500
+       JetBrains Mono                   -> code and data only */
+    --font-heading: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-subheading: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     --sidebar-background: 222 32% 6%;
@@ -74,13 +77,34 @@
     font-weight: 500;
   }
 
-  /* DM Serif Display ships one weight (400) and has no variable axes,
-     so there is nothing to set here. The font-medium / font-semibold /
-   font-bold utilities were removed from every serif element rather than
-     left in place: a Didone's hairlines do not survive synthetic bold. */
+  /* Headings carry their weight here (no font-weight utilities on them),
+     so the whole hierarchy can be tuned in one place. Tracking utilities on
+     individual elements still win, since they live in a later layer. */
+  .font-display,
+  .font-heading {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
 
+  .font-subheading {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* DM Sans has a small x-height (0.496), so body copy set in px read small.
+     font-size-adjust scales every non-heading size by ~13% (14px reads as
+     ~16px) without touching any component's px values. Headings opt out:
+     their sizes were already tuned by hand. */
   body {
     @apply bg-background text-foreground font-body;
+    font-size-adjust: ex-height 0.56;
+  }
+
+  .font-display,
+  .font-heading,
+  h1,
+  h2 {
+    font-size-adjust: none;
   }
 
   ::selection {

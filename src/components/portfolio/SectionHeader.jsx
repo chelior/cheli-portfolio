@@ -3,8 +3,8 @@ import React from "react";
 // The one section-header treatment used across the homepage and every case
 // study: an optional eyebrow label, a heading, and an optional subtitle.
 // `size` controls which of the two heading scales on the site applies:
-//   "standard" (26/32, the default) — most section titles
-//   "feature"  (26/36)              — narrative/statement subsections
+//   "standard" (30/44, the default) — most section titles
+//   "feature"  (30/48)              — narrative/statement subsections
 //     ("The Problem", "The Unified Flow", "Detailed Design")
 export default function SectionHeader({
   as: Tag = "h2",
@@ -17,8 +17,8 @@ export default function SectionHeader({
 }) {
   const headingSize =
     size === "feature"
-      ? "text-[26px] md:text-[36px] leading-[1.15]"
-      : "text-[26px] md:text-[32px] leading-[1.2]";
+      ? "text-[30px] md:text-[48px] leading-[1.08]"
+      : "text-[30px] md:text-[44px] leading-[1.1]";
 
   return (
     <div className={className}>
@@ -28,7 +28,7 @@ export default function SectionHeader({
         </span>
       )}
       <Tag
-        className={`font-subheading ${color} ${headingSize} tracking-[-0.02em] ${subtitle ? "mb-2" : ""}`}
+        className={`font-subheading ${color} ${headingSize} tracking-[-0.025em] ${subtitle ? "mb-2" : ""}`}
       >
         {title}
       </Tag>
