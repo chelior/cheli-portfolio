@@ -10,7 +10,7 @@ const ALL_PROJECTS = [
     accent: "#F17E63",
   },
   {
-    title: "Modernizing DevHub: From a Legacy Single-App Tool to a Flexible Developer Portal",
+    title: "Modernizing DevHub: From a Legacy Single App Tool to a Flexible Developer Portal",
     category: "B2B SaaS · MVP to Scale",
     slug: "/case-study/dev-hub",
     image: "images/devhub/devhub - my apps.png",

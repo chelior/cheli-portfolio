@@ -2,10 +2,13 @@ import React from "react";
 
 // The one section-header treatment used across the homepage and every case
 // study: an optional eyebrow label, a heading, and an optional subtitle.
-// `size` controls which of the two heading scales on the site applies:
-//   "standard" (26/32, the default) — most section titles
-//   "feature"  (26/36)              — narrative/statement subsections
+// `size` controls which heading scale applies:
+//   "standard"    (26/32, the default) — most section titles
+//   "feature"     (26/36)              — narrative/statement subsections
 //     ("The Problem", "The Unified Flow", "Detailed Design")
+//   "feature-lg"  (28/38)              — User Creation only, where every
+//     section header was unified to one larger size per explicit request.
+//     Don't use this on other case studies — it'd drift from "feature".
 export default function SectionHeader({
   as: Tag = "h2",
   size = "standard",
@@ -16,7 +19,9 @@ export default function SectionHeader({
   className = "",
 }) {
   const headingSize =
-    size === "feature"
+    size === "feature-lg"
+      ? "text-[28px] md:text-[38px] leading-[1.15]"
+      : size === "feature"
       ? "text-[26px] md:text-[36px] leading-[1.15]"
       : "text-[26px] md:text-[32px] leading-[1.2]";
 

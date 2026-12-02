@@ -27,7 +27,7 @@ export default function StatementBanner({ bg, eyebrow = "The Challenge", kicker,
           )}
         </div>
         )}
-        <p className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-medium text-white tracking-tight leading-[1.15] max-w-[1100px] text-balance">
+        <p className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-medium text-white tracking-tight leading-[1.5] max-w-[1100px] text-balance">
           {statement}
         </p>
       </div>

@@ -27,57 +27,55 @@ const EXPERIENCE = [
   {
     company: "Tipalti",
     role: "Product Designer",
-    period: "2025–2026",
+    period: "2025 to 2026",
     location: "Enterprise Fintech Platform",
     bullets: [
-      "Owned the end-to-end design of the Administration domain within an enterprise fintech platform.",
-      "Designed complex configuration and permission-based workflows for multi-role environments.",
-      "Translated technical and business requirements into scalable, system-level UX solutions.",
-      "Collaborated with PMs and global R&D teams across sites.",
-      "Worked within and contributed to a cross-product design system.",
-      "Delivered wireframes, interactive prototypes, and full developer handoff.",
+      "Led UX/UI, start to finish, for the Administration domain: access based on roles, permissions across multiple tenants and user identity controls for enterprise admins.",
+      "Redesigned the DevHub developer portal into a platform with multiple apps, audit/API logs and API testing developers can run themselves, cutting engineering effort by 27%.",
+      "Designed a domain verification and email security flow for IT admins, closing a vulnerability that let domains be spoofed.",
+      "Flattened a wizard with four steps for user creation into one dynamic modal using progressive disclosure.",
+      "Designed all flows within Tipalti's enterprise Figma design system, delivering user flows, wireframes and detailed specs to engineers.",
     ],
   },
   {
     company: "One BI",
-    role: "Product Designer",
-    period: "2021–2025",
+    role: "UX/UI Designer",
+    period: "2021 to 2025",
     location: "B2B Data & BI Platforms",
     bullets: [
-      "Led design for complex B2B platforms focused on data visualization, including mashups, web applications, and internal tools.",
-      "Designed and maintained components as part of a scalable design system; collaborated with QA and conducted user research.",
-      "Created responsive designs for both web and mobile, with an emphasis on usability and accessibility.",
-      "Produced low- and high-fidelity wireframes, built interactive prototypes, and conducted user testing.",
+      "Designed BI dashboards dense with data, data visualizations (charts, KPIs) and tables holding large volumes of data for enterprise clients, turning complex data into clear views ready for decisions.",
+      "Led discovery, user interviews and usability testing, driving iterations grounded in data.",
+      "Delivered projects across pharma, medical device and public sector clients, including the Israel National Digital Agency and Strauss.",
     ],
   },
 ];
 
 const SKILLS = [
-  "Figma",
-  "Adobe Creative Suite",
-  "AI for UX / Product Design",
-  "Vibe Coding",
-  "Design Systems",
-  "Data Visualization",
-  "Responsive Design",
-  "Wireframing",
-  "Interactive Prototyping",
-  "User Research",
-  "User Testing",
-  "Accessibility",
-  "B2B SaaS",
+  "End to End Product Design",
+  "B2B SaaS & FinTech",
+  "Complex Workflows",
+  "Access Management & Security UX",
+  "Developer Tools",
+  "Data Visualization & Dashboards",
+  "User Flows & Wireframing",
+  "Prototyping",
+  "User Research & Usability Testing",
+  "AI Assisted Design Workflows",
 ];
+
+const TOOLS = ["Figma", "Claude Code", "Cursor", "OpenCode", "Git", "HTML/CSS Basics", "Jira"];
+
+const LANGUAGES = "Hebrew (Native), English (Professional)";
 
 const EDUCATION = [
   {
     school: "ux.ui.dan",
     program: "AI Product Design Masterclass",
-    year: "currently",
-    soon: true,
+    year: "2026",
   },
   {
     school: "ux.ui.dan",
-    program: "Live Figma Masterclass",
+    program: "Figma Masterclass",
     year: "2025",
   },
   {
@@ -88,12 +86,12 @@ const EDUCATION = [
   {
     school: "The Open University",
     program: "Humanities and Social Sciences",
-    year: "2016–2021",
+    year: "2016 to 2021",
   },
   {
     school: "Minshar for Art",
     program: "Visual Communication",
-    year: "2014–2018",
+    year: "2014 to 2018",
   },
 ];
 
@@ -324,6 +322,18 @@ function SkillsCard() {
           </span>
         ))}
       </div>
+      <p className="font-body text-xs font-medium text-[#64748B] uppercase tracking-wide mt-4 mb-2">Tools</p>
+      <div className="flex flex-wrap gap-1.5">
+        {TOOLS.map((t) => (
+          <span
+            key={t}
+            className="inline-flex items-center bg-white/[0.06] border border-white/[0.08] rounded-full px-2.5 py-1 font-body text-xs text-[#94A3B8] hover:border-[#3B82F6]/30 hover:bg-white/[0.08] transition-colors cursor-default"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      <p className="font-body text-xs text-[#94A3B8] mt-4">{LANGUAGES}</p>
     </motion.section>
   );
 }

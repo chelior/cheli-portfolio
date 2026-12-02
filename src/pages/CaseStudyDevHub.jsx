@@ -20,14 +20,14 @@ import AnimatedCounter from "@/components/portfolio/AnimatedCounter";
 const SOLUTIONS = [
   {
     num: "01",
-    label: "Multi-App to Multi-User",
+    label: "Multiple Apps, Multiple Users",
     subtitle: "Flexible IA for today and tomorrow's teams",
     reason:
-      "Legacy DevHub locked teams into a single app and user context. We redesigned the information architecture into a unified multi-app hub, while reserving deliberate UI touchpoints for future team permissions and collaboration in phase two.",
+      "Legacy DevHub locked teams into a single app and user context. We redesigned the information architecture into a unified hub for multiple apps, while reserving deliberate UI touchpoints for future team permissions and collaboration in phase two.",
     beforeLabel: "BEFORE (PAIN)",
     beforeBody: "Locked to a single app + single user, blocking team collaboration.",
     afterLabel: "AFTER (SOLUTION)",
-    afterBody: "Multi-app hub with clear entry points for future team permissions.",
+    afterBody: "A hub for multiple apps, with clear entry points for future team permissions.",
     image: "images/devhub/devhub - my apps.png",
   },
   {
@@ -39,7 +39,7 @@ const SOLUTIONS = [
     beforeLabel: "BEFORE (PAIN)",
     beforeBody: "Legacy navigation either lacked clear visibility of the active payer context or offered confusing controls that caused workflow errors.",
     afterLabel: "AFTER (SOLUTION)",
-    afterBody: "Kept the active payer context visible in the top header and removed the dropdown chevron for the MVP, so users aren't misled before multi-payer switching arrives.",
+    afterBody: "Kept the active payer context visible in the top header and removed the dropdown chevron for the MVP, so users aren't misled before we add support for switching between payers.",
     image: "images/devhub/prototype/payersnamemockup2.svg",
   },
   {
@@ -47,7 +47,7 @@ const SOLUTIONS = [
     label: "Performant Data Grids",
     subtitle: "Audit logs at enterprise scale",
     reason:
-      "Legacy logs were slow and difficult to scan. Using core Design System patterns, we introduced virtualized scrolling and multi-column filtering, transforming raw data dumps into an intuitive troubleshooting surface built for scale.",
+      "Legacy logs were slow and difficult to scan. Using core Design System patterns, we introduced virtualized scrolling and filtering across multiple columns, transforming raw data dumps into an intuitive troubleshooting surface built for scale.",
     beforeLabel: "BEFORE (PAIN)",
     beforeBody: "Slow, unfiltered tables with poor scanability at scale.",
     afterLabel: "AFTER (SOLUTION)",
@@ -60,7 +60,7 @@ const TAKEAWAYS = [
   {
     icon: <Rocket size={18} />,
     title: "MVP as a Finished Experience",
-    body: "I learned to treat an MVP as a finished product: polished end-to-end from day one, with the architecture ready for future scale.",
+    body: "I learned to treat an MVP as a finished product: fully polished from day one, with the architecture ready for future scale.",
   },
   {
     icon: <TrendingUp size={18} />,
@@ -75,10 +75,10 @@ const TAKEAWAYS = [
 ];
 
 const STARTING_POINT_IMAGES = [
-  { src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "App details - Edit mode" },
-  { src: "images/devhub/c5c287de2_Authorizationcodeflow.png", alt: "Authorization code flow - View mode" },
-  { src: "images/devhub/232ed612c_Createflow-clickonbackbutton381.png", alt: "Create application - Authorization code flow" },
-  { src: "images/devhub/2bc144b05_Createflow-clickonbackbutton38.png", alt: "Create application - Client credentials flow" },
+  { src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "App details: Edit mode" },
+  { src: "images/devhub/c5c287de2_Authorizationcodeflow.png", alt: "Authorization code flow: View mode" },
+  { src: "images/devhub/232ed612c_Createflow-clickonbackbutton381.png", alt: "Create application: Authorization code flow" },
+  { src: "images/devhub/2bc144b05_Createflow-clickonbackbutton38.png", alt: "Create application: Client credentials flow" },
 ];
 
 export default function CaseStudyDevHub() {
@@ -135,7 +135,7 @@ export default function CaseStudyDevHub() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-[#94A3B8] text-[17px] md:text-[20px] leading-relaxed max-w-xl mb-8"
               >
-                I turned Tipalti's legacy single-app, single-user tool into a scalable multi-tenant developer portal with self-service API testing.
+                I turned Tipalti's legacy tool, built for one app and one user, into a scalable developer portal that supports multiple tenants and lets developers test APIs themselves.
               </motion.p>
             </div>
 
@@ -149,7 +149,7 @@ export default function CaseStudyDevHub() {
               <div className="w-full max-w-[560px]">
                 <img
                   src="images/devhub/devhub - my apps.png"
-                  alt="DevHub — multi-tenant developer portal"
+                  alt="DevHub, a developer portal that supports multiple tenants"
                   className="w-full h-auto object-contain block rounded-lg border border-border"
                   loading="eager"
                 />
@@ -167,7 +167,7 @@ export default function CaseStudyDevHub() {
             <div className="mx-auto">
               <ZoomableImage
                 src="images/devhub/Herolargemockupdevhub 1.svg"
-                alt="DevHub finalized multi-tenant developer portal"
+                alt="DevHub, the finalized developer portal supporting multiple tenants"
                 imgClassName="w-full h-auto object-contain block"
                 loading="eager"
               />
@@ -185,7 +185,7 @@ export default function CaseStudyDevHub() {
               <SectionHeader as="h2" size="feature" title="The Starting Point: The Legacy Tool" className="mb-6" />
               <div className="space-y-4 max-w-xl">
                 <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  Tipalti’s legacy DevHub was originally built for a simple "single-app, single-user" model.
+                  Tipalti’s legacy DevHub was originally built for a simple "one app, one user" model.
                 </p>
                 <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
                   As enterprise customers scaled, engineering teams needed to collaborate across sandboxes and production environments. Instead, the legacy tool locked them into isolated setups with shared credentials, no hierarchy, and heavy reliance on internal support just to run baseline checks.
@@ -238,9 +238,9 @@ export default function CaseStudyDevHub() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
-              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Scaling Beyond Single-Developer Limits" className="mb-7" />
+              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Scaling Beyond a Single Developer" className="mb-7" />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed">
-                As enterprise engineering teams grew, the single-user architecture created immediate operational bottlenecks across environments.
+                As enterprise engineering teams grew, an architecture built for a single user created immediate operational bottlenecks across environments.
               </p>
             </motion.div>
 
@@ -248,7 +248,7 @@ export default function CaseStudyDevHub() {
               <div className="divide-y divide-white/10">
                 {[
                   {
-                    title: "Multi-Tenant Friction",
+                    title: "Tenant Management Friction",
                     body: "No workspace hierarchy to manage multiple apps or switch between environments.",
                   },
                   {
@@ -257,7 +257,7 @@ export default function CaseStudyDevHub() {
                   },
                   {
                     title: "Strict MVP Constraints",
-                    body: "Needed to deliver multi-app support immediately, while structuring the foundation for future team governance.",
+                    body: "Needed to support multiple apps immediately, while structuring the foundation for future team governance.",
                   },
                 ].map((item, i) => (
                   <motion.div
@@ -279,9 +279,9 @@ export default function CaseStudyDevHub() {
       {/* ── The Challenge — Top Hero (solid DevHub pink) ── */}
       <StatementBanner
         bg="#FF4E7E"
-        kicker="A Rigid, Legacy Single-App & Single-User Tool"
+        kicker="A Rigid, Legacy Tool Built for One App and One User"
         statement={
-          <>How might we evolve a rigid single-app, single-user tool into a scalable, multi-tenant<br className="hidden md:block" />developer portal without missing our tight MVP deadline?</>
+          <>How might we evolve a rigid tool built for one app and one user into a scalable<br className="hidden md:block" />developer portal that supports multiple tenants, without missing our tight MVP deadline?</>
         }
       />
       {/* ── Research & Business ROI ── */}
@@ -442,17 +442,17 @@ export default function CaseStudyDevHub() {
             {[
               {
                 image: "images/devhub/Edit application - Client credentials flow.svg",
-                imageAlt: "Edit application - Client credentials flow with client ID and secret",
+                imageAlt: "Edit application: Client credentials flow with client ID and secret",
                 tag: "API Credentials & Security",
                 title: "Persistent Trust & Controlled Exposure",
-                body: "Masked secrets by default with single-click reveal and instant clipboard feedback to prevent accidental exposure during workflows.",
+                body: "Masked secrets by default, revealed with one click, with instant clipboard feedback to prevent accidental exposure during workflows.",
               },
               {
                 image: "images/devhub/authorization card.svg",
                 imageAlt: "Authorization card showing app scopes and permissions",
-                tag: "High-Density Tables",
+                tag: "Dense Data Tables",
                 title: "App Hierarchy & Lifecycle",
-                body: "Multi-parameter filtering with sticky headers, designed for scanning high-volume webhook events without page reload.",
+                body: "Filtering across multiple parameters, with sticky headers, designed for scanning large volumes of webhook events without a page reload.",
               },
               {
                 image: "images/devhub/top bar.svg",
@@ -517,8 +517,8 @@ export default function CaseStudyDevHub() {
 
       {/* ── Before & After ── */}
       <BeforeAfterBlock
-        beforeImage={{ src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "Before — Legacy DevHub portal" }}
-        afterImage={{ src: "images/devhub/devhub.after.mockup.svg", alt: "After — Modern DevHub" }}
+        beforeImage={{ src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "Before, Legacy DevHub portal" }}
+        afterImage={{ src: "images/devhub/devhub.after.mockup.svg", alt: "After, Modern DevHub" }}
       />
 
       {/* ── Key Takeaways ── */}

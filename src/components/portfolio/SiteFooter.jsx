@@ -172,7 +172,7 @@ export default function SiteFooter({ sheetBg = "#0F172A" }) {
           {/* © / links row */}
           <div className="max-w-[1400px] mx-auto px-6 md:px-12 mt-14 md:mt-20 pt-6 border-t border-white/[0.1] flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="font-label text-xs text-[#F8FAFC]/60">
-              © {year} - Designed &amp; built by me
+              © {year} · Designed &amp; built by me and Claude
             </p>
             <nav className="flex items-center gap-8" aria-label="Footer">
               <a

@@ -16,9 +16,9 @@ const PROJECTS = [
     year: "2026",
     image: "images/user-creation/TM mockup.png",
     accent: "#F17E63",
-    problem: "A 4-step wizard modal where admins gave up partway.",
-    solution: "A single-screen dynamic modal with progressive disclosure that flattens 4 steps into 1 flow.",
-    impact: "Drop-offs disappeared, the flow matched the platform's patterns, and admins filled in one screen instead of four.",
+    problem: "A wizard modal with four steps where admins gave up partway.",
+    solution: "A dynamic modal on one screen, using progressive disclosure to flatten four steps into one flow.",
+    impact: "Abandonment disappeared, the flow matched the platform's patterns, and admins filled in one screen instead of four.",
   },
   {
     id: 2,
@@ -28,9 +28,9 @@ const PROJECTS = [
     year: "2025",
     image: "images/devhub/devhub - my apps.png",
     accent: "#FF4E7E",
-    problem: "A rigid, legacy single-app, single-user tool that couldn't scale with Tipalti's growing client base.",
-    solution: "Rebuilt DevHub on Tipalti's modern Design System with multi-tenant support, a global context switcher, and self-service API testing.",
-    impact: "27% time-to-market savings, cutting development effort by 35 dev days (from 168 to 133).",
+    problem: "A rigid, legacy tool built for one app and one user, unable to scale with Tipalti's growing client base.",
+    solution: "Rebuilt DevHub on Tipalti's modern Design System with support for multiple tenants, a global context switcher, and API testing developers can run themselves.",
+    impact: "27% faster time to market, cutting development effort by 35 dev days (from 168 to 133).",
   },
   {
     id: 5,
@@ -40,9 +40,9 @@ const PROJECTS = [
     year: "2023",
     image: "images/sdarim/1.1 Home Page_1x.png",
     accent: "#0077FF",
-    problem: "A cluttered, uncharacterized 4-year-old enterprise platform with feature bloat and hidden power features.",
-    solution: "Redesigned with text-first navigation, dual-path onboarding, master-details model, and a modern aesthetic while keeping all existing functionality.",
-    impact: "Reduced cognitive load for non-tech-savvy users, uncovered hidden features, and gave the system a structure people could follow.",
+    problem: "A cluttered, uncharacterized enterprise platform, four years old, with feature bloat and hidden power features.",
+    solution: "Redesigned with navigation built around text labels, onboarding split into two paths, a master and detail model, and a modern aesthetic while keeping all existing functionality.",
+    impact: "Reduced cognitive load for users without a technical background, uncovered hidden features, and gave the system a structure people could follow.",
   },
 ];
 

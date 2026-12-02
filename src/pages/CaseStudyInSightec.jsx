@@ -16,7 +16,7 @@ import TakeawayGrid from "@/components/portfolio/TakeawayGrid";
 const CHALLENGES = [
   {
     title: "Audience Mismatch",
-    body: "One screen had to serve executives, who wanted a clean, high-level overview without filter fatigue, and analysts, who needed to investigate trends in depth.",
+    body: "One screen had to serve executives, who wanted a clean, high level overview without filter fatigue, and analysts, who needed to investigate trends in depth.",
   },
   {
     title: "Hidden \u201CRevenue Leaks\u201D",
@@ -35,7 +35,7 @@ const RESEARCH = [
   },
   {
     label: "Senior Executives",
-    body: "Required a clean, minimalist, filter-free executive screen (YTD) to answer critical business questions at a single glance.",
+    body: "Required a clean, minimalist executive screen free of filters (YTD) to answer critical business questions at a single glance.",
   },
   {
     label: "Financial Analysts",
@@ -46,18 +46,18 @@ const RESEARCH = [
 const SOLUTIONS = [
   {
     icon: <Split size={18} />,
-    title: "Dual-Audience Screen Separation",
-    body: "Divided the experience into two dedicated environments: a clean, high-level executive dashboard and a data-dense investigation dashboard for analysts.",
+    title: "Dual Audience Screen Separation",
+    body: "Divided the experience into two dedicated environments: a clean, high level executive dashboard and a dense investigation dashboard for analysts.",
   },
   {
     icon: <TrendingDown size={18} />,
     title: "Visualizing Revenue Leaks",
-    body: "Added a side-by-side comparison of sold systems versus installed systems, so executives could see the service and treatment revenue that went unrealized.",
+    body: "Added a side by side comparison of sold systems versus installed systems, so executives could see the service and treatment revenue that went unrealized.",
   },
   {
     icon: <Layers size={18} />,
     title: "Optimizing Complex Data",
-    body: "Used UI containers to handle shifting data dimensions, and built a multi-dimensional summary graph that unifies metrics measured in different units.",
+    body: "Used UI containers to handle shifting data dimensions, and built a summary graph with multiple dimensions that unifies metrics measured in different units.",
   },
   {
     icon: <Compass size={18} />,
@@ -67,17 +67,17 @@ const SOLUTIONS = [
 ];
 
 const DESIGN_DETAILS_SLIDES = [
-  { src: "images/insightec/UI Sales dashboard 2_2x.png", alt: "Executive dashboard — flat UI overview" },
-  { src: "images/shared/cfa292972_image.png", alt: "Investigation dashboard — flat UI detail" },
-  { src: "images/shared/d436789e1_image.png", alt: "Revenue leak visualization — flat UI" },
-  { src: "images/shared/209c7f586_image.png", alt: "Data grid — flat UI" },
+  { src: "images/insightec/UI Sales dashboard 2_2x.png", alt: "Executive dashboard, flat UI overview" },
+  { src: "images/shared/cfa292972_image.png", alt: "Investigation dashboard, flat UI detail" },
+  { src: "images/shared/d436789e1_image.png", alt: "Revenue leak visualization, flat UI" },
+  { src: "images/shared/209c7f586_image.png", alt: "Data grid, flat UI" },
 ];
 
 const TAKEAWAYS = [
   {
     icon: <Users size={18} />,
-    title: "Persona-Driven Dashboards",
-    body: "Designing for data-heavy systems requires a strict separation of concerns: executives get immediate clarity, analysts get exploratory tools.",
+    title: "Persona Driven Dashboards",
+    body: "Designing for systems heavy with data requires a strict separation of concerns: executives get immediate clarity, analysts get exploratory tools.",
   },
   {
     icon: <Wrench size={18} />,
@@ -129,13 +129,13 @@ export default function CaseStudyInSightec() {
         title="InSightec: Uncovering Revenue Leaks Through Data Visualization"
         titleAccent="Revenue Leaks"
         description="I turned a complex medical equipment sales and analytics platform into a clean, intuitive system tailored for two very different user groups: senior executives and financial analysts."
-        preview={{ src: "images/insightec/Insightech mockup.png", alt: "InSightec — dual-audience dashboard visualization" }}
+        preview={{ src: "images/insightec/Insightech mockup.png", alt: "InSightec, dual audience dashboard visualization" }}
       />
 
       {/* ── Before & After ── */}
       <BeforeAfterBlock
-        beforeImage={{ src: "images/insightec/e970e184d_INSIGHTCHDESKTOPMOCKUP.png", alt: "Before — Legacy analytics dashboard" }}
-        afterImage={{ src: "images/insightec/05f6d6da5_insightechiphoneMOCKUP.png", alt: "After — Redesigned dual-audience dashboard" }}
+        beforeImage={{ src: "images/insightec/e970e184d_INSIGHTCHDESKTOPMOCKUP.png", alt: "Before, Legacy analytics dashboard" }}
+        afterImage={{ src: "images/insightec/05f6d6da5_insightechiphoneMOCKUP.png", alt: "After, Redesigned dual audience dashboard" }}
       />
 
       {/* ── The Starting Point & The Problem ── */}

@@ -11,10 +11,15 @@ export default function PrototypeSection({
   children,
   expandable = false,
   instructions,
+  headingSize = "feature",
 }) {
   const reducedMotion = useReducedMotion();
   const [fullscreen, setFullscreen] = useState(false);
   const expandableContent = expandable && !!children;
+  const headingClasses =
+    headingSize === "feature-lg"
+      ? "text-[28px] md:text-[38px] leading-[1.15]"
+      : "text-[26px] md:text-[36px] leading-[1.15]";
 
   return (
     <section className="w-full px-6 md:px-12 py-14 md:py-20">
@@ -39,7 +44,7 @@ export default function PrototypeSection({
               </span>
             )}
           </div>
-          <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[36px] leading-[1.15] tracking-[-0.02em] mb-6">
+          <h2 className={`font-subheading text-[#E2E8F0] ${headingClasses} tracking-[-0.02em] mb-6`}>
             {title}
           </h2>
         </motion.div>

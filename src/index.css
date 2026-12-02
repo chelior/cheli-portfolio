@@ -102,8 +102,11 @@
 
   .font-display,
   .font-heading,
+  .font-subheading,
   h1,
-  h2 {
+  h2,
+  h3,
+  h4 {
     font-size-adjust: none;
   }
 

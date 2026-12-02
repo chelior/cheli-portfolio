@@ -60,17 +60,17 @@ const ROLES_OPTIONS = [
   { id: "bill_approver", title: "Bill approver", description: "Can approve or reject bill payment requests" },
   { id: "po_approver", title: "PO approver", description: "Can approve or reject purchase orders" },
   { id: "payer", title: "Payer", description: "Can initiate and submit payments" },
-  { id: "viewer", title: "Viewer", description: "Read-only access to reports and transactions" },
+  { id: "viewer", title: "Viewer", description: "Can view reports and transactions, but not edit them" },
   { id: "controller", title: "Controller", description: "Manages budgets and financial controls" },
   { id: "auditor", title: "Auditor", description: "Access to audit logs and compliance reports" },
 ];
 
 const ENTITIES_OPTIONS = [
-  { id: "us", title: "Acme Corp – US", description: "United States entity, USD operations" },
-  { id: "eu", title: "Acme Corp – EU", description: "European entity, EUR operations" },
-  { id: "uk", title: "Acme Corp – UK", description: "United Kingdom entity, GBP operations" },
-  { id: "apac", title: "Acme Corp – APAC", description: "Asia-Pacific entity, multi-currency" },
-  { id: "ca", title: "Acme Corp – Canada", description: "Canadian entity, CAD operations" },
+  { id: "us", title: "Acme Corp US", description: "United States entity, USD operations" },
+  { id: "eu", title: "Acme Corp EU", description: "European entity, EUR operations" },
+  { id: "uk", title: "Acme Corp UK", description: "United Kingdom entity, GBP operations" },
+  { id: "apac", title: "Acme Corp APAC", description: "Asia Pacific entity, multiple currencies" },
+  { id: "ca", title: "Acme Corp Canada", description: "Canadian entity, CAD operations" },
 ];
 
 const MANAGER_OPTIONS = ["Sarah Johnson", "Michael Chen", "Emily Rodriguez", "David Kim", "Laura Martinez", "James Wilson"];
@@ -289,8 +289,8 @@ function AddNewUserModal({ onClose, onAdd }) {
   });
 
   const handleAdd = () => {
-    const roleNames = ROLES_OPTIONS.filter((r) => roles.has(r.id)).map((r) => r.title).join(", ") || "—";
-    onAdd({ firstName: firstName.trim() || "New", lastName: lastName.trim() || "User", email: email.trim() || "—", role: roleNames });
+    const roleNames = ROLES_OPTIONS.filter((r) => roles.has(r.id)).map((r) => r.title).join(", ") || "None";
+    onAdd({ firstName: firstName.trim() || "New", lastName: lastName.trim() || "User", email: email.trim() || "Not set", role: roleNames });
     onClose();
   };
 
@@ -782,7 +782,7 @@ export default function UserCreationPrototype() {
             <AddNewUserModal
               onClose={() => setModalOpen(false)}
               onAdd={(nu) => {
-                const newUser = { id: Date.now(), name: `${nu.firstName} ${nu.lastName}`, email: nu.email, role: nu.role, entity: "—", status: "Invited" };
+                const newUser = { id: Date.now(), name: `${nu.firstName} ${nu.lastName}`, email: nu.email, role: nu.role, entity: "None", status: "Invited" };
                 setUsers((prev) => [newUser, ...prev]);
                 setShowToast(true);
                 if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);

@@ -4,19 +4,23 @@ import SectionHeader from "@/components/portfolio/SectionHeader";
 // The "Key Takeaways" section repeated on every case study: a header plus a
 // grid of icon + title + body cards. Column count follows the item count (2
 // or 3) rather than being hardcoded, since case studies land on either.
-export default function TakeawayGrid({ items, accent }) {
+export default function TakeawayGrid({ items, accent, headingSize = "standard", numbered = false }) {
   const cols = items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
   return (
     <section className="w-full py-14 md:py-20">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        <SectionHeader title="Key Takeaways" className="mb-12" />
+        <SectionHeader size={headingSize} title="Key Takeaways" className="mb-12" />
 
         <div className={`grid ${cols} gap-8`}>
           {items.map((item, i) => (
             <div key={i} className="group" style={{ "--accent": accent }}>
               <div className="w-10 h-10 rounded-full border border-white/[0.08] group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)]/10 flex items-center justify-center mb-5 transition-all duration-300 text-[#F8FAFC]/60 group-hover:text-[var(--accent)]">
-                {item.icon}
+                {numbered ? (
+                  <span className="font-label text-xs tracking-wide">{String(i + 1).padStart(2, "0")}</span>
+                ) : (
+                  item.icon
+                )}
               </div>
               <h3 className="font-subheading text-[#E2E8F0] text-[24px] leading-[1.3] tracking-[-0.02em] mb-3 transition-colors duration-300 group-hover:text-[var(--accent)]">
                 {item.title}

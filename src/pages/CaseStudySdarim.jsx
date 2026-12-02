@@ -17,14 +17,14 @@ import TakeawayGrid from "@/components/portfolio/TakeawayGrid";
 const CHALLENGES = [
   {
     title: "Zero Prior Characterization",
-    body: "4 years of organic, developer-driven growth led to feature bloat and a confusing structure.",
+    body: "4 years of organic growth driven by developers led to feature bloat and a confusing structure.",
   },
   {
     title: "Hidden Power Features",
     body: "Heavy navigation and overcrowded pages of ambiguous icons made advanced tools hard to find.",
   },
   {
-    title: "Non-Tech Audience & Rigid Flows",
+    title: "Non Tech Audience & Rigid Flows",
     body: "Primary users (managers and admins) struggled with long, manual processes like onboarding observers without flexible date pickers.",
   },
 ];
@@ -40,7 +40,7 @@ const RESEARCH = [
   },
   {
     label: "Key Personas",
-    body: "Managers (dual-screen operators tracking attendance and approvals), Admin Employees (daily operators), and Observers.",
+    body: "Managers (operators tracking attendance and approvals across two screens), Admin Employees (daily operators), and Observers.",
   },
 ];
 
@@ -110,7 +110,7 @@ const SURVEY_SCREENS = [
 const SOLUTIONS = [
   {
     icon: <Type size={18} />,
-    title: "Text-First Navigation & Decluttering",
+    title: "Text First Navigation & Decluttering",
     subtitle: "Replacing icon clutter with clear text filters.",
     beforeLabel: "BEFORE (PAIN)",
     beforeBody: "Navigation relied on redundant tabs and ambiguous icons that hid core actions.",
@@ -123,7 +123,7 @@ const SOLUTIONS = [
   },
   {
     icon: <Split size={18} />,
-    title: "Dual-Path Onboarding",
+    title: "Dual Path Onboarding",
     subtitle: "Redesigning the intake flow to fit daily work.",
     beforeLabel: "BEFORE (PAIN)",
     beforeBody: "Monolithic wizard forced 14 required fields before saving a draft.",
@@ -141,7 +141,7 @@ const SOLUTIONS = [
   {
     icon: <Columns size={18} />,
     title: "Avrech Profile Architecture",
-    subtitle: "Condensing an overloaded profile into a focused three-tab system.",
+    subtitle: "Condensing an overloaded profile into a focused system with three tabs.",
     beforeLabel: "BEFORE (PAIN)",
     beforeBody: "The legacy profile exposed too many fields and tabs at once, making it hard to navigate.",
     afterLabel: "AFTER (SOLUTION)",
@@ -168,22 +168,22 @@ const SOLUTIONS = [
 ];
 
 const STARTING_POINT_IMAGES = [
-  { src: "images/sdarim/7bee2c0c1_Oldsystem-HomePage.png", alt: "Old system - Main dashboard" },
-  { src: "images/sdarim/70d5f602e_Oldsystem2.png", alt: "Old system - Avrechim list" },
-  { src: "images/sdarim/a47b4b146_Oldsystem3.png", alt: "Old system - Report form" },
-  { src: "images/sdarim/cbde4d24c_Oldsystem5.png", alt: "Old system - Monthly report" },
+  { src: "images/sdarim/7bee2c0c1_Oldsystem-HomePage.png", alt: "Old system: Main dashboard" },
+  { src: "images/sdarim/70d5f602e_Oldsystem2.png", alt: "Old system: Avrechim list" },
+  { src: "images/sdarim/a47b4b146_Oldsystem3.png", alt: "Old system: Report form" },
+  { src: "images/sdarim/cbde4d24c_Oldsystem5.png", alt: "Old system: Monthly report" },
 ];
 
 const TAKEAWAYS = [
   {
     icon: <Lightbulb size={18} />,
-    title: "Clarity for Non-Tech Users",
+    title: "Clarity for Non Tech Users",
     body: "Clear text labels and explicit hierarchy outperform cryptic icons and minimalism that hides what things do.",
   },
   {
     icon: <Scale size={18} />,
     title: "Managing Constraints",
-    body: "I balanced rigid feature-retention demands and tight development timelines while protecting the user experience.",
+    body: "I balanced rigid demands to retain existing features and tight development timelines while protecting the user experience.",
   },
 ];
 
@@ -245,7 +245,7 @@ export default function CaseStudySdarim() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-[#94A3B8] text-[17px] md:text-[20px] leading-relaxed max-w-xl mb-8"
               >
-                I turned a cluttered, uncharacterized 4-year-old enterprise platform into a system non-tech-savvy users could navigate, reducing cognitive load and uncovering hidden features.
+                I turned a cluttered, uncharacterized enterprise platform, four years old, into a system that users without a technical background could navigate, reducing cognitive load and uncovering hidden features.
               </motion.p>
             </div>
 
@@ -305,7 +305,7 @@ export default function CaseStudySdarim() {
             <div className="rounded-2xl border border-white/10 bg-[#111827] overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)]">
               <img
                 src="images/sdarim/7bee2c0c1_Oldsystem-HomePage.png"
-                alt="Legacy Sdarim dashboard — crowded with decorative pie charts and dense tables"
+                alt="Legacy Sdarim dashboard, crowded with decorative pie charts and dense tables"
                 className="w-full h-auto block"
                 loading="lazy"
               />
@@ -319,7 +319,7 @@ export default function CaseStudySdarim() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
-              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Bridging the Gap for Non-Technical Educators" className="mb-7" />
+              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Bridging the Gap for Non Technical Educators" className="mb-7" />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed">
                 The primary users are not digital natives; they are school administrators and educators managing hundreds of Avrechim. They did not need a complex analytics dashboard. They needed clear, dependable answers to daily operational tasks.
               </p>
@@ -329,12 +329,12 @@ export default function CaseStudySdarim() {
               <div className="divide-y divide-white/10">
                 {[
                   {
-                    title: "Action-First, Not Data-Dumps",
+                    title: "Action First, Not Data Dumps",
                     body: "Replaced decorative charts and unactionable widgets with instant daily workflows and live Avrechim status.",
                   },
                   {
-                    title: "Calm, Jargon-Free UX",
-                    body: "Restructured dense multi-level navigation into plain language and predictable paths that feel intuitive from day one.",
+                    title: "Calm, Jargon Free UX",
+                    body: "Restructured dense, multiple level navigation into plain language and predictable paths that feel intuitive from day one.",
                   },
                   {
                     title: "Safe Workflows",
@@ -361,7 +361,7 @@ export default function CaseStudySdarim() {
       <StatementBanner
         bg="#0077FF"
         kicker="Feature Bloat, Hidden Features, Rigid Flows"
-        statement="How might we make a complex admin system intuitive for non-technical users?"
+        statement="How might we make a complex admin system intuitive for non technical users?"
       />
 
       {/* ── Design Process — Alternating Timeline ── */}
@@ -594,7 +594,7 @@ export default function CaseStudySdarim() {
               <span className="font-label text-xs text-[#4DA3FF] tracking-wide uppercase">
                 Quantitative Findings
               </span>
-              <span className="font-label text-xs text-[#F8FAFC]/50">Survey results, pain-point prevalence</span>
+              <span className="font-label text-xs text-[#F8FAFC]/50">Survey results, how common each pain point was</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8">
               {[
@@ -664,13 +664,13 @@ export default function CaseStudySdarim() {
                 <div
                   className="overflow-hidden rounded-lg cursor-pointer"
                   style={{ borderRadius: "8px" }}
-                  onClick={() => setSurveyLightbox({ src: "images/sdarim/inspiration/mashov.png", alt: "Mashov — competitor screenshot" })}
+                  onClick={() => setSurveyLightbox({ src: "images/sdarim/inspiration/mashov.png", alt: "Mashov, competitor screenshot" })}
                 >
                   <img src="images/sdarim/inspiration/mashov.png" alt="Mashov" className="w-full h-auto object-contain object-top block rounded-lg" style={{ borderRadius: "8px" }} />
                 </div>
                 <h4 className="font-heading text-lg text-[#E2E8F0] mt-5 mb-3 leading-[1.4]">Mashov</h4>
                 <ul className="space-y-2.5">
-                  {["Heavy text-based interface", "Minimal, outdated design", "Focus on function, not UX"].map((point) => (
+                  {["Heavy, text based interface", "Minimal, outdated design", "Focus on function, not UX"].map((point) => (
                     <li key={point} className="flex items-start gap-2.5 text-sm text-[#94A3B8] leading-[1.6]">
                       <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0077FF]/70 border border-[#0077FF]/20 shrink-0" />
                       <span>{point}</span>
@@ -686,7 +686,7 @@ export default function CaseStudySdarim() {
                 <div
                   className="overflow-hidden rounded-lg cursor-pointer"
                   style={{ borderRadius: "8px" }}
-                  onClick={() => setSurveyLightbox({ src: "images/sdarim/inspiration/OpenEduCat.png", alt: "OpenEduCat — competitor screenshot" })}
+                  onClick={() => setSurveyLightbox({ src: "images/sdarim/inspiration/OpenEduCat.png", alt: "OpenEduCat, competitor screenshot" })}
                 >
                   <img src="images/sdarim/inspiration/OpenEduCat.png" alt="OpenEduCat" className="w-full h-auto object-contain object-top block rounded-lg" style={{ borderRadius: "8px" }} />
                 </div>
@@ -729,7 +729,7 @@ export default function CaseStudySdarim() {
           >
             <img
               src="images/sdarim/old system mapping2.svg"
-              alt="Old System Mapping — Information Architecture site tree of the legacy system"
+              alt="Old System Mapping, Information Architecture site tree of the legacy system"
               className="w-full h-auto object-contain rounded-xl block"
             />
           </motion.div>
@@ -813,7 +813,7 @@ export default function CaseStudySdarim() {
 
                   {/* Mockup — subtle scale + y, like Chaachie’s image reveal */}
                   <motion.div className={`${i % 2 === 1 ? "lg:order-1" : ""} self-center w-full`}>
-                    {solution.title === "Text-First Navigation & Decluttering" ? (
+                    {solution.title === "Text First Navigation & Decluttering" ? (
                       <div
                         className="bg-white/[0.06]/70 border border-white/[0.08] rounded-2xl p-6 shadow-xs cursor-pointer group"
                         onClick={() => setSurveyLightbox({ src: solution.image, alt: solution.title })}
@@ -824,7 +824,7 @@ export default function CaseStudySdarim() {
                           className="w-full h-auto object-contain rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)] block"
                         />
                       </div>
-                    ) : solution.title === "Dual-Path Onboarding" ? (
+                    ) : solution.title === "Dual Path Onboarding" ? (
                       <div className="bg-white/[0.06]/60 rounded-2xl border border-white/[0.08] p-6 md:p-7 overflow-hidden">
                         {/* Balanced two-zone layout: dedicated trigger column beside Start, flowchart breathing room */}
                         <div className="grid grid-cols-1 md:grid-cols-[190px_1fr] gap-6 md:gap-8 items-start">
@@ -835,20 +835,20 @@ export default function CaseStudySdarim() {
                             </span>
                             <div
                               className="rounded-xl border border-slate-200/90 shadow-lg bg-[#111827] p-2.5 cursor-pointer hover:shadow-xl transition-shadow"
-                              onClick={() => setSurveyLightbox({ src: solution.image, alt: "UI Trigger - Dropdown" })}
+                              onClick={() => setSurveyLightbox({ src: solution.image, alt: "UI Trigger: Dropdown" })}
                             >
-                              <img src={solution.image} alt="DD - UI Trigger" className="w-full h-auto block" />
+                              <img src={solution.image} alt="DD: UI Trigger" className="w-full h-auto block" />
                             </div>
                             <p className="font-label text-[10px] text-[#64748B] mt-2 leading-relaxed">Dropdown entry → initiates flow</p>
                           </div>
                           {/* Process Flowchart — transparent PNG blends seamlessly into card canvas */}
                           <div
                             className="relative min-w-0 cursor-pointer group"
-                            onClick={() => setSurveyLightbox({ src: solution.processMap, alt: `${solution.title} - Updated Flow` })}
+                            onClick={() => setSurveyLightbox({ src: solution.processMap, alt: `${solution.title}: Updated Flow` })}
                           >
                             <img
                               src={solution.processMap}
-                              alt={`${solution.title} - Updated Flow - Process Map`}
+                              alt={`${solution.title}: Updated Flow, Process Map`}
                               className="w-full h-auto object-contain block"
                               style={{ maxHeight: "520px" }}
                               loading="lazy"
@@ -874,7 +874,7 @@ export default function CaseStudySdarim() {
                         {solution.processMap && (
                           <div
                             className="rounded-xl overflow-hidden shadow-lg border border-white/[0.08] cursor-pointer bg-[#111827] group"
-                            onClick={() => setSurveyLightbox({ src: solution.processMap, alt: `${solution.title} - Process Map` })}
+                            onClick={() => setSurveyLightbox({ src: solution.processMap, alt: `${solution.title}: Process Map` })}
                           >
                             <img
                               src={solution.processMap}
@@ -888,7 +888,7 @@ export default function CaseStudySdarim() {
                         )}
                       </div>
                     ) : (
-                      <ImagePlaceholder alt={`Mockup - ${solution.title}`} className="shadow-lg" />
+                      <ImagePlaceholder alt={`Mockup: ${solution.title}`} className="shadow-lg" />
                     )}
                   </motion.div>
                 </div>
@@ -935,7 +935,7 @@ export default function CaseStudySdarim() {
           <div className="cs-split mt-12">
             {[
               { src: "images/sdarim/2.2.1 Abrechim List - Default@1x (3).png", alt: "Avrechim management deep list view", caption: "Avrechim Management: deep list view with inline search & filters" },
-              { src: "images/sdarim/2.3.1 Avrechim List - Edit Avrech t Tab1@1x (4).png", alt: "Avrechim onboarding detail form", caption: "Avrechim Onboarding: guided step-by-step form with progressive disclosure" },
+              { src: "images/sdarim/2.3.1 Avrechim List - Edit Avrech t Tab1@1x (4).png", alt: "Avrechim onboarding detail form", caption: "Avrechim Onboarding: guided step by step form with progressive disclosure" },
             ].map((screen, i) => (
               <motion.figure
                 key={screen.src}
@@ -1081,8 +1081,8 @@ export default function CaseStudySdarim() {
 
       {/* ── Before & After ── */}
       <BeforeAfterBlock
-        beforeImage={{ src: "images/sdarim/771c2c716_Oldsystem-HomePage.png", alt: "Before — Old System Home Page" }}
-        afterImage={{ src: "images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After — Redesigned Home Page" }}
+        beforeImage={{ src: "images/sdarim/771c2c716_Oldsystem-HomePage.png", alt: "Before, Old System Home Page" }}
+        afterImage={{ src: "images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After, Redesigned Home Page" }}
       />
 
       {/* ── Key Takeaways ── */}

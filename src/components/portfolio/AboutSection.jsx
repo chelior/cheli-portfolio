@@ -8,7 +8,7 @@ const INTERESTS = [
   { image: "images/shared/233f92a8c_image.png", caption: "Sunset chaser" },
 ];
 
-const BIO = "I'm a product designer with over 4 years of experience. I enjoy untangling messy workflows and turning them into clear, human experiences. Outside of design, you'll often find me reading or down some rabbit hole. I love learning new things, and having a full-stack developer partner means tech conversations never stop at the office.";
+const BIO = "I'm a product designer with over 4 years of experience, most recently in fintech at Tipalti, designing B2B tools for finance and admin teams. I enjoy untangling messy workflows and turning them into clear, human experiences. Outside of design, you'll often find me reading or down some rabbit hole. I love learning new things, and having a full stack developer partner means tech conversations never stop at the office.";
 
 const currentThinking = [
   "Where will my next workplace be?",
