@@ -1201,7 +1201,7 @@ export default function CaseStudySdarim() {
 
       {/* ── Before & After ── */}
       <BeforeAfterBlock
-        beforeImage={{ src: "images/sdarim/771c2c716_Oldsystem-HomePage.png", alt: "Before, Old System Home Page" }}
+        beforeImage={{ src: "images/sdarim/old system/771c2c716_Oldsystem-HomePage.png", alt: "Before, Old System Home Page" }}
         afterImage={{ src: "images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After, Redesigned Home Page" }}
       />
       </div>
