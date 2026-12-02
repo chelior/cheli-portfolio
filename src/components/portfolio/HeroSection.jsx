@@ -1,6 +1,12 @@
 import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform, useScroll, useReducedMotion } from "framer-motion";
+
+// Scroll choreography: the hero stays pinned while the page scrolls PIN_VH of the
+// viewport. Over that distance the shapes fly outward, the glows swell and the title
+// fades; then the Work section (pulled up by the same amount) slides over like a curtain.
+// WorkSection pulls itself up by 100vh so its top edge sits PIN_VH down the page.
+export const PIN_VH = 170;
+const WRAPPER_VH = PIN_VH + 100;
 
 export default function HeroSection() {
   const containerRef = useRef(null);
@@ -10,6 +16,17 @@ export default function HeroSection() {
   const springX = useSpring(mouseX, { stiffness: 50, damping: 20 });
   const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
 
+  // 0 at the top of the page, 1 when the curtain has fully covered the hero.
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const progress = useTransform(scrollY, (v) =>
+    reduce ? 0 : Math.min(1, Math.max(0, v / ((window.innerHeight * PIN_VH) / 100)))
+  );
+  const titleScale = useTransform(progress, [0, 0.6], [1, 0.82]);
+  const titleOpacity = useTransform(progress, [0, 0.55], [1, 0]);
+  const titleY = useTransform(progress, [0, 0.6], [0, -60]);
+  const subOpacity = useTransform(progress, [0, 0.35], [1, 0]);
+
   const handleMouseMove = (e) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
@@ -18,18 +35,29 @@ export default function HeroSection() {
   };
 
   return (
+    // Tall wrapper gives the pinned hero room to play out; with reduced motion it's a normal block.
+    <div style={{ height: reduce ? "auto" : `${WRAPPER_VH}vh` }}>
     <section
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex flex-col justify-center items-center px-6 md:px-12 pt-28 md:pt-36 pb-28 md:pb-36 overflow-hidden bg-[#090D16]"
+      className="sticky top-0 h-screen min-h-[560px] flex flex-col justify-center items-center px-6 md:px-12 overflow-hidden bg-[#090D16]"
     >
-      <FloatingShapes springX={springX} springY={springY} />
+      <HeroGlows springX={springX} springY={springY} progress={progress} />
+      <FloatingShapes springX={springX} springY={springY} progress={progress} />
 
-      <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col items-center text-center">
+      <motion.div
+        style={{ scale: titleScale, opacity: titleOpacity, y: titleY }}
+        className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col items-center text-center"
+      >
         <h1 className="font-heading text-[#F8FAFC] tracking-[-0.02em] text-[9vw] sm:text-[64px] md:text-[112px] lg:text-[148px] leading-[1.05] md:leading-[0.95] max-w-[1400px]">
           <Line delay={0.4}>Hi, I'm Cheli Gan Mor,</Line>{" "}
           <Line delay={0.55}>
-            <span className="text-[#3B82F6]">product designer.</span>
+            <span
+              className="bg-clip-text text-transparent"
+              style={{ backgroundImage: "linear-gradient(90deg, #F17E63 0%, #FF4E7E 45%, #4DA3FF 100%)" }}
+            >
+              product designer.
+            </span>
           </Line>
         </h1>
 
@@ -37,26 +65,15 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.3 }}
+          style={{ opacity: subOpacity }}
           className="font-body font-normal text-[18px] sm:text-[21px] md:text-[24px] leading-[1.5] text-[#F8FAFC]/70 max-w-[560px] md:max-w-none mt-8"
         >
           Untangling complex tech into clear, human experiences
         </motion.p>
-      </div>
+      </motion.div>
 
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8 }}
-        onClick={() => document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" })}
-        className="absolute bottom-12 md:bottom-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
-        aria-label="Scroll to work"
-      >
-        <span className="font-label text-xs text-[#F8FAFC]/50 uppercase">Scroll</span>
-        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
-          <ArrowDown size={16} className="text-[#F8FAFC]/50" />
-        </motion.div>
-      </motion.button>
     </section>
+    </div>
   );
 }
 
@@ -73,44 +90,104 @@ function Line({ children, delay }) {
   );
 }
 
+// The project colors (User Creation coral, DevHub pink, Sdarim blue, InSightec purple) as soft,
+// blurred glows behind the title. They drift slightly with the mouse, slower than the shapes.
+const GLOWS = [
+  { color: "#F17E63", top: "22%", left: "18%", size: 560 },
+  { color: "#FF4E7E", top: "30%", left: "62%", size: 520 },
+  { color: "#0077FF", top: "58%", left: "38%", size: 600 },
+  { color: "#B47AFF", top: "62%", left: "74%", size: 540 },
+];
+
+function HeroGlows({ springX, springY, progress }) {
+  const x = useTransform(springX, (v) => v * 30);
+  const y = useTransform(springY, (v) => v * 30);
+  // While scrolling, the glows swell and get stronger, blending into one color field.
+  const scale = useTransform(progress, [0, 0.8], [1, 2.2]);
+  const glowOpacity = useTransform(progress, [0, 0.7], [0.22, 0.42]);
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="absolute inset-0 pointer-events-none"
+      style={{ x, y, scale }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1.6, delay: 0.3 }}
+    >
+      {GLOWS.map((g, i) => (
+        <motion.div
+          key={i}
+          className="absolute rounded-full"
+          style={{
+            opacity: glowOpacity,
+            top: g.top,
+            left: g.left,
+            width: g.size,
+            height: g.size,
+            marginLeft: -g.size / 2,
+            marginTop: -g.size / 2,
+            background: `radial-gradient(circle, ${g.color} 0%, transparent 65%)`,
+            filter: "blur(40px)",
+          }}
+        />
+      ))}
+    </motion.div>
+  );
+}
+
 const SHAPES = [
   // Evenly spaced around the perimeter, always clear of the centered text block.
   // Top band — clear above the text on every breakpoint
   { type: "ring", color: "#FF4E7E", top: "9%", left: "8%", size: 52, depth: 1.5, mobile: true },
-  { type: "diamond", color: "#FF8C42", top: "11%", left: "30%", size: 28, depth: 2.4, mobile: true },
-  { type: "diamond", color: "#3B82F6", top: "11%", left: "70%", size: 28, depth: 2.2, mobile: true },
+  { type: "diamond", color: "#F17E63", top: "11%", left: "30%", size: 28, depth: 2.4, mobile: true },
+  { type: "diamond", color: "#4DA3FF", top: "11%", left: "70%", size: 28, depth: 2.2, mobile: true },
   { type: "cross", color: "#FF4E7E", top: "9%", left: "88%", size: 32, depth: 1.6, mobile: true },
   // Side gutters — desktop only (text spans the full width on mobile)
-  { type: "triangle", color: "#3B82F6", top: "44%", left: "6%", size: 30, depth: 2.2 },
-  { type: "square", color: "#FF8C42", top: "44%", left: "90%", size: 34, depth: 1.8 },
+  { type: "triangle", color: "#4DA3FF", top: "44%", left: "6%", size: 30, depth: 2.2 },
+  { type: "square", color: "#F17E63", top: "44%", left: "90%", size: 34, depth: 1.8 },
   // Bottom band — below the text block
-  { type: "cross", color: "#FF8C42", top: "88%", left: "8%", size: 30, depth: 1.4, mobile: true },
-  { type: "zigzag", color: "#3B82F6", top: "86%", left: "30%", size: 44, depth: 2.5 },
+  { type: "cross", color: "#F17E63", top: "88%", left: "8%", size: 30, depth: 1.4, mobile: true },
+  { type: "zigzag", color: "#4DA3FF", top: "86%", left: "30%", size: 44, depth: 2.5 },
   { type: "ring", color: "#FF4E7E", top: "86%", left: "70%", size: 26, depth: 1.7 },
-  { type: "diamond", color: "#FF8C42", top: "88%", left: "88%", size: 36, depth: 2, mobile: true },
+  { type: "diamond", color: "#F17E63", top: "88%", left: "88%", size: 36, depth: 2, mobile: true },
+  // InSightec purple — one in each band, all clear of the title
+  { type: "square", color: "#B47AFF", top: "5%", left: "50%", size: 26, depth: 2.1, mobile: true },
+  { type: "ring", color: "#B47AFF", top: "26%", left: "4%", size: 36, depth: 1.9 },
+  { type: "triangle", color: "#B47AFF", top: "26%", left: "93%", size: 28, depth: 2.3 },
+  { type: "zigzag", color: "#B47AFF", top: "68%", left: "92%", size: 36, depth: 1.6 },
+  { type: "cross", color: "#B47AFF", top: "70%", left: "5%", size: 26, depth: 2.4 },
+  { type: "diamond", color: "#B47AFF", top: "93%", left: "62%", size: 24, depth: 1.8, mobile: true },
 ];
 
-function FloatingShapes({ springX, springY }) {
+function FloatingShapes({ springX, springY, progress }) {
   return (
     <div className="absolute inset-0 pointer-events-none">
       {SHAPES.map((shape, i) => (
-        <FloatingShape key={i} shape={shape} index={i} springX={springX} springY={springY} />
+        <FloatingShape key={i} shape={shape} index={i} springX={springX} springY={springY} progress={progress} />
       ))}
     </div>
   );
 }
 
-function FloatingShape({ shape, index, springX, springY }) {
-  const tx = useTransform(springX, (v) => v * shape.depth * 40);
-  const ty = useTransform(springY, (v) => v * shape.depth * 40);
-  const rot = useTransform(springX, (v) => v * shape.depth * 20);
+function FloatingShape({ shape, index, springX, springY, progress }) {
+  // Direction from the center of the hero to this shape: on scroll it flies further
+  // out along that line, spins (alternating directions) and grows a little.
+  const dx = parseFloat(shape.left) - 50;
+  const dy = parseFloat(shape.top) - 50;
+  const spin = (index % 2 ? 1 : -1) * shape.depth * 70;
+  const tx = useTransform([springX, progress], ([m, p]) => m * shape.depth * 40 + p * (dx / 100) * window.innerWidth * 1.3);
+  const ty = useTransform([springY, progress], ([m, p]) => m * shape.depth * 40 + p * (dy / 100) * window.innerHeight * 1.3);
+  const rot = useTransform([springX, progress], ([m, p]) => m * shape.depth * 20 + p * spin);
+  const grow = useTransform(progress, [0, 1], [1, 1.6]);
 
   const style = { x: tx, y: ty, rotate: rot, position: "absolute", top: shape.top, left: shape.left };
 
   return (
     <motion.div style={style} className={shape.mobile ? "" : "hidden md:block"} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.5 + index * 0.08 }}>
-      <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 3 + index * 0.3, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}>
-        <ShapeSVG shape={shape} />
+      <motion.div style={{ scale: grow }}>
+        <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 3 + index * 0.3, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}>
+          <ShapeSVG shape={shape} />
+        </motion.div>
       </motion.div>
     </motion.div>
   );

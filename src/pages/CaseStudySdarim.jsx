@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import ZoomableImage from "@/components/portfolio/ZoomableImage";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Type, Split, Columns, Palette, Lightbulb, Scale, ExternalLink, Search, Compass, Layers, Layout, Rocket, CheckCircle, PlayCircle, Play, Workflow, GitFork, Route, LayoutTemplate, LayoutDashboard, Maximize2 } from "lucide-react";
+import { ArrowLeft, Type, Split, Columns, Palette, ExternalLink, Compass, Layers, Layout, CheckCircle, PlayCircle, Play, Workflow, GitFork, Route, LayoutTemplate, Maximize2, UserRoundCog } from "lucide-react";
 import { Link } from "react-router-dom";
 import ImageLightbox from "@/components/portfolio/ImageLightbox";
 import ContactModal from "@/components/portfolio/ContactModal";
@@ -12,6 +12,77 @@ import SectionHeader from "@/components/portfolio/SectionHeader";
 import StatementBanner from "@/components/portfolio/StatementBanner";
 import BeforeAfterBlock from "@/components/portfolio/BeforeAfterBlock";
 import TakeawayGrid from "@/components/portfolio/TakeawayGrid";
+import CaseStudyRail from "@/components/portfolio/CaseStudyRail";
+
+const PROJECT_META = [
+  { label: "Company", value: "OneDatAI for Harav.net" },
+  { label: "My role", value: "UX/UI Designer" },
+  { label: "Timeline", value: "Apr 2023 to Jan 2024" },
+  { label: "Team", value: "1 UX/UI designer (Me), 1 UX Lead, 2 Devs from Harav.net" },
+];
+
+// Custom avatar icons in the same line style as lucide (24 grid, currentColor).
+// Manager: avatar with a tie.
+function ManagerAvatar({ size = 20 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="7.5" r="3.8" />
+      <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+      <path d="M11.2 13.8h1.6l-.3 1.2.9 4.2-1.4 1.3-1.4-1.3.9-4.2z" fill="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
+
+// Avrech: avatar with a black brimmed hat and curled peyot by the temples.
+function AvrechAvatar({ size = 20 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="9" r="3.4" />
+      <path d="M8.8 6.2 9.3 2.9Q12 2 14.7 2.9l.5 3.3z" fill="currentColor" strokeWidth="1.2" />
+      <path d="M5.6 6.4h12.8" />
+      <path d="M7.9 9.4c-1 .6-1 1.4 0 2s1 1.4 0 2" strokeWidth="1.3" />
+      <path d="M16.1 9.4c1 .6 1 1.4 0 2s-1 1.4 0 2" strokeWidth="1.3" />
+      <path d="M5 21a7 7 0 0 1 14 0" />
+    </svg>
+  );
+}
+
+// Three roles inside each Kollel, from full control to clock-in only.
+const PERSONAS = [
+  {
+    icon: <ManagerAvatar size={20} />,
+    title: "The Kollel Manager",
+    where: "Primary user",
+    context: "Runs the Kollel day to day: tracks Avrechim attendance and approves reports, often switching between two screens to do it.",
+    need: "See who's present and what needs approval at a glance, without digging through tabs.",
+  },
+  {
+    icon: <UserRoundCog size={20} />,
+    title: "The Admin Employee",
+    where: "Full access",
+    context: "Handles the daily operations: adding Avrechim, entering reports and preparing the monthly summary.",
+    need: "Clear forms for fast, safe data entry that prevent costly mistakes.",
+  },
+  {
+    icon: <AvrechAvatar size={20} />,
+    title: "The Avrech",
+    where: "Observer · Limited access",
+    context: "The yeshiva student himself. He reports when he arrives and leaves, and in some Kollels can also view his own details.",
+    need: "A quick, obvious way to report attendance, with nothing else in the way.",
+  },
+];
+
+const RAIL_ITEMS = [
+  { id: "overview", label: "Overview" },
+  { id: "process", label: "Process" },
+  { id: "discover", label: "Discover" },
+  { id: "users", label: "Users" },
+  { id: "problem", label: "The Problem" },
+  { id: "define", label: "Define" },
+  { id: "develop", label: "Develop" },
+  { id: "deliver", label: "Deliver" },
+  { id: "reflection", label: "Reflection" },
+];
 
 
 const CHALLENGES = [
@@ -73,7 +144,7 @@ const SURVEY_SCREENS = [
     hebrew: "לראות במקביל ובאופן פשוט את כל האברכים שכעת פעילים, או שהיו פעילים היום. בנוסף, השינוי של תעריף לשעה וכו', נעשה כיום באופן מסורבל מאד.",
     bg: "bg-[#DCFCE7]/60",
     border: "border-emerald-200/40",
-    accent: "bg-[#0077FF]",
+    accent: "bg-[#B47AFF]",
   },
   {
     src: "images/sdarim/ca1fe5223_formss5.png",
@@ -168,22 +239,24 @@ const SOLUTIONS = [
 ];
 
 const STARTING_POINT_IMAGES = [
-  { src: "images/sdarim/7bee2c0c1_Oldsystem-HomePage.png", alt: "Old system: Main dashboard" },
-  { src: "images/sdarim/70d5f602e_Oldsystem2.png", alt: "Old system: Avrechim list" },
-  { src: "images/sdarim/a47b4b146_Oldsystem3.png", alt: "Old system: Report form" },
-  { src: "images/sdarim/cbde4d24c_Oldsystem5.png", alt: "Old system: Monthly report" },
+  { src: "images/sdarim/old system/771c2c716_Oldsystem-HomePage.png", alt: "Old system: Main dashboard" },
+  { src: "images/sdarim/old system/70d5f602e_Oldsystem2.png", alt: "Old system: Avrechim list" },
+  { src: "images/sdarim/old system/a47b4b146_Oldsystem3.png", alt: "Old system: Report form" },
+  { src: "images/sdarim/old system/cbde4d24c_Oldsystem5.png", alt: "Old system: Monthly report" },
 ];
 
 const TAKEAWAYS = [
   {
-    icon: <Lightbulb size={18} />,
     title: "Clarity for Non Tech Users",
     body: "Clear text labels and explicit hierarchy outperform cryptic icons and minimalism that hides what things do.",
   },
   {
-    icon: <Scale size={18} />,
-    title: "Managing Constraints",
-    body: "I balanced rigid demands to retain existing features and tight development timelines while protecting the user experience.",
+    title: "The Answer Was Already There",
+    body: "Many useful tools existed but were hidden. Surfacing them beat building new ones.",
+  },
+  {
+    title: "Let Users Decide What Matters",
+    body: "Instead of guessing one perfect home screen, I let users pin the tools they use most.",
   },
 ];
 
@@ -211,7 +284,7 @@ export default function CaseStudySdarim() {
           <Link
             to="/"
             state={{ scrollTo: "work" }}
-            className="flex items-center gap-2 font-body text-[14px] font-normal uppercase tracking-[0.06em] text-[#F8FAFC]/50 hover:text-[#4DA3FF] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0077FF] rounded"
+            className="flex items-center gap-2 font-body text-[14px] font-normal uppercase tracking-[0.06em] text-[#F8FAFC]/50 hover:text-[#4DA3FF] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
           >
             <ArrowLeft size={15} />
             Back to Work
@@ -222,8 +295,10 @@ export default function CaseStudySdarim() {
         </div>
       </nav>
 
+      <CaseStudyRail items={RAIL_ITEMS} accent="#B47AFF" />
+
       {/* ── Hero — vertical ambient gradient from accent tint to dark canvas ── */}
-      <div className="lg:min-h-[743px] xl:min-h-[647px] bg-gradient-to-b overflow-hidden relative pb-16 pt-12" style={{ background: "linear-gradient(to bottom, rgba(0,119,255,0.12) 0%, #090D16 75%)" }}>
+      <div id="overview" className="lg:min-h-[743px] xl:min-h-[647px] bg-gradient-to-b overflow-hidden relative pb-16 pt-12" style={{ background: "linear-gradient(to bottom, rgba(180,122,255,0.12) 0%, #090D16 75%)" }}>
 
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-16 md:pt-20">
           <div className="cs-split items-center">
@@ -236,7 +311,7 @@ export default function CaseStudySdarim() {
                 className="text-[32px] sm:text-[42px] lg:text-[56px] font-extrabold tracking-tight leading-[1.1] mb-5"
               >
                 <span className="text-[#E2E8F0]">Simplifying </span>
-                <span className="text-[#0077FF]">Sdarim's Workflow</span>
+                <span className="text-[#B47AFF]">Sdarim's Workflow</span>
               </motion.h1>
 
               <motion.p
@@ -247,6 +322,29 @@ export default function CaseStudySdarim() {
               >
                 I turned a cluttered, uncharacterized enterprise platform, four years old, into a system that users without a technical background could navigate, reducing cognitive load and uncovering hidden features.
               </motion.p>
+
+              {/* Project at a glance */}
+              <motion.dl
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.55 }}
+                className="grid grid-cols-2 gap-x-8 gap-y-6 max-w-[560px] pt-6 border-t border-white/[0.08]"
+              >
+                {PROJECT_META.map((m) => (
+                  <div key={m.label}>
+                    <dt className="font-label text-[11px] tracking-widest uppercase text-[#F8FAFC]/45 mb-1.5">
+                      {m.label}
+                    </dt>
+                    <dd className="font-body text-[15px] text-[#E2E8F0] leading-snug">
+                      {m.value ?? (
+                        <span className="inline-block px-2 py-0.5 rounded border border-dashed border-[#B47AFF]/50 text-[#B47AFF]/80 text-[13px]">
+                          fill in
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </motion.dl>
             </div>
 
             {/* Right Column — flat raw UI preview */}
@@ -276,7 +374,7 @@ export default function CaseStudySdarim() {
           >
             <div className="mx-auto">
               <ZoomableImage
-                src="images/sdarim/Herolargemockupsdarim.svg?v=2"
+                src="images/sdarim/Herolargemockupsdarim.svg?v=3"
                 alt="Sdarim finalized redesigned flow"
                 imgClassName="w-full h-auto object-contain block"
                 loading="eager"
@@ -286,40 +384,173 @@ export default function CaseStudySdarim() {
         </div>
       </div>
 
-      {/* ── How It Started — narrative legacy-state block ── */}
-      <section className="py-14 md:py-20 overflow-hidden" style={{ boxSizing: "border-box" }}>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 overflow-hidden">
+      {/* ── Process map — horizontal timeline ── */}
+      <section id="process" className="w-full py-14 md:py-20 scroll-mt-20">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <SectionHeader
-            title="How It Started"
-            subtitle="The original system before the redesign"
-            className="relative z-10"
+            title="How I Worked"
+            subtitle="A straightforward process: research and discovery, wireframing and prototyping, design iterations, and delivery and handoff."
           />
 
+          <div className="relative">
+            {/* Horizontal spine — desktop only, runs through the icon nodes */}
+            <div className="hidden md:block absolute left-0 right-0 top-[22px] h-0.5 bg-gradient-to-r from-[#B47AFF]/10 via-[#B47AFF]/30 to-[#B47AFF]/10" />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
+              {[
+                {
+                  num: "01",
+                  title: "Research & Discovery",
+                  desc: "Ran 10 stakeholder sessions and surveys, mapped workflows and pain points, and built a competitive research and inspiration board.",
+                  color: "#B47AFF",
+                  border: "border-[#B47AFF]/20",
+                  glow: "rgba(180,122,255,0.25)",
+                },
+                {
+                  num: "02",
+                  title: "Wireframing & Prototyping",
+                  desc: "Designed low fidelity flows and quick sketches to align on requirements.",
+                  color: "#B47AFF",
+                  border: "border-[#B47AFF]/20",
+                  glow: "rgba(180,122,255,0.25)",
+                },
+                {
+                  num: "03",
+                  title: "Design Iterations",
+                  desc: "Defined visual language, responsive layouts, and accessible components.",
+                  color: "#B47AFF",
+                  border: "border-[#B47AFF]/20",
+                  glow: "rgba(180,122,255,0.25)",
+                },
+                {
+                  num: "04",
+                  title: "Delivery & Handoff",
+                  desc: "Ran usability testing and prototyping feedback loops.",
+                  color: "#B47AFF",
+                  border: "border-[#B47AFF]/20",
+                  glow: "rgba(180,122,255,0.25)",
+                },
+              ].map((phase) => (
+                <div key={phase.num} className="relative flex flex-col items-start">
+                  <div
+                    className={`w-11 h-11 rounded-full bg-[#111827] border-2 shadow-[0_8px_32px_rgba(0,0,0,0.35)] flex items-center justify-center relative z-10 mb-4 ${phase.border}`}
+                    style={{ boxShadow: `0 2px 8px ${phase.glow}` }}
+                  >
+                    <span className="font-label text-[13px] tracking-wide" style={{ color: phase.color }}>
+                      {phase.num}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-[#E2E8F0] text-[16px] leading-[1.3] mb-2">
+                    {phase.title}
+                  </h3>
+                  <p className="font-body text-[#94A3B8] text-[13px] leading-[1.6]">{phase.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── How It Started — narrative legacy-state block ── */}
+      <div id="discover" className="scroll-mt-20">
+      <section className="py-14 md:py-20 overflow-hidden" style={{ boxSizing: "border-box" }}>
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 overflow-hidden">
           <motion.div className="cs-split items-center">
             <div>
-              <SectionHeader as="h3" size="feature" title="The Legacy State: 4 Years of Organic Tech Debt" className="mb-5" />
+              <SectionHeader as="h2" size="feature" title="Where We Started: The Legacy System" className="mb-6 relative z-10" />
               <p className="font-body text-[#94A3B8] text-base leading-[1.75]">
                 Built without dedicated design for four years, features were just added as they came. The result was a messy dashboard with cluttered charts and confusing tables that overwhelmed admins.
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-[#111827] overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)]">
-              <img
-                src="images/sdarim/7bee2c0c1_Oldsystem-HomePage.png"
-                alt="Legacy Sdarim dashboard, crowded with decorative pie charts and dense tables"
-                className="w-full h-auto block"
-                loading="lazy"
-              />
+            {/* Collage: three legacy screens stacked on the left, the tall monthly
+                report on the right, both columns exactly the same height.
+                Each column's flex-grow is its aspect ratio (width / height), so at any
+                width they come out equally tall. Inside the left column each screen
+                grows by its own height share; the images are absolutely positioned
+                (object-cover) so they fill their slot and the small gaps cost only a
+                hairline of cropping. */}
+            <div className="flex items-stretch gap-2 md:gap-3 w-full">
+              <div className="flex flex-col gap-2 md:gap-3 min-w-0" style={{ flex: "0.602 1 0%" }}>
+                {STARTING_POINT_IMAGES.slice(0, 3).map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setSurveyLightbox({ src: img.src, alt: img.alt })}
+                    style={{ flex: `${[0.689, 0.486, 0.486][i]} 1 0%` }}
+                    className="relative min-h-0 w-full rounded-lg overflow-hidden cursor-zoom-in border border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:opacity-90 transition-opacity duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B47AFF] block"
+                    aria-label={`Expand ${img.alt}`}
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className="absolute inset-0 w-full h-full object-cover object-top"
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSurveyLightbox({ src: STARTING_POINT_IMAGES[3].src, alt: STARTING_POINT_IMAGES[3].alt })}
+                style={{ flex: "0.619 1 0%" }}
+                className="min-w-0 self-start rounded-lg overflow-hidden cursor-zoom-in border border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:opacity-90 transition-opacity duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B47AFF] block"
+                aria-label={`Expand ${STARTING_POINT_IMAGES[3].alt}`}
+              >
+                <img
+                  src={STARTING_POINT_IMAGES[3].src}
+                  alt={STARTING_POINT_IMAGES[3].alt}
+                  className="w-full h-auto block"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </button>
             </div>
           </motion.div>
         </div>
       </section>
+      </div>
+
+      {/* ── Who Uses Sdarim ── */}
+      <section id="users" className="w-full py-14 md:py-20 scroll-mt-20">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <SectionHeader
+            size="feature"
+            title="Who Uses Sdarim?"
+            subtitle="Three roles inside each Kollel (a Torah study institution for Avrechim, yeshiva students), each with a very different level of access."
+          />
+          <div className="grid md:grid-cols-3 gap-6">
+            {PERSONAS.map((p) => (
+              <article
+                key={p.title}
+                className="bg-[#111827] border border-white/[0.08] rounded-2xl p-6 md:p-7 flex flex-col"
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="w-11 h-11 rounded-full bg-[#B47AFF]/12 border border-[#B47AFF]/30 text-[#C9A0FF] flex items-center justify-center shrink-0">
+                    {p.icon}
+                  </span>
+                  <div>
+                    <h3 className="font-heading text-[#E2E8F0] text-[22px] tracking-[-0.02em] leading-tight">{p.title}</h3>
+                    <p className="font-label text-[11px] tracking-widest uppercase text-[#F8FAFC]/45 mt-1">{p.where}</p>
+                  </div>
+                </div>
+                <p className="font-body text-[#94A3B8] text-base leading-[1.7] mb-5 flex-1">{p.context}</p>
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] px-4 py-3">
+                  <p className="font-label text-[11px] tracking-widest uppercase text-[#C9A0FF] mb-1">What they need</p>
+                  <p className="font-body text-[#E2E8F0] text-[15px] leading-relaxed">{p.need}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── The Problem: pure editorial, no cards ── */}
-      <section className="w-full py-14 md:py-20">
+      <section id="problem" className="w-full py-14 md:py-20 scroll-mt-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
-              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Bridging the Gap for Non Technical Educators" className="mb-7" />
+              <SectionHeader as="h3" size="feature" title="Bridging the Gap for Non Technical Educators" className="mb-7" />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed">
                 The primary users are not digital natives; they are school administrators and educators managing hundreds of Avrechim. They did not need a complex analytics dashboard. They needed clear, dependable answers to daily operational tasks.
               </p>
@@ -343,12 +574,17 @@ export default function CaseStudySdarim() {
                 ].map((item, i) => (
                   <motion.div
                     key={item.title}
-                    className="py-7 first:pt-0 last:pb-0"
+                    className="flex items-start gap-4 py-7 first:pt-0 last:pb-0"
                   >
-                    <h4 className="font-heading text-[#E2E8F0] text-[17px] leading-[1.3] tracking-[-0.01em] mb-2.5">
-                      {item.title}
-                    </h4>
-                    <p className="font-body text-[#94A3B8] text-sm leading-relaxed">{item.body}</p>
+                    <span className="mt-0.5 w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#B47AFF] font-label text-[13px] tracking-wide flex items-center justify-center shrink-0">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h4 className="font-heading text-[#E2E8F0] text-[17px] leading-[1.3] tracking-[-0.01em] mb-2.5">
+                        {item.title}
+                      </h4>
+                      <p className="font-body text-[#94A3B8] text-sm leading-relaxed">{item.body}</p>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -358,119 +594,15 @@ export default function CaseStudySdarim() {
       </section>
 
       {/* ── The Challenge — Top Hero (solid Sdarim blue) ── */}
+      <div id="define" className="scroll-mt-20">
       <StatementBanner
-        bg="#0077FF"
-        kicker="Feature Bloat, Hidden Features, Rigid Flows"
+        bg="#B47AFF"
+        label="Define"
         statement="How might we make a complex admin system intuitive for non technical users?"
       />
+      </div>
 
-      {/* ── Design Process — Alternating Timeline ── */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <SectionHeader title="Design Process" className="mb-12" />
-
-          <div className="relative max-w-[900px] mx-auto">
-            {/* Continuous center spine — bold vertical behind nodes */}
-            <div className="absolute left-[22px] md:left-1/2 md:-translate-x-1/2 top-[22px] bottom-[22px] w-0.5 bg-slate-200 md:bg-gradient-to-b md:from-[#0077FF]/30 md:via-[#0077FF]/20 md:to-[#0077FF]/10" />
-
-            <div className="space-y-10 md:space-y-6">
-              {[
-                {
-                  num: "01",
-                  title: "Research & Discovery",
-                  desc: "Ran 10 stakeholder sessions and surveys, mapped workflows and pain points, and built a competitive research and inspiration board.",
-                  Icon: Search,
-                  color: "#0077FF",
-                  badgeBg: "bg-[#0077FF]/10 border border-[#0077FF]/20",
-                  border: "border-[#0077FF]/20",
-                  glow: "rgba(0,119,255,0.25)",
-                },
-                {
-                  num: "02",
-                  title: "Wireframing & Prototyping",
-                  desc: "Designed low fidelity flows and quick sketches to align on requirements.",
-                  Icon: LayoutDashboard,
-                  color: "#0077FF",
-                  badgeBg: "bg-[#0077FF]/10 border border-[#0077FF]/20",
-                  border: "border-[#0077FF]/20",
-                  glow: "rgba(0,119,255,0.25)",
-                },
-                {
-                  num: "03",
-                  title: "Design Iterations",
-                  desc: "Defined visual language, responsive layouts, and accessible components.",
-                  Icon: Palette,
-                  color: "#0077FF",
-                  badgeBg: "bg-[#0077FF]/10 border border-[#0077FF]/20",
-                  border: "border-[#0077FF]/20",
-                  glow: "rgba(0,119,255,0.25)",
-                },
-                {
-                  num: "04",
-                  title: "Delivery & Handoff",
-                  desc: "Ran usability testing and prototyping feedback loops.",
-                  Icon: Rocket,
-                  color: "#0077FF",
-                  badgeBg: "bg-[#0077FF]/10 border border-[#0077FF]/20",
-                  border: "border-[#0077FF]/20",
-                  glow: "rgba(0,119,255,0.25)",
-                },
-              ].map((phase, i) => {
-                const isLeft = i % 2 === 0;
-                return (
-                  <div
-                    key={phase.num}
-                    className={`relative flex items-center group ${isLeft ? "md:flex-row" : "md:flex-row-reverse"} flex-row`}
-                  >
-                    {/* Card side */}
-                    <div className={`flex-1 ml-[54px] md:ml-0 ${isLeft ? "md:mr-[64px]" : "md:ml-[64px]"}`}>
-                      <motion.div
-                        className="bg-[#111827] border border-white/[0.08] rounded-xl p-5 md:p-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] group-hover:shadow-md group-hover:-translate-y-0.5 transition-all duration-200"
-                      >
-                        <span
-                          className={`inline-flex font-label text-[11px] font-medium tracking-wider uppercase px-2.5 py-1 rounded-md mb-3 ${phase.badgeBg}`}
-                          style={{ color: phase.color }}
-                        >
-                          {phase.num}
-                        </span>
-                        <h3 className="font-heading text-[#94A3B8] text-[16px] leading-[1.3]">
-                          {phase.title}
-                        </h3>
-                        <p className="font-body text-[#94A3B8] text-[13px] leading-[1.6] mt-2">{phase.desc}</p>
-                      </motion.div>
-                    </div>
-
-                    {/* Horizontal connector — mobile: from node to card */}
-                    <div className="absolute left-[44px] top-1/2 -translate-y-1/2 w-[10px] h-0.5 bg-slate-200 group-hover:bg-slate-300 transition-colors md:hidden" />
-                    {/* Horizontal connector — desktop: from center spine to card */}
-                    <div
-                      className={`hidden md:block absolute top-1/2 -translate-y-1/2 h-0.5 w-2.5 bg-slate-200 group-hover:bg-slate-300 transition-colors ${
-                        isLeft ? "right-1/2 mr-[22px]" : "left-1/2 ml-[22px]"
-                      }`}
-                    />
-
-                    {/* Center icon node — 44px */}
-                    <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-1/2 -translate-y-1/2 z-10">
-                      <div
-                        className={`w-11 h-11 rounded-full bg-[#111827] border-2 shadow-[0_8px_32px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-200 group-hover:scale-110 ${phase.border}`}
-                        style={{
-                          boxShadow: `0 2px 8px ${phase.glow}`,
-                        }}
-                      >
-                        <phase.Icon size={20} className={phase.Icon === LayoutDashboard ? "text-[#4DA3FF]" : undefined} style={{ color: phase.Icon === LayoutDashboard ? undefined : phase.color }} />
-                      </div>
-                    </div>
-
-                    {/* Spacer for opposite side on desktop */}
-                    <div className="hidden md:block flex-1" />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <div id="develop" className="scroll-mt-20">
       {/* ── Research & Discovery ── */}
       <section className="py-14 md:py-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
@@ -484,8 +616,8 @@ export default function CaseStudySdarim() {
                 key={i}
                 className="flex gap-5"
               >
-                <div className="w-8 h-8 rounded-full bg-[#0077FF]/15 border border-[#0077FF]/20 flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="font-label text-xs text-[#0077FF] font-normal">
+                <div className="w-8 h-8 rounded-full bg-[#B47AFF]/15 border border-[#B47AFF]/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="font-label text-xs text-[#B47AFF] font-normal">
                     {i + 1}
                   </span>
                 </div>
@@ -508,7 +640,7 @@ export default function CaseStudySdarim() {
               style={{ backgroundColor: "#fcfcfd", backgroundImage: "radial-gradient(#e2e8f0 1px, transparent 1px)", backgroundSize: "20px 20px", }}
             >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-5">
-              <span className="font-label text-xs text-[#4DA3FF] tracking-wide uppercase">User Survey - Pain Points</span>
+              <span className="font-label text-xs text-[#C9A0FF] tracking-wide uppercase">User Survey - Pain Points</span>
               <span className="font-label text-xs text-[#F8FAFC]/50">Direct quotes from users</span>
             </div>
 
@@ -591,10 +723,9 @@ export default function CaseStudySdarim() {
           {/* Quantitative research findings — metric visualization */}
           <motion.div className="mt-16 md:mt-20">
             <div className="flex items-center gap-3 mb-8">
-              <span className="font-label text-xs text-[#4DA3FF] tracking-wide uppercase">
+              <span className="font-label text-xs text-[#C9A0FF] tracking-wide uppercase">
                 Quantitative Findings
               </span>
-              <span className="font-label text-xs text-[#F8FAFC]/50">Survey results, how common each pain point was</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8">
               {[
@@ -602,24 +733,24 @@ export default function CaseStudySdarim() {
                   value: 83,
                   label: 'reported difficulty finding core actions in the main menu',
                   badge: 'DISCOVERABILITY',
-                  badgeClass: 'text-[#4DA3FF] bg-[#0077FF]/10 border border-[#0077FF]/20',
-                  bar: 'linear-gradient(90deg, #0077FF, #4DA3FF)',
+                  badgeClass: 'text-[#C9A0FF] bg-[#B47AFF]/10 border border-[#B47AFF]/20',
+                  bar: 'linear-gradient(90deg, #B47AFF, #C9A0FF)',
                   width: '83%',
                 },
                 {
                   value: 76,
                   label: 'felt the system was "overloaded with unnecessary information"',
                   badge: 'COGNITIVE LOAD',
-                  badgeClass: 'text-[#4DA3FF] bg-[#0077FF]/10 border border-[#0077FF]/20',
-                  bar: 'linear-gradient(90deg, #0077FF, #4DA3FF)',
+                  badgeClass: 'text-[#C9A0FF] bg-[#B47AFF]/10 border border-[#B47AFF]/20',
+                  bar: 'linear-gradient(90deg, #B47AFF, #C9A0FF)',
                   width: '76%',
                 },
                 {
                   value: 64,
                   label: 'expressed a lack of confidence when performing new actions',
                   badge: 'CONFIDENCE',
-                  badgeClass: 'text-[#4DA3FF] bg-[#0077FF]/10 border border-[#0077FF]/20',
-                  bar: 'linear-gradient(90deg, #0077FF, #4DA3FF)',
+                  badgeClass: 'text-[#C9A0FF] bg-[#B47AFF]/10 border border-[#B47AFF]/20',
+                  bar: 'linear-gradient(90deg, #B47AFF, #C9A0FF)',
                   width: '64%',
                 },
               ].map((item, i) => (
@@ -644,16 +775,14 @@ export default function CaseStudySdarim() {
                 </motion.div>
               ))}
             </div>
-            <p className="font-label text-xs text-[#64748B] mt-8 text-left leading-relaxed">Based on the user survey</p>
           </motion.div>
 
           {/* Competitive Research */}
           <motion.div className="mt-16 md:mt-20">
             <div className="flex items-center gap-3 mb-8">
-              <span className="font-label text-xs text-[#4DA3FF] tracking-wide uppercase">
+              <span className="font-label text-xs text-[#C9A0FF] tracking-wide uppercase">
                 Competitive Research
               </span>
-              <span className="font-label text-xs text-[#F8FAFC]/50">Inspiration board, competitor breakdown</span>
             </div>
 
             <div className="cs-split">
@@ -672,7 +801,7 @@ export default function CaseStudySdarim() {
                 <ul className="space-y-2.5">
                   {["Heavy, text based interface", "Minimal, outdated design", "Focus on function, not UX"].map((point) => (
                     <li key={point} className="flex items-start gap-2.5 text-sm text-[#94A3B8] leading-[1.6]">
-                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0077FF]/70 border border-[#0077FF]/20 shrink-0" />
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#B47AFF]/70 border border-[#B47AFF]/20 shrink-0" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -694,7 +823,7 @@ export default function CaseStudySdarim() {
                 <ul className="space-y-2.5">
                   {["Basic dashboard with icon grid", "Practical but cluttered", "Lacks visual hierarchy"].map((point) => (
                     <li key={point} className="flex items-start gap-2.5 text-sm text-[#94A3B8] leading-[1.6]">
-                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0077FF]/70 shrink-0" />
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#B47AFF]/70 shrink-0" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -709,11 +838,11 @@ export default function CaseStudySdarim() {
       <section className="py-14 md:py-20">
         <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12">
           <motion.div className="flex items-start justify-between gap-6 mb-12">
-            <SectionHeader title="Old System Mapping" subtitle="Legacy information architecture, full system site map" className="mb-0" />
+            <SectionHeader title="Old System Mapping" className="mb-0" />
             {/* Reused expand button — identical to WizardStepsMockup image preview expand */}
             <button
               onClick={() => setSurveyLightbox({ src: "images/sdarim/old system mapping2.svg", alt: "Old System Mapping" })}
-              className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0077FF] shrink-0 shadow-sm"
+              className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B47AFF] shrink-0 shadow-sm"
               aria-label="Expand Old System Mapping diagram"
             >
               <Maximize2 size={14} className="text-[#0A0F1D]" />
@@ -735,22 +864,13 @@ export default function CaseStudySdarim() {
           </motion.div>
         </div>
       </section>
+      </div>
 
       {/* ── Key Solutions & Design Decisions ── */}
+      <div id="deliver" className="scroll-mt-20">
       <section className="py-14 md:py-20 bg-[#111827] border-y border-white/[0.06]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <SectionHeader title="Key Solutions & Design Decisions" className="mb-12" />
-
-          <motion.div className="mb-16 md:mb-20">
-            <div className="inline-flex items-center gap-2 bg-[#111827] rounded-full px-4 py-2 border border-white/[0.08]">
-              <span className="font-label text-xs text-[#4DA3FF] uppercase tracking-wide">
-                Client Constraint
-              </span>
-              <span className="font-body text-sm text-[#E2E8F0]">
-                Keep all existing functionality
-              </span>
-            </div>
-          </motion.div>
 
           {/* Alternating text + mockup rows — refined like Chaachie: tight grid, caption above image, staggered scroll animations */}
           <div className="space-y-20 md:space-y-28">
@@ -760,7 +880,7 @@ export default function CaseStudySdarim() {
                   {/* Text — standardized to Dual-Path Onboarding template for every solution */}
                   <motion.div className={`${i % 2 === 1 ? "lg:order-2" : ""} self-center`}>
                     <div>
-                      <span className="inline-flex items-center font-label text-xs text-[#0077FF] bg-[#0077FF]/10 px-2.5 py-1 rounded-md border border-[#0077FF]/20 mb-3">
+                      <span className="inline-flex items-center font-label text-xs text-[#B47AFF] bg-[#B47AFF]/10 px-2.5 py-1 rounded-md border border-[#B47AFF]/20 mb-3">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h3 className="font-heading text-[#E2E8F0] text-[22px] tracking-[-0.02em] mb-1">
@@ -782,8 +902,8 @@ export default function CaseStudySdarim() {
                               {solution.beforeBody || solution.painPoint}
                             </p>
                           </div>
-                          <div className="bg-[#0077FF]/10 backdrop-blur-sm border border-[#0077FF]/20 rounded-2xl p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
-                            <p className="text-[11px] font-label uppercase tracking-wider text-[#4DA3FF] font-bold mb-2">
+                          <div className="bg-[#B47AFF]/10 backdrop-blur-sm border border-[#B47AFF]/20 rounded-2xl p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+                            <p className="text-[11px] font-label uppercase tracking-wider text-[#C9A0FF] font-bold mb-2">
                               {solution.afterLabel || "AFTER (SOLUTION)"}
                             </p>
                             <p className="text-sm font-medium text-[#E2E8F0] leading-relaxed">
@@ -802,7 +922,7 @@ export default function CaseStudySdarim() {
                           href={solution.prototypeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="bg-[#0077FF] hover:bg-[#0062D1] text-white border border-[#0077FF] hover:border-[#0062D1] hover:shadow-[0_0_20px_rgba(0,119,255,0.35)] text-xs font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2 shadow-[0_8px_32px_rgba(0,0,0,0.35)] transition-all mt-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0077FF] focus-visible:ring-offset-2"
+                          className="bg-[#B47AFF] hover:bg-[#0062D1] text-white border border-[#B47AFF] hover:border-[#0062D1] hover:shadow-[0_0_20px_rgba(180,122,255,0.35)] text-xs font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2 shadow-[0_8px_32px_rgba(0,0,0,0.35)] transition-all mt-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B47AFF] focus-visible:ring-offset-2"
                         >
                           {solution.prototypeLabel || "View Interactive Prototype"}
                           <span className="text-[11px] leading-none">↗</span>
@@ -830,7 +950,7 @@ export default function CaseStudySdarim() {
                         <div className="grid grid-cols-1 md:grid-cols-[190px_1fr] gap-6 md:gap-8 items-start">
                           {/* UI TRIGGER — offset to sit beside Start area, not jammed top-left */}
                           <div className="flex flex-col md:pt-10">
-                            <span className="font-label text-[10px] text-[#4DA3FF] font-semibold uppercase tracking-wider mb-2">
+                            <span className="font-label text-[10px] text-[#C9A0FF] font-semibold uppercase tracking-wider mb-2">
                               [ UI TRIGGER ]
                             </span>
                             <div
@@ -927,7 +1047,7 @@ export default function CaseStudySdarim() {
               />
             </div>
             <p className="mt-4 font-label text-[11px] tracking-widest uppercase text-[#F8FAFC]/45">
-              Primary Overview: High-level Avrechim activity &amp; quick actions
+              Primary Overview: high level Avrechim activity &amp; quick actions
             </p>
           </motion.div>
 
@@ -953,7 +1073,7 @@ export default function CaseStudySdarim() {
 
           <div className="cs-split mt-16 md:mt-20">
             <motion.div className="flex flex-col">
-              <h3 className="font-label text-xs text-[#4DA3FF] tracking-wide uppercase mb-6">
+              <h3 className="font-label text-xs text-[#C9A0FF] tracking-wide uppercase mb-6">
                 Typography
               </h3>
               <div className="flex-1 rounded-xl border border-white/[0.08] p-6 md:p-8 bg-[#111827] shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
@@ -969,7 +1089,7 @@ export default function CaseStudySdarim() {
                   ].map((item) => (
                     <div key={item.label} className="py-5 first:pt-0 last:pb-0">
                       <div className="flex items-center gap-2 mb-3">
-                        <span className="font-label text-[11px] font-normal text-[#4DA3FF] uppercase tracking-wide">
+                        <span className="font-label text-[11px] font-normal text-[#C9A0FF] uppercase tracking-wide">
                           {item.label}
                         </span>
                         <span className="font-label text-[11px] text-[#F8FAFC]/30">•</span>
@@ -987,7 +1107,7 @@ export default function CaseStudySdarim() {
             </motion.div>
 
             <motion.div className="flex flex-col">
-              <h3 className="font-label text-xs text-[#4DA3FF] tracking-wide uppercase mb-6">
+              <h3 className="font-label text-xs text-[#C9A0FF] tracking-wide uppercase mb-6">
                 Color Palette
               </h3>
               <div className="flex-1 rounded-xl border border-white/[0.08] p-6 md:p-8 bg-[#111827] shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
@@ -1084,9 +1204,12 @@ export default function CaseStudySdarim() {
         beforeImage={{ src: "images/sdarim/771c2c716_Oldsystem-HomePage.png", alt: "Before, Old System Home Page" }}
         afterImage={{ src: "images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After, Redesigned Home Page" }}
       />
+      </div>
 
       {/* ── Key Takeaways ── */}
-      <TakeawayGrid items={TAKEAWAYS} accent="#0077FF" />
+      <div id="reflection" className="scroll-mt-20">
+      <TakeawayGrid items={TAKEAWAYS} accent="#B47AFF" numbered />
+      </div>
 
       <MoreProjects currentSlug="/case-study/sdarim" />
 

@@ -196,12 +196,16 @@ export default function SiteFooter({ sheetBg = "#0F172A" }) {
           <div
             ref={nameRef}
             aria-hidden="true"
-            className="relative mt-8 md:mt-12 px-3 md:px-6 font-heading leading-none whitespace-nowrap text-center select-none pointer-events-none overflow-hidden text-[#3B82F6]/35"
+            className="relative mt-8 md:mt-12 px-3 md:px-6 font-heading leading-none whitespace-nowrap text-center select-none pointer-events-none overflow-hidden"
           >
             <motion.span
               ref={wordRef}
-              className="inline-block will-change-transform"
-              style={reduceMotion ? undefined : { y: rise }}
+              className="inline-block will-change-transform bg-clip-text text-transparent"
+              style={{
+                // Same coral → pink → blue gradient as "product designer." in the homepage hero
+                backgroundImage: "linear-gradient(90deg, #F17E63 0%, #FF4E7E 45%, #4DA3FF 100%)",
+                ...(reduceMotion ? {} : { y: rise }),
+              }}
             >
               Cheli Gan Mor
               <span ref={baselineRef} className="inline-block w-0 h-0 align-baseline" />

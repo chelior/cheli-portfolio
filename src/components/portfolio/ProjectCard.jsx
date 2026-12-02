@@ -1,19 +1,29 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 
-// Refined dark elevated surface — soft muted slate, subtle border, no harsh white
-const CARD_OUTER = "relative overflow-hidden rounded-[20px] border border-white/[0.08] transition-colors duration-300 ease-in-out aspect-[4/3] flex items-center justify-center p-6 md:p-8 lg:p-10 bg-[#161B26]";
+// Wide dark project card with a faint project-accent wash toward the image side.
+// Image panel — inset inside the card. Tinted with the project accent,
+// fills with the full accent on hover.
+const CARD_OUTER = "relative overflow-hidden rounded-[18px] aspect-[4/3] flex items-center justify-center p-6 md:p-8 lg:p-10 m-3 md:m-4 transition-colors duration-300 ease-in-out";
 const CARD_INNER_PLAIN = "w-[80%] mx-auto overflow-hidden shadow-lg bg-[#0F172A] transition-all duration-500";
 
 export default function ProjectCard({ project, index, onOpen, isDimmed, isActive }) {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate();
+  const cardRef = useRef(null);
+
+  // Cursor spotlight: track the pointer in CSS variables (no re-render per move).
+  const handleMove = (e) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
 
   const isWip = project.wip;
   const accent = project.accent || "#3B82F6";
-  const dimmed = isDimmed && !isWip;
   const showAccent = (isActive || isHovered) && !isWip;
 
   const handleClick = () => {
@@ -27,19 +37,39 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
 
   return (
     <motion.article
-      animate={{ opacity: dimmed ? 0.3 : 1 }}
-      transition={{ duration: 0.3 }}
       style={{ "--accent": accent }}
       className="group relative transition-opacity duration-300"
     >
       <button
+        ref={cardRef}
+        onMouseMove={handleMove}
         onClick={handleClick}
         onMouseEnter={() => !isWip && setIsHovered(true)}
         onMouseLeave={() => !isWip && setIsHovered(false)}
-        className={`cs-split items-center w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 rounded-lg ${isWip ? "cursor-default" : ""}`}
+        className={`relative grid grid-cols-1 md:grid-cols-2 items-center w-full text-left rounded-[24px] border overflow-hidden transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090D16] ${showAccent ? "-translate-y-1" : ""} ${isWip ? "cursor-default" : ""}`}
+        style={{
+          background: `linear-gradient(100deg, #111827 0%, #111827 45%, ${accent}14 100%), #111827`,
+          borderColor: showAccent ? `${accent}99` : "rgba(255,255,255,0.08)",
+          boxShadow: showAccent ? `0 0 32px ${accent}26, 0 20px 48px rgba(0,0,0,0.5)` : "0 8px 24px rgba(0,0,0,0.3)",
+        }}
       >
-        {/* Text — title, meta, short impact line, CTA */}
-        <div>
+        {/* Cursor spotlight — a soft accent glow that follows the pointer */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: showAccent ? 1 : 0,
+            background: `radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), ${accent}26, transparent 65%)`,
+          }}
+        />
+
+        {/* Text — company, meta, title, short impact line, CTA */}
+        <div className="relative px-7 pt-8 pb-2 md:px-12 md:py-12 lg:px-14">
+          {project.company && (
+            <p className="font-subheading text-[15px] md:text-base text-[#F8FAFC]/90 mb-2">
+              {project.company}
+            </p>
+          )}
           <p className="font-label text-[11px] md:text-xs text-[#94A3B8] tracking-widest uppercase mb-4">
             {project.category}
             {project.year ? ` · ${project.year}` : ""}
@@ -53,21 +83,23 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
             </p>
           )}
           {!isWip && (
-            <span className="inline-flex items-center gap-1.5 font-label text-xs uppercase tracking-wide text-[#F8FAFC]/70 transition-colors duration-300 group-hover:text-[var(--accent)]">
-              View Case Study
-              <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span
+              className="inline-flex items-center font-label text-[13px] tracking-wide px-5 py-2.5 rounded-full border transition-colors duration-300"
+              style={{
+                backgroundColor: showAccent ? accent : "transparent",
+                borderColor: showAccent ? accent : "rgba(248,250,252,0.25)",
+                color: showAccent ? "#FFFFFF" : "rgba(248,250,252,0.85)",
+              }}
+            >
+              View case study
             </span>
           )}
         </div>
 
         {/* Image container — mockup stays 100% visible, no overlay; background tints edge-to-edge */}
         <div
-          className={`${CARD_OUTER} ${showAccent ? "border-white/[0.12] shadow-[0_0_28px_rgba(59,130,246,0.18),0_16px_40px_rgba(0,0,0,0.5)] -translate-y-1" : "shadow-[0_8px_24px_rgba(0,0,0,0.35)]"} transition-colors duration-300 ease-in-out`}
-          style={{
-            backgroundColor: showAccent ? accent : "#161B26",
-            borderColor: showAccent ? `${accent}` : `${accent}73`,
-            boxShadow: showAccent ? `0 0 28px ${accent}30, 0 16px 40px rgba(0,0,0,0.5)` : "0 8px 24px rgba(0,0,0,0.35)",
-          }}
+          className={`${CARD_OUTER} relative`}
+          style={{ backgroundColor: showAccent ? accent : `${accent}24` }}
         >
           <div className="w-full h-full flex items-center justify-center overflow-hidden">
             {project.composite ? (

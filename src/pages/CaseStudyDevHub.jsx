@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Rocket, TrendingUp, LifeBuoy } from "lucide-react";
+import { ArrowLeft, User, Building2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ZoomableImage from "@/components/portfolio/ZoomableImage";
 import ImageLightbox from "@/components/portfolio/ImageLightbox";
@@ -13,9 +13,78 @@ import DevHubPrototype from "@/components/portfolio/DevHubPrototype";
 import ContactModal from "@/components/portfolio/ContactModal";
 import MoreProjects from "@/components/portfolio/MoreProjects";
 import SiteFooter from "@/components/portfolio/SiteFooter";
+import DoubleDiamondProcess from "@/components/portfolio/DoubleDiamondProcess";
+import CaseStudyRail from "@/components/portfolio/CaseStudyRail";
 import devhubPlusUrl from "@/assets/devhub-proto/plus.svg";
 import devhubEllipsisUrl from "@/assets/devhub-proto/ellipsis.svg";
 import AnimatedCounter from "@/components/portfolio/AnimatedCounter";
+
+const PROJECT_META = [
+  { label: "Company", value: "Tipalti, Fintech" },
+  { label: "My role", value: "Product Designer" },
+  { label: "Timeline", value: "Oct 2025 to Dec 2025" },
+  { label: "Team", value: "Platform" },
+];
+
+const PERSONAS = [
+  {
+    icon: <User size={20} />,
+    title: "The Internal Developer",
+    where: "Inside the client company",
+    context: "An engineer employed by the business using Tipalti, integrating Tipalti's API directly into their company's own internal systems.",
+    need: "Manage API credentials, test against sandbox before going live, monitor usage through logs, and switch between apps and environments.",
+  },
+  {
+    icon: <Building2 size={20} />,
+    title: "The Agency Developer",
+    where: "Outside the client company",
+    context: "A third party or agency developer building the integration on behalf of a client company, without being employed by Tipalti or the client.",
+    need: "The same tools the internal developer relies on day to day: credentials, sandbox testing, logs, and app and environment management, from outside the client's team.",
+  },
+];
+
+const PROCESS_PHASES = [
+  {
+    num: "01",
+    name: "Discover",
+    mode: "Diverge",
+    href: "#discover",
+    steps: ["Legacy single app, single user model", "Mapped sandbox vs production friction", "Scaling bottlenecks across teams"],
+  },
+  {
+    num: "02",
+    name: "Define",
+    mode: "Converge",
+    href: "#define",
+    steps: ["Tenant management friction", "High support overhead", "Framing the HMW"],
+  },
+  {
+    num: "03",
+    name: "Develop",
+    mode: "Diverge",
+    href: "#develop",
+    steps: ["Competitive benchmarking", "Design System alignment", "Scoping the MVP"],
+  },
+  {
+    num: "04",
+    name: "Deliver",
+    mode: "Converge",
+    href: "#deliver",
+    steps: ["Multi app hub & context switcher", "Live prototype", "Before & after"],
+  },
+];
+
+const RAIL_ITEMS = [
+  { id: "overview", label: "Overview" },
+  { id: "process", label: "Process" },
+  { id: "discover", label: "Discover" },
+  { id: "users", label: "Users" },
+  { id: "problem", label: "The Problem" },
+  { id: "define", label: "Define" },
+  { id: "develop", label: "Develop" },
+  { id: "deliver", label: "Deliver" },
+  { id: "reflection", label: "Reflection" },
+];
 
 const SOLUTIONS = [
   {
@@ -58,17 +127,14 @@ const SOLUTIONS = [
 
 const TAKEAWAYS = [
   {
-    icon: <Rocket size={18} />,
     title: "MVP as a Finished Experience",
     body: "I learned to treat an MVP as a finished product: fully polished from day one, with the architecture ready for future scale.",
   },
   {
-    icon: <TrendingUp size={18} />,
-    title: "Design System = Business ROI",
-    body: "Aligning complex enterprise products with a unified Design System improves usability and cuts engineering effort, which makes tight deadlines possible.",
+    title: "Designing Within Backend Reality",
+    body: "Partnering with engineering early helped me turn rigid legacy constraints into clear, scalable user flows.",
   },
   {
-    icon: <LifeBuoy size={18} />,
     title: "Reducing Support Overhead",
     body: "External developers test on their own, so internal teams spend less time on support.",
   },
@@ -112,8 +178,10 @@ export default function CaseStudyDevHub() {
         </div>
       </nav>
 
+      <CaseStudyRail items={RAIL_ITEMS} accent="#FF4E7E" />
+
       {/* ── Hero — vertical ambient gradient from accent tint to dark canvas ── */}
-      <div className="lg:min-h-[743px] xl:min-h-[647px] bg-gradient-to-b overflow-hidden relative pb-16 pt-12" style={{ background: "linear-gradient(to bottom, rgba(255,78,126,0.12) 0%, #090D16 75%)" }}>
+      <div id="overview" className="lg:min-h-[743px] xl:min-h-[647px] bg-gradient-to-b overflow-hidden relative pb-16 pt-12" style={{ background: "linear-gradient(to bottom, rgba(255,78,126,0.12) 0%, #090D16 75%)" }}>
 
         <div className="relative max-w-[1400px] mx-auto px-6 md:px-12 pt-16 md:pt-20">
           <div className="cs-split items-center">
@@ -137,6 +205,29 @@ export default function CaseStudyDevHub() {
               >
                 I turned Tipalti's legacy tool, built for one app and one user, into a scalable developer portal that supports multiple tenants and lets developers test APIs themselves.
               </motion.p>
+
+              {/* Project at a glance */}
+              <motion.dl
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.55 }}
+                className="grid grid-cols-2 gap-x-8 gap-y-6 max-w-[560px] pt-6 border-t border-white/[0.08]"
+              >
+                {PROJECT_META.map((m) => (
+                  <div key={m.label}>
+                    <dt className="font-label text-[11px] tracking-widest uppercase text-[#F8FAFC]/45 mb-1.5">
+                      {m.label}
+                    </dt>
+                    <dd className="font-body text-[15px] text-[#E2E8F0] leading-snug">
+                      {m.value ?? (
+                        <span className="inline-block px-2 py-0.5 rounded border border-dashed border-[#FF4E7E]/50 text-[#FF4E7E]/80 text-[13px]">
+                          fill in
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </motion.dl>
             </div>
 
             {/* Right Column — flat raw UI preview, vertically centred on the text */}
@@ -176,13 +267,26 @@ export default function CaseStudyDevHub() {
         </div>
       </div>
 
+      {/* ── Process map — the Double Diamond at a glance ── */}
+      <section id="process" className="w-full py-14 md:py-20 scroll-mt-20">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <SectionHeader
+            eyebrow="The Process"
+            title="How I Worked"
+            subtitle="I followed the Double Diamond: started with the legacy tool's constraints, narrowed down to the real bottleneck, explored directions against a tight MVP deadline, and delivered a scalable portal."
+          />
+          <DoubleDiamondProcess phases={PROCESS_PHASES} accent="#FF4E7E" />
+        </div>
+      </section>
+
       {/* ── The Starting Point ── */}
+      <div id="discover" className="scroll-mt-20">
       <section className="w-full py-14 md:py-20 bg-[#111827]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           {/* Same layout as User Creation: text left, 2×2 screens right (shared cs-split grid) */}
           <div className="cs-split items-center">
             <motion.div>
-              <SectionHeader as="h2" size="feature" title="The Starting Point: The Legacy Tool" className="mb-6" />
+              <SectionHeader as="h2" size="feature" eyebrow="Phase 01 · Discover" title="Where We Started: The Legacy Tool" className="mb-6" />
               <div className="space-y-4 max-w-xl">
                 <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
                   Tipalti’s legacy DevHub was originally built for a simple "one app, one user" model.
@@ -216,9 +320,6 @@ export default function CaseStudyDevHub() {
                   </button>
                 ))}
               </div>
-              <p className="font-body text-sm text-[#94A3B8] text-center mt-4 lg:absolute lg:inset-x-0 lg:top-full">
-                The original DevHub screens · click to expand
-              </p>
             </motion.div>
           </div>
         </div>
@@ -233,8 +334,43 @@ export default function CaseStudyDevHub() {
         />
       </section>
 
+      {/* ── Who Actually Uses DevHub ── */}
+      <section id="users" className="w-full py-14 md:py-20 scroll-mt-20">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <SectionHeader
+            size="feature"
+            eyebrow="Phase 01 · Discover"
+            title="Who Actually Uses DevHub?"
+            subtitle="Both are developers, not admins: one works inside the client's own team, the other builds the integration from outside."
+          />
+          <div className="grid md:grid-cols-2 gap-8">
+            {PERSONAS.map((p) => (
+              <article
+                key={p.title}
+                className="bg-[#111827] border border-white/[0.08] rounded-2xl p-6 md:p-8"
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="w-11 h-11 rounded-full bg-[#FF4E7E]/12 border border-[#FF4E7E]/30 text-[#FF4E7E] flex items-center justify-center shrink-0">
+                    {p.icon}
+                  </span>
+                  <div>
+                    <h3 className="font-heading text-[#E2E8F0] text-[22px] tracking-[-0.02em] leading-tight">{p.title}</h3>
+                    <p className="font-label text-[11px] tracking-widest uppercase text-[#F8FAFC]/45 mt-1">{p.where}</p>
+                  </div>
+                </div>
+                <p className="font-body text-[#94A3B8] text-base leading-[1.7] mb-5">{p.context}</p>
+                <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] px-4 py-3">
+                  <p className="font-label text-[11px] tracking-widest uppercase text-[#FF4E7E] mb-1">What they need</p>
+                  <p className="font-body text-[#E2E8F0] text-[15px] leading-relaxed">{p.need}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── The Problem: pure editorial, no cards ── */}
-      <section className="w-full py-14 md:py-20">
+      <section id="problem" className="w-full py-14 md:py-20 scroll-mt-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
@@ -262,12 +398,17 @@ export default function CaseStudyDevHub() {
                 ].map((item, i) => (
                   <motion.div
                     key={item.title}
-                    className="py-7 first:pt-0 last:pb-0"
+                    className="flex items-start gap-4 py-7 first:pt-0 last:pb-0"
                   >
-                    <h4 className="font-heading text-[#E2E8F0] text-[17px] leading-[1.3] tracking-[-0.01em] mb-2.5">
-                      {item.title}
-                    </h4>
-                    <p className="font-body text-[#94A3B8] text-sm leading-relaxed">{item.body}</p>
+                    <span className="mt-0.5 w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[#FF4E7E] font-label text-[13px] tracking-wide flex items-center justify-center shrink-0">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h4 className="font-heading text-[#E2E8F0] text-[17px] leading-[1.3] tracking-[-0.01em] mb-2.5">
+                        {item.title}
+                      </h4>
+                      <p className="font-body text-[#94A3B8] text-sm leading-relaxed">{item.body}</p>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -275,17 +416,20 @@ export default function CaseStudyDevHub() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* ── The Challenge — Top Hero (solid DevHub pink) ── */}
+      <div id="define" className="scroll-mt-20">
       <StatementBanner
         bg="#FF4E7E"
-        kicker="A Rigid, Legacy Tool Built for One App and One User"
+        label="Phase 02 · Define"
         statement={
-          <>How might we evolve a rigid tool built for one app and one user into a scalable<br className="hidden md:block" />developer portal that supports multiple tenants, without missing our tight MVP deadline?</>
+          <>How might we turn a single app tool into a multi tenant portal<br className="hidden md:block" />without missing our MVP deadline?</>
         }
       />
+      </div>
       {/* ── Research & Business ROI ── */}
-      <section className="w-full py-14 md:py-20">
+      <section id="develop" className="w-full py-14 md:py-20 scroll-mt-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-center mb-0">
             <motion.div>
@@ -335,6 +479,7 @@ export default function CaseStudyDevHub() {
       </section>
 
       {/* ── Key Solutions & Features — rich alternating with mockups like Sdarim ── */}
+      <div id="deliver" className="scroll-mt-20">
       <section className="py-14 md:py-20 bg-[#090D16]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <SectionHeader
@@ -520,9 +665,12 @@ export default function CaseStudyDevHub() {
         beforeImage={{ src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "Before, Legacy DevHub portal" }}
         afterImage={{ src: "images/devhub/devhub.after.mockup.svg", alt: "After, Modern DevHub" }}
       />
+      </div>
 
       {/* ── Key Takeaways ── */}
-      <TakeawayGrid items={TAKEAWAYS} accent="#FF4E7E" />
+      <div id="reflection" className="scroll-mt-20">
+      <TakeawayGrid items={TAKEAWAYS} accent="#FF4E7E" numbered />
+      </div>
 
       <MoreProjects currentSlug="/case-study/dev-hub" />
 

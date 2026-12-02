@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ChevronDown, Eye, Check, User, UserCog } from "lucide-react";
+import { ArrowLeft, ChevronDown, Eye, Check, UserCog } from "lucide-react";
 import DoubleDiamondProcess from "@/components/portfolio/DoubleDiamondProcess";
 import CaseStudyRail from "@/components/portfolio/CaseStudyRail";
 import ddUserPlusUrl from "@/assets/dd-menu/user-round-plus.svg";
@@ -67,9 +67,22 @@ const RAIL_ITEMS = [
   { id: "reflection", label: "Reflection" },
 ];
 
+// Finance persona: same avatar as lucide's UserCog, with a $ in place of the cog,
+// so the two persona icons read as a matching pair.
+function FinanceAvatar({ size = 20 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="10" cy="7" r="4" />
+      <path d="M10.3 15H6a4 4 0 0 0-4 4v2" />
+      <path d="M18 12.5v9" />
+      <path d="M20.2 14h-3a1.4 1.4 0 0 0 0 2.8h1.6a1.4 1.4 0 0 1 0 2.8h-3" />
+    </svg>
+  );
+}
+
 const PERSONAS = [
   {
-    icon: <User size={20} />,
+    icon: <FinanceAvatar size={20} />,
     title: "The Finance Team Member",
     where: "Smaller companies",
     context: "Runs payables and approvals. In a small company, whoever owns finance also ends up adding new colleagues to the system.",
@@ -513,9 +526,6 @@ export default function CaseStudyUserCreationDoubleDiamond() {
                     </button>
                   ))}
                 </div>
-                <p className="font-body text-sm text-[#94A3B8] text-center mt-4">
-                  The original 4-step wizard flow · click to expand
-                </p>
               </div>
             </div>
         </div>
@@ -606,6 +616,63 @@ export default function CaseStudyUserCreationDoubleDiamond() {
           <>How might we let anyone add a user in seconds, without forcing <span className="whitespace-nowrap">Approver only</span> steps on roles that don't need them?</>
         }
       />
+
+      {/* ── Competitive Research ── */}
+      <section className="w-full py-14 md:py-20">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+          <div className="cs-split items-center mb-0">
+            <motion.div>
+              <SectionHeader title="Competitive Research" className="mb-6" />
+              <p className="font-body text-[#94A3B8] text-base leading-[1.7] mb-6 max-w-[450px]">
+                I looked at Mobbin for inspiration on how real products handle adding a new user, searching for something simple and intuitive. Three patterns came up again and again.
+              </p>
+              <div className="space-y-6 max-w-[450px]">
+                {[
+                  {
+                    label: "Full Page",
+                    body: "A dedicated page for adding a user, giving each field room to breathe.",
+                  },
+                  {
+                    label: "Accordion Modal",
+                    body: "Fields grouped into collapsible sections inside a single modal.",
+                  },
+                  {
+                    label: "Modal with Multiple Select Fields",
+                    body: "A compact modal using multiple select inputs to keep role and permission fields dense but scannable.",
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-5">
+                    <div className="w-8 h-8 rounded-full bg-[#F17E63]/8 border border-[#F17E63]/20 flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="font-label text-xs text-[#F17E63] font-normal">
+                        {i + 1}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-[#94A3B8] text-base mb-1">
+                        {item.label}
+                      </h3>
+                      <p className="font-body text-[#94A3B8] text-sm leading-relaxed">
+                        {item.body}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div>
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src="images/user-creation/competition research.svg"
+                  alt="Competitive research of add user patterns: full page, accordion modal, and modal with multi select fields"
+                  className="w-full h-auto block"
+                  loading="lazy"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
       </div>
 
       {/* ── 4. Develop ── */}

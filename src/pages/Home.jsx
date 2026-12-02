@@ -12,6 +12,7 @@ const PROJECTS = [
     id: 1,
     title: "Simplifying User Creation Flow",
     slug: "/case-study/user-creation",
+    company: "Tipalti",
     category: "B2B SaaS · Admin Experience",
     year: "2026",
     image: "images/user-creation/TM mockup.png",
@@ -24,6 +25,7 @@ const PROJECTS = [
     id: 2,
     title: "Modernizing DevHub",
     slug: "/case-study/dev-hub",
+    company: "Tipalti",
     category: "B2B SaaS · MVP to Scale",
     year: "2025",
     image: "images/devhub/devhub - my apps.png",
@@ -36,10 +38,11 @@ const PROJECTS = [
     id: 5,
     title: "Simplifying Sdarim's Workflow",
     slug: "/case-study/sdarim",
+    company: "OneDatAI",
     category: "B2B/Enterprise SaaS · System Redesign",
     year: "2023",
     image: "images/sdarim/1.1 Home Page_1x.png",
-    accent: "#0077FF",
+    accent: "#B47AFF",
     problem: "A cluttered, uncharacterized enterprise platform, four years old, with feature bloat and hidden power features.",
     solution: "Redesigned with navigation built around text labels, onboarding split into two paths, a master and detail model, and a modern aesthetic while keeping all existing functionality.",
     impact: "Reduced cognitive load for users without a technical background, uncovered hidden features, and gave the system a structure people could follow.",
@@ -55,8 +58,13 @@ export default function Home() {
   useEffect(() => {
     const id = location.state?.scrollTo;
     if (!id) return;
-    const target = document.getElementById(id);
-    target?.scrollIntoView({ behavior: "smooth" });
+    // "instant" = returning to where the visitor was (e.g. back from the CV to About):
+    // jump straight there instead of scrolling past the whole page.
+    const behavior = location.state?.instant ? "auto" : "smooth";
+    const t = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior });
+    }, 0);
+    return () => clearTimeout(t);
   }, [location.state]);
 
   return (

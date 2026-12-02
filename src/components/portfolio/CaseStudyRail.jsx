@@ -9,6 +9,8 @@ import React, { useEffect, useState } from "react";
 export default function CaseStudyRail({ items, accent = "#F17E63" }) {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
+  // Hidden once the site footer scrolls in: the rail tracks the case study, not the footer.
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -32,6 +34,9 @@ export default function CaseStudyRail({ items, accent = "#F17E63" }) {
         frac = Math.min(1, Math.max(0, (marker - a) / Math.max(1, b - a)));
       }
       setProgress((idx + frac) / Math.max(1, items.length - 1));
+
+      const footer = document.getElementById("contact") || document.querySelector("footer");
+      setHidden(!!footer && footer.getBoundingClientRect().top < window.innerHeight * 0.85);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -54,8 +59,11 @@ export default function CaseStudyRail({ items, accent = "#F17E63" }) {
   return (
     <nav
       aria-label="Case study sections"
-      className="hidden xl:block fixed right-6 top-1/2 -translate-y-1/2 z-40"
-      style={{ "--accent": accent }}
+      aria-hidden={hidden || undefined}
+      className={`hidden xl:block fixed right-6 top-1/2 z-40 transition-all duration-500 ease-out ${
+        hidden ? "opacity-0 translate-x-4 pointer-events-none" : "opacity-100 translate-x-0"
+      }`}
+      style={{ "--accent": accent, translate: "0 -50%" }}
     >
       <div className="relative">
         {/* Track + fill, running through the dot centres */}

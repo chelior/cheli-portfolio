@@ -21,7 +21,7 @@ const ALL_PROJECTS = [
     category: "B2B/Enterprise SaaS · System Redesign",
     slug: "/case-study/sdarim",
     image: "images/sdarim/1.1 Home Page_1x.png",
-    accent: "#0077FF",
+    accent: "#B47AFF",
   },
   {
     title: "InSightec: Uncovering Revenue Leaks Through Data Visualization",
@@ -39,12 +39,9 @@ export default function MoreProjects({ currentSlug }) {
     <section className="w-full px-6 md:px-12 py-14 md:py-20 bg-[#0F172A] border-t border-white/[0.06]">
       <div className="max-w-[1304px] mx-auto">
         <div className="mb-8 md:mb-10">
-          <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
+          <h2 className="font-subheading text-[#E2E8F0] text-[26px] md:text-[32px] leading-[1.2] tracking-[-0.02em] mt-0 mb-2">
             More Projects
           </h2>
-          <p className="font-body text-[#94A3B8] text-[15px] md:text-[16px] leading-relaxed max-w-[640px]">
-            Two more case studies from the same product design practice.
-          </p>
         </div>
 
         <div className="cs-split">

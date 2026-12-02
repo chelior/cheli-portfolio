@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import SiteFooter from "@/components/portfolio/SiteFooter";
 import {
   ArrowLeft,
@@ -96,6 +96,9 @@ const EDUCATION = [
 ];
 
 export default function Resume() {
+  // Opened from the About section? Then "Back" returns there instead of the top of the homepage.
+  const location = useLocation();
+  const returnTo = location.state?.returnTo;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -130,6 +133,7 @@ export default function Resume() {
         <div className="max-w-[1100px] mx-auto px-6 md:px-12 flex items-center justify-between h-16 md:h-20">
           <Link
             to="/"
+            state={returnTo ? { scrollTo: returnTo, instant: true } : undefined}
             className="inline-flex items-center gap-2 font-body text-[13px] font-normal uppercase tracking-[0.06em] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
           >
             <ArrowLeft size={15} />

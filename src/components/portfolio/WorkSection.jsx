@@ -1,12 +1,20 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 
 export default function WorkSection({ projects, onOpenProject }) {
   const [hoveredId, setHoveredId] = useState(null);
+  const reduce = useReducedMotion();
 
   return (
-    <section id="work" className="relative px-6 md:px-12 py-16 md:py-20 bg-[#090D16]">
+    // Curtain: pulled up 100vh over the hero's tall wrapper so it slides up over the
+    // pinned hero, with rounded top corners and a shadow cast upward.
+    <section
+      id="work"
+      className={`relative z-10 px-6 md:px-12 py-16 md:py-20 bg-[#090D16] ${
+        reduce ? "" : "-mt-[100vh] rounded-t-[32px] md:rounded-t-[48px] border-t border-white/[0.08] shadow-[0_-30px_60px_rgba(0,0,0,0.55)]"
+      }`}
+    >
       <div className="max-w-[1400px] mx-auto">
         {/* Section header — aligned with project grid tracks */}
         <motion.div className="mb-8 md:mb-10">
@@ -15,13 +23,17 @@ export default function WorkSection({ projects, onOpenProject }) {
           </h2>
         </motion.div>
 
-        {/* Project grid — one per row, full-width showcase — spotlight hover */}
-        <div
-          className="grid grid-cols-1 gap-4 md:gap-6"
-          onMouseLeave={() => setHoveredId(null)}
-        >
+        {/* Stacking cards — on desktop each card sticks near the top and the next one
+            slides over it. Each sticks a little lower than the one before, so a thin
+            edge of every earlier card stays visible, like a pile. Mobile scrolls normally. */}
+        <ol onMouseLeave={() => setHoveredId(null)}>
           {projects.map((project, i) => (
-            <div key={project.id} onMouseEnter={() => setHoveredId(project.id)}>
+            <li
+              key={project.id}
+              onMouseEnter={() => setHoveredId(project.id)}
+              className="mb-6 md:mb-[120px] last:mb-0 md:sticky"
+              style={{ top: `${96 + i * 20}px` }}
+            >
               <ProjectCard
                 project={project}
                 index={i}
@@ -29,9 +41,9 @@ export default function WorkSection({ projects, onOpenProject }) {
                 isDimmed={hoveredId !== null && hoveredId !== project.id}
                 isActive={hoveredId === project.id}
               />
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
