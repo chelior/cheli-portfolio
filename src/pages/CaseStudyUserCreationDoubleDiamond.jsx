@@ -934,7 +934,18 @@ export default function CaseStudyUserCreationDoubleDiamond() {
         />
       </section>
 
-      {/* ── 5b. Deliver — live prototype ── */}
+      {/* ── 5b. Deliver — Before & After ── */}
+      <BeforeAfterBlock
+        headingSize="feature-lg"
+        beforeImage={{ src: "images/user-creation/0ea01fb79_AddnewuserTM4.png", alt: "Before: Wizard with four steps for user creation flow" }}
+        afterImage={{ src: "images/user-creation/202bc23cf_Addnewusercollapes.svg", alt: "After: single screen dynamic modal" }}
+        captions={{
+          before: "4 disconnected steps, heavy abandonment, zero context.",
+          after: "A single unified modal with progressive disclosure.",
+        }}
+      />
+
+      {/* ── 5c. Deliver — live prototype ── */}
       <PrototypeSection
         headingSize="feature-lg"
         title="The Unified Flow: Designed for Speed and Certainty"
@@ -967,17 +978,6 @@ export default function CaseStudyUserCreationDoubleDiamond() {
       >
         <UserCreationPrototype />
       </PrototypeSection>
-
-      {/* ── 5c. Deliver — Before & After ── */}
-      <BeforeAfterBlock
-        headingSize="feature-lg"
-        beforeImage={{ src: "images/user-creation/0ea01fb79_AddnewuserTM4.png", alt: "Before: Wizard with four steps for user creation flow" }}
-        afterImage={{ src: "images/user-creation/202bc23cf_Addnewusercollapes.svg", alt: "After: single screen dynamic modal" }}
-        captions={{
-          before: "4 disconnected steps, heavy abandonment, zero context.",
-          after: "A single unified modal with progressive disclosure.",
-        }}
-      />
       </div>
 
       {/* ── 6. Reflection & Next Steps ── */}
