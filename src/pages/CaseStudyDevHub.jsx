@@ -239,9 +239,9 @@ export default function CaseStudyDevHub() {
             >
               <div className="w-full max-w-[560px]">
                 <img
-                  src="images/devhub/devhub - my apps.png"
+                  src="images/devhub/Desktop mockup.png"
                   alt="DevHub, a developer portal that supports multiple tenants"
-                  className="w-full h-auto object-contain block rounded-lg border border-border"
+                  className="w-full h-auto object-contain block"
                   loading="eager"
                 />
               </div>

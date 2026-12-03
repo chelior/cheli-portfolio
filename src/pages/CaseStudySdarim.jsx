@@ -401,7 +401,7 @@ export default function CaseStudySdarim() {
                 {
                   num: "01",
                   title: "Research & Discovery",
-                  desc: "Ran 10 stakeholder sessions and surveys, mapped workflows and pain points, and built a competitive research and inspiration board.",
+                  desc: "Conducted 10 stakeholder sessions and surveys, mapped workflows, and ran competitive research.",
                   color: "#B47AFF",
                   border: "border-[#B47AFF]/20",
                   glow: "rgba(180,122,255,0.25)",
