@@ -134,7 +134,7 @@ export default function Resume() {
           <Link
             to="/"
             state={returnTo ? { scrollTo: returnTo, instant: true } : undefined}
-            className="inline-flex items-center gap-2 font-body text-[13px] font-normal uppercase tracking-[0.06em] text-[#94A3B8] hover:text-[#F8FAFC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
+            className="inline-flex items-center gap-2 font-body text-[13px] font-normal uppercase tracking-[0.06em] text-[#94A3B8] hover:text-[#3B82F6] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
           >
             <ArrowLeft size={15} />
             Back to portfolio
@@ -152,10 +152,10 @@ export default function Resume() {
         >
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
             <div className="flex-1 min-w-0">
-              <p className="font-body text-sm text-[#64748B] mb-3 tracking-wide">
-                Product Designer · B2B SaaS · Fintech
-              </p>
-              <h1 className="font-heading text-[#F8FAFC] tracking-[-0.02em] text-[40px] md:text-[52px] leading-[0.95]">
+              <h1
+                className="font-heading bg-clip-text text-transparent tracking-[-0.02em] text-[40px] md:text-[52px] leading-[0.95]"
+                style={{ backgroundImage: "linear-gradient(90deg, #F17E63 0%, #FF4E7E 45%, #4DA3FF 100%)" }}
+              >
                 Cheli Gan Mor
               </h1>
               <p className="font-body font-normal text-[#94A3B8] text-[17px] md:text-[19px] leading-[1.4] mt-2.5">

@@ -17,13 +17,12 @@ import DoubleDiamondProcess from "@/components/portfolio/DoubleDiamondProcess";
 import CaseStudyRail from "@/components/portfolio/CaseStudyRail";
 import devhubPlusUrl from "@/assets/devhub-proto/plus.svg";
 import devhubEllipsisUrl from "@/assets/devhub-proto/ellipsis.svg";
-import AnimatedCounter from "@/components/portfolio/AnimatedCounter";
 
 const PROJECT_META = [
   { label: "Company", value: "Tipalti, Fintech" },
-  { label: "My role", value: "Product Designer" },
-  { label: "Timeline", value: "Oct 2025 to Dec 2025" },
-  { label: "Team", value: "Platform" },
+  { label: "My role", value: "Sole Product Designer" },
+  { label: "Timeline", value: "Oct 2025 to Dec 2025, shipped" },
+  { label: "Team", value: "Platform: PM, 3 engineers" },
 ];
 
 const PERSONAS = [
@@ -32,14 +31,14 @@ const PERSONAS = [
     title: "The Internal Developer",
     where: "Inside the client company",
     context: "An engineer employed by the business using Tipalti, integrating Tipalti's API directly into their company's own internal systems.",
-    need: "Manage API credentials, test against sandbox before going live, monitor usage through logs, and switch between apps and environments.",
+    need: "Create apps, manage their API credentials, pick the scopes each app needs, and run separate apps to test different integrations.",
   },
   {
     icon: <Building2 size={20} />,
     title: "The Agency Developer",
     where: "Outside the client company",
     context: "A third party or agency developer building the integration on behalf of a client company, without being employed by Tipalti or the client.",
-    need: "The same tools the internal developer relies on day to day: credentials, sandbox testing, logs, and app and environment management, from outside the client's team.",
+    need: "The same tools the internal developer relies on, from outside the client's team, often for more than one client company (payer).",
   },
 ];
 
@@ -49,28 +48,28 @@ const PROCESS_PHASES = [
     name: "Discover",
     mode: "Diverge",
     href: "#discover",
-    steps: ["Legacy single app, single user model", "Mapped sandbox vs production friction", "Scaling bottlenecks across teams"],
+    steps: ["Legacy tool: one app, one page", "Two developer personas", "Reliance on Tipalti support"],
   },
   {
     num: "02",
     name: "Define",
     mode: "Converge",
     href: "#define",
-    steps: ["Tenant management friction", "High support overhead", "Framing the HMW"],
+    steps: ["The original brief", "The MVP scope cut", "Framing the HMW"],
   },
   {
     num: "03",
     name: "Develop",
     mode: "Diverge",
     href: "#develop",
-    steps: ["Competitive benchmarking", "Design System alignment", "Scoping the MVP"],
+    steps: ["Benchmarking developer portals", "Exploring layouts and flows", "Design System alignment"],
   },
   {
     num: "04",
     name: "Deliver",
     mode: "Converge",
     href: "#deliver",
-    steps: ["Multi app hub & context switcher", "Live prototype", "Before & after"],
+    steps: ["Four key decisions", "Live prototype", "Before & after"],
   },
 ];
 
@@ -89,54 +88,66 @@ const RAIL_ITEMS = [
 const SOLUTIONS = [
   {
     num: "01",
-    label: "Multiple Apps, Multiple Users",
-    subtitle: "Flexible IA for today and tomorrow's teams",
+    label: "From One Page to a Home Page",
+    subtitle: "How to show many apps at once",
     reason:
-      "Legacy DevHub locked teams into a single app and user context. We redesigned the information architecture into a unified hub for multiple apps, while reserving deliberate UI touchpoints for future team permissions and collaboration in phase two.",
-    beforeLabel: "BEFORE (PAIN)",
-    beforeBody: "Locked to a single app + single user, blocking team collaboration.",
-    afterLabel: "AFTER (SOLUTION)",
-    afterBody: "A hub for multiple apps, with clear entry points for future team permissions.",
+      "With one app, the legacy tool had no home page. With many, I had to decide how to show them: a table, cards, widgets, or a toggle between table and cards. I wanted the toggle, since cards suit a few apps and tables suit many. But at launch most developers would have only a few apps, so I went with cards only. Benchmarking developer portals showed a clear split between what goes on the card and what stays on the app page, so each card shows only what developers need at a glance: app name, Client ID with one-click copy, and who created it and when.",
+    beforeLabel: "BEFORE",
+    beforeBody: "One app, one page. No way to run separate apps for different integrations.",
+    afterLabel: "MY DECISION",
+    afterBody: "A home page of app cards, sized for the few apps each developer has at launch.",
     image: "images/devhub/devhub - my apps.png",
   },
   {
     num: "02",
-    label: "Context Visibility & Scalable Navigation",
-    subtitle: "Clear environment context today, easy expansion tomorrow",
+    label: "Creating an App with Two Flow Types",
+    subtitle: "A modal or a page, and when to choose the flow",
     reason:
-      "To prevent costly mistakes across payer environments, we added a persistent context anchor in the global header. For the MVP, we intentionally kept it static, avoiding confusing dropdown affordances while keeping the navigation modular for upcoming switcher functionality.",
-    beforeLabel: "BEFORE (PAIN)",
-    beforeBody: "Legacy navigation either lacked clear visibility of the active payer context or offered confusing controls that caused workflow errors.",
-    afterLabel: "AFTER (SOLUTION)",
-    afterBody: "Kept the active payer context visible in the top header and removed the dropdown chevron for the MVP, so users aren't misled before we add support for switching between payers.",
-    image: "images/devhub/prototype/payersnamemockup2.svg",
+      "Client credentials flow was added alongside Authorization code flow, and each needs different settings. I had to decide where creation lives, a full page or a modal, and when developers pick the flow, before creation or inside it. I chose a modal with the flow type as the first field, and the fields adapt to that choice: Return URLs only appear for Authorization code flow. Modals are Tipalti's existing pattern for creating items, and developers are likely to set up several apps in a row, then refine each one on its full edit page.",
+    beforeLabel: "BEFORE",
+    beforeBody: "One flow type with one fixed set of settings.",
+    afterLabel: "MY DECISION",
+    afterBody: "One creation modal for both flows. The fields change with the flow type.",
+    image: "images/devhub/9d97eb3bc_2createapppopup.svg",
   },
   {
     num: "03",
-    label: "Performant Data Grids",
-    subtitle: "Audit logs at enterprise scale",
+    label: "Showing Context Without a False Promise",
+    subtitle: "The payer name in the header",
     reason:
-      "Legacy logs were slow and difficult to scan. Using core Design System patterns, we introduced virtualized scrolling and filtering across multiple columns, transforming raw data dumps into an intuitive troubleshooting surface built for scale.",
-    beforeLabel: "BEFORE (PAIN)",
-    beforeBody: "Slow, unfiltered tables with poor scanability at scale.",
-    afterLabel: "AFTER (SOLUTION)",
-    afterBody: "Design System grids that are fast, filterable, and ready for audits.",
+      "The original brief included switching between payers, so agency developers could move between the client companies they work for. Switching was cut from the MVP, so each developer works under one payer. I kept the payer name visible but removed the dropdown chevron, so the header doesn't suggest an action that doesn't exist yet.",
+    beforeLabel: "THE RISK",
+    beforeBody: "A chevron next to the payer name would suggest switching, which the MVP doesn't support.",
+    afterLabel: "MY DECISION",
+    afterBody: "The payer name stays visible, with no chevron, so it doesn't look clickable.",
+    image: "images/devhub/prototype/payersnamemockup2.svg",
+  },
+  {
+    num: "04",
+    label: "Finding the Right Scopes Fast",
+    subtitle: "Search in both the create modal and the edit page",
+    reason:
+      "Every app needs a set of API scopes, permissions like tipalti.api.payee.read. There are dozens of them, with long names that look almost the same. In the legacy tool, developers picked them from a long checkbox list with no search, scanning line by line. I replaced it with a multi-select field with search, used in both the create modal and the edit page. Developers type part of a name and the list filters instantly. Selected scopes collapse into chips, and the full selection appears below in columns, so it's easy to review.",
+    beforeLabel: "BEFORE",
+    beforeBody: "A long checkbox list with no search. Developers scanned dozens of near-identical names.",
+    afterLabel: "MY DECISION",
+    afterBody: "A searchable multi-select. Type part of a name, pick it, and review the full selection at a glance.",
     image: "images/devhub/prototype/oldnew1.svg",
   },
 ];
 
 const TAKEAWAYS = [
   {
-    title: "MVP as a Finished Experience",
-    body: "I learned to treat an MVP as a finished product: fully polished from day one, with the architecture ready for future scale.",
+    title: "Scoping Is a Design Decision",
+    body: "Choosing what not to ship, and how to hide the gaps, shaped the MVP more than any single screen.",
   },
   {
-    title: "Designing Within Backend Reality",
-    body: "Partnering with engineering early helped me turn rigid legacy constraints into clear, scalable user flows.",
+    title: "Every Cut Needs a UI Decision",
+    body: "When a feature is cut, the interface still has to handle its absence, like removing the chevron so the header doesn't promise switching.",
   },
   {
-    title: "Reducing Support Overhead",
-    body: "External developers test on their own, so internal teams spend less time on support.",
+    title: "Decide What Shows at a Glance",
+    body: "Going from one app to many meant choosing what earns a spot on the card, and what waits for the app page.",
   },
 ];
 
@@ -167,7 +178,7 @@ export default function CaseStudyDevHub() {
           <Link
             to="/"
             state={{ scrollTo: "work" }}
-            className="flex items-center gap-2 font-body text-[14px] font-normal uppercase tracking-[0.06em] text-[#F8FAFC]/50 hover:text-[#FF4E7E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4E7E] rounded"
+            className="flex items-center gap-2 font-body text-[14px] font-normal uppercase tracking-[0.06em] text-[#F8FAFC]/50 hover:text-[#3B82F6] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
           >
             <ArrowLeft size={15} />
             Back to Work
@@ -203,7 +214,7 @@ export default function CaseStudyDevHub() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-[#94A3B8] text-[17px] md:text-[20px] leading-relaxed max-w-xl mb-8"
               >
-                I turned Tipalti's legacy tool, built for one app and one user, into a scalable developer portal that supports multiple tenants and lets developers test APIs themselves.
+                Tipalti's developer portal supported one app per developer, on a single page. As the sole designer, I redesigned it into a hub for multiple apps, then scoped it down to an MVP that could ship on deadline.
               </motion.p>
 
               {/* Project at a glance */}
@@ -240,7 +251,7 @@ export default function CaseStudyDevHub() {
               <div className="w-full max-w-[560px]">
                 <img
                   src="images/devhub/Desktop mockup.png"
-                  alt="DevHub, a developer portal that supports multiple tenants"
+                  alt="DevHub, a developer portal for multiple apps"
                   className="w-full h-auto object-contain block"
                   loading="eager"
                 />
@@ -258,7 +269,7 @@ export default function CaseStudyDevHub() {
             <div className="mx-auto">
               <ZoomableImage
                 src="images/devhub/Herolargemockupdevhub 1.svg"
-                alt="DevHub, the finalized developer portal supporting multiple tenants"
+                alt="DevHub, the redesigned developer portal for multiple apps"
                 imgClassName="w-full h-auto object-contain block"
                 loading="eager"
               />
@@ -273,7 +284,7 @@ export default function CaseStudyDevHub() {
           <SectionHeader
             eyebrow="The Process"
             title="How I Worked"
-            subtitle="I followed the Double Diamond: started with the legacy tool's constraints, narrowed down to the real bottleneck, explored directions against a tight MVP deadline, and delivered a scalable portal."
+            subtitle="I followed the Double Diamond: mapped the legacy tool's limits, defined the brief and the MVP cut, explored layouts and flows, and delivered four key decisions."
           />
           <DoubleDiamondProcess phases={PROCESS_PHASES} accent="#FF4E7E" />
         </div>
@@ -289,10 +300,10 @@ export default function CaseStudyDevHub() {
               <SectionHeader as="h2" size="feature" eyebrow="Phase 01 · Discover" title="Where We Started: The Legacy Tool" className="mb-6" />
               <div className="space-y-4 max-w-xl">
                 <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  Tipalti’s legacy DevHub was originally built for a simple "one app, one user" model.
+                  Tipalti’s legacy DevHub was built around one app and one developer. The whole product was a single app page.
                 </p>
                 <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  As enterprise customers scaled, engineering teams needed to collaborate across sandboxes and production environments. Instead, the legacy tool locked them into isolated setups with shared credentials, no hierarchy, and heavy reliance on internal support just to run baseline checks.
+                  Developers couldn't run separate apps to test different integrations, and many needed help from Tipalti's team just to test an API connection. For a tool built for the product's most technical users, it did very little.
                 </p>
               </div>
             </motion.div>
@@ -374,26 +385,31 @@ export default function CaseStudyDevHub() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-start">
             <motion.div>
-              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="Scaling Beyond a Single Developer" className="mb-7" />
-              <p className="font-body text-[#94A3B8] text-base leading-relaxed">
-                As enterprise engineering teams grew, an architecture built for a single user created immediate operational bottlenecks across environments.
-              </p>
+              <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="The Brief, and What Changed" className="mb-7" />
+              <div className="space-y-4">
+                <p className="font-body text-[#94A3B8] text-base leading-relaxed">
+                  The brief was to turn DevHub into a place where multiple developers manage multiple apps, including agency developers who work across several payers (client companies). At the same time, a second authorization type, Client credentials flow, was added alongside Authorization code flow, which changed how apps are created.
+                </p>
+                <p className="font-body text-[#94A3B8] text-base leading-relaxed">
+                  Midway, the MVP deadline cut the scope to multiple apps only. My job became to decide what the first version shows, and make sure it doesn't feel cut or promise features that aren't there.
+                </p>
+              </div>
             </motion.div>
 
             <motion.div>
               <div className="divide-y divide-white/10">
                 {[
                   {
-                    title: "Tenant Management Friction",
-                    body: "No workspace hierarchy to manage multiple apps or switch between environments.",
+                    title: "One App, One Page",
+                    body: "No way to manage multiple apps, or run separate apps for different integrations.",
                   },
                   {
-                    title: "High Support Overhead",
-                    body: "External developers relied on internal teams for basic testing and troubleshooting, stalling integrations.",
+                    title: "Dependence on Support",
+                    body: "Developers needed help from Tipalti's team for basic API testing, which slowed integrations down.",
                   },
                   {
                     title: "Strict MVP Constraints",
-                    body: "Needed to support multiple apps immediately, while structuring the foundation for future team governance.",
+                    body: "Only multiple apps made the MVP. Team features and payer switching were cut for the deadline.",
                   },
                 ].map((item, i) => (
                   <motion.div
@@ -424,25 +440,25 @@ export default function CaseStudyDevHub() {
         bg="#FF4E7E"
         label="Phase 02 · Define"
         statement={
-          <>How might we turn a single app tool into a multi tenant portal<br className="hidden md:block" />without missing our MVP deadline?</>
+          <>How might we turn a one-app tool into a multi-app hub,<br className="hidden md:block" />within a tight MVP scope?</>
         }
       />
       </div>
-      {/* ── Research & Business ROI ── */}
+      {/* ── Research ── */}
       <section id="develop" className="w-full py-14 md:py-20 scroll-mt-20">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="cs-split items-center mb-0">
             <motion.div>
-              <SectionHeader title="Research & Business ROI" className="mb-6" />
+              <SectionHeader title="Research" className="mb-6" />
               <div className="space-y-6 max-w-[450px]">
                 {[
                   {
                     label: "Competitive Benchmarking",
-                    body: "Analyzed YouTube demos and walkthroughs of leading developer portals to identify best practices and establish the core concept for DevHub.",
+                    body: "Compared demos and walkthroughs of leading developer portals. They showed a consistent pattern for what belongs on an app card and what belongs on the app page, which shaped the DevHub home page.",
                   },
                   {
                     label: "Design System Alignment",
-                    body: "Led the move to Tipalti's modern Design System instead of patching legacy code, so components stay consistent and reusable.",
+                    body: "Built DevHub on Tipalti's modern Design System instead of patching the legacy UI, so it matches the rest of the product.",
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-5">
@@ -468,7 +484,7 @@ export default function CaseStudyDevHub() {
               <div className="rounded-2xl overflow-hidden">
                 <img
                   src="images/devhub/Research & Business ROI.svg"
-                  alt="Research and business ROI breakdown"
+                  alt="Benchmarked developer portals"
                   className="w-full h-auto block"
                   loading="lazy"
                 />
@@ -478,13 +494,13 @@ export default function CaseStudyDevHub() {
         </div>
       </section>
 
-      {/* ── Key Solutions & Features — rich alternating with mockups like Sdarim ── */}
+      {/* ── Key Design Decisions: alternating text and mockups like Sdarim ── */}
       <div id="deliver" className="scroll-mt-20">
       <section className="py-14 md:py-20 bg-[#090D16]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <SectionHeader
-            title="Key Solutions & Features"
-            subtitle="I built the new developer portal around three solutions, each addressing a bottleneck from the legacy system and preparing it for future scale."
+            title="Key Design Decisions"
+            subtitle="As the sole designer, I made four decisions that shaped the MVP. Each one balanced what developers needed now against what the deadline allowed."
           />
 
           <div className="space-y-20 md:space-y-28">
@@ -500,7 +516,8 @@ export default function CaseStudyDevHub() {
                       <h3 className="font-heading text-[#F1F5F9] text-[22px] tracking-[-0.02em] mb-1">
                         {sol.label}
                       </h3>
-                      {sol.subtitle && <p className="text-sm text-[#94A3B8] mb-6">{sol.subtitle}</p>}
+                      {sol.subtitle && <p className="text-sm text-[#94A3B8] mb-4">{sol.subtitle}</p>}
+                      {sol.reason && <p className="font-body text-[#94A3B8] text-base leading-relaxed mb-6">{sol.reason}</p>}
 
                       <div className="relative">
                         <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -544,89 +561,10 @@ export default function CaseStudyDevHub() {
             ))}
           </div>
 
-          {/* Quantifiable ROI — same card style as Sdarim's Quantitative Findings */}
-          <motion.div className="mt-16 md:mt-20">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <motion.div
-                className="bg-[#111827] border border-[#f1f5f9] rounded-2xl transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
-                style={{ padding: "32px 28px", boxShadow: "0 4px 20px -2px rgba(0, 0, 0, 0.04)", }}
-              >
-                <span className="inline-block font-label text-[11px] font-medium tracking-wider uppercase px-2.5 py-1 rounded-md mb-3 text-[#FF4E7E] bg-[#FF4E7E]/10 border border-[#FF4E7E]/20">
-                  Quantifiable ROI
-                </span>
-                <motion.span className="block text-5xl font-bold tracking-tight text-[#E2E8F0] mb-3 tabular-nums">
-                  <AnimatedCounter value={27} suffix="%" duration={1350} />
-                </motion.span>
-                <motion.div
-                  className="rounded-full"
-                  style={{ height: "5px", background: "linear-gradient(90deg, #FF4E7E, #FF8FAB)", borderRadius: "9999px", marginBottom: "16px", }}
-                 />
-                <p className="text-[14px] leading-[1.5] text-[#94A3B8]">
-                  Reduction in engineering effort: we saved{" "}
-                  <span className="text-[#E2E8F0]">35 dev days</span> (from 168 down to 133).
-                </p>
-              </motion.div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
       <ImageLightbox src={lightbox?.src} alt={lightbox?.alt || ""} isOpen={!!lightbox} onClose={() => setLightbox(null)} />
-
-      {/* ── Detailed Design: 3-column component craft showcase ── */}
-      <section className="w-full py-14 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <motion.div>
-            <SectionHeader as="h3" size="feature" eyebrow="Component Craft & Edge Cases" title="Detailed Design" className="mb-5" />
-            <p className="font-body text-[#94A3B8] text-base leading-relaxed max-w-[720px]">
-              Precision at the component level: balancing enterprise data density with developer clarity.
-            </p>
-          </motion.div>
-
-          <div className="cs-split mt-12">
-            {[
-              {
-                image: "images/devhub/Edit application - Client credentials flow.svg",
-                imageAlt: "Edit application: Client credentials flow with client ID and secret",
-                tag: "API Credentials & Security",
-                title: "Persistent Trust & Controlled Exposure",
-                body: "Masked secrets by default, revealed with one click, with instant clipboard feedback to prevent accidental exposure during workflows.",
-              },
-              {
-                image: "images/devhub/authorization card.svg",
-                imageAlt: "Authorization card showing app scopes and permissions",
-                tag: "Dense Data Tables",
-                title: "App Hierarchy & Lifecycle",
-                body: "Filtering across multiple parameters, with sticky headers, designed for scanning large volumes of webhook events without a page reload.",
-              },
-              {
-                image: "images/devhub/top bar.svg",
-                imageAlt: "DevHub top bar with environment context and navigation",
-                tag: "Environment Guardrails",
-                title: "Context Anchors for Safer Staging",
-                body: "Explicit environment badges ensuring developers never trigger live production actions while testing in sandboxes.",
-              },
-            ].map((item, i) => (
-              <motion.div key={item.tag}>
-                <div className="border border-white/10 rounded-xl bg-[#0B0F17] shadow-xl p-4">
-                  <ZoomableImage
-                    src={item.image}
-                    alt={item.imageAlt}
-                    imgClassName="block w-full h-auto"
-                  />
-                </div>
-                <span className="font-label text-[11px] tracking-widest uppercase block mt-6 mb-3 text-[#F8FAFC]/45">
-                  {item.tag}
-                </span>
-                <h4 className="font-heading text-[#E2E8F0] text-[18px] leading-[1.3] tracking-[-0.01em] mb-3">
-                  {item.title}
-                </h4>
-                <p className="font-body text-[#94A3B8] text-sm leading-relaxed">{item.body}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── Live Prototype Experience ── */}
       <PrototypeSection
