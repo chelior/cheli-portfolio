@@ -178,7 +178,7 @@ const ITERATIONS = [
     label: "Full Screen Page",
     tag: "Considered",
     tradeOff: "High Cognitive Load",
-    reason: "The full screen page hid the data table, so users lost their place.",
+    reason: "Loss of orientation between pages.",
     image: "images/user-creation/Design Explorations & Trade-offs /wireframe-01-full-page.png",
     alt: "Full Screen Page: wireframe concept",
     isWinner: false,

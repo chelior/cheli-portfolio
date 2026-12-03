@@ -17,9 +17,12 @@ export default function HeroSection() {
   const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
 
   // 0 at the top of the page, 1 when the curtain has fully covered the hero.
+  // scrollY is sprung first so the choreography eases between scroll ticks
+  // instead of snapping to the raw, jumpy scroll position.
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
-  const progress = useTransform(scrollY, (v) =>
+  const smoothScrollY = useSpring(scrollY, { stiffness: 120, damping: 24, mass: 0.5 });
+  const progress = useTransform(smoothScrollY, (v) =>
     reduce ? 0 : Math.min(1, Math.max(0, v / ((window.innerHeight * PIN_VH) / 100)))
   );
   const titleScale = useTransform(progress, [0, 0.6], [1, 0.82]);
