@@ -38,12 +38,12 @@ const EXPERIENCE = [
     ],
   },
   {
-    company: "One BI",
+    company: "One DatAI",
     role: "UX/UI Designer",
     period: "2021 to 2025",
-    location: "B2B Data & BI Platforms",
+    location: "B2B Data & SaaS",
     bullets: [
-      "Designed BI dashboards dense with data, data visualizations (charts, KPIs) and tables holding large volumes of data for enterprise clients, turning complex data into clear views ready for decisions.",
+      "Designed BI dashboards dense with data, data visualizations and tables holding large volumes of data for enterprise clients, turning complex data into clear views ready for decisions.",
       "Led discovery, user interviews and usability testing, driving iterations grounded in data.",
       "Delivered projects across pharma, medical device and public sector clients, including the Israel National Digital Agency and Strauss.",
     ],
@@ -163,7 +163,7 @@ export default function Resume() {
               </p>
 
               <p className="font-body text-[#94A3B8] text-[15px] md:text-[16px] leading-[1.7] mt-6 max-w-[640px]">
-                I&apos;m a product designer with 4+ years of experience creating digital products. I turn complex
+                I&apos;m a product designer with 5 years of experience creating digital products. I turn complex
                 ideas into clean, intuitive designs. I use AI to speed up my research and rapid sketching, then
                 keep refining my process alongside the teams I work with.
               </p>
@@ -217,7 +217,7 @@ export default function Resume() {
                 <div className="space-y-3">
                   <div className="flex justify-between items-baseline gap-4">
                     <span className="font-body text-sm text-[#94A3B8]">Experience</span>
-                    <span className="font-body text-sm text-[#F8FAFC] font-medium">4+ Years</span>
+                    <span className="font-body text-sm text-[#F8FAFC] font-medium">5 Years</span>
                   </div>
                   <div className="h-px bg-white/[0.06]" />
                   <div className="flex justify-between items-baseline gap-4">
@@ -242,7 +242,7 @@ export default function Resume() {
           </div>
           <h2 className="font-heading text-[#F8FAFC] text-[20px] tracking-[-0.02em]">Work Experience</h2>
           <div className="flex-1 h-px bg-white/[0.08] ml-2 hidden md:block" />
-          <span className="font-body text-sm text-[#64748B] hidden md:block">4+ Years</span>
+          <span className="font-body text-sm text-[#64748B] hidden md:block">5 Years</span>
         </motion.div>
 
         {/* ── Two-column layout — cards top-aligned ── */}

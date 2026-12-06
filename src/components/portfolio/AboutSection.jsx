@@ -13,7 +13,7 @@ const INTERESTS = [
 // picked out in the site's neutral blue instead of bold, so the text stays light.
 const LEDE = "I'm a product designer who enjoys untangling messy workflows and turning them into clear, human experiences.";
 const PARAGRAPHS = [
-  "Over 4 years of experience, most recently in [[fintech at Tipalti]], designing B2B tools for [[finance and admin teams]].",
+  "Over 5 years of experience, most recently in [[fintech at Tipalti]], designing B2B tools for [[finance and admin teams]].",
   "Outside of design, you'll often find me reading, hosting family and friends, or down some rabbit hole. I love [[learning new things]], and having a [[full stack developer partner]] means tech conversations never stop at the office.",
 ];
 
