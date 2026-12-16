@@ -53,13 +53,19 @@ export default function HeroSection() {
         className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col items-center text-center"
       >
         <h1 className="font-heading text-[#F8FAFC] tracking-[-0.02em] text-[9vw] sm:text-[64px] md:text-[112px] lg:text-[148px] leading-[1.05] md:leading-[0.95] max-w-[1400px]">
-          <Line delay={0.4}>Hi, I'm Cheli Gan Mor,</Line>{" "}
+          <Line delay={0.4}>
+            {/* Mobile: bigger, on two lines ("Hi, I'm" / "Cheli Gan Mor,"). sm and up: as before. */}
+            <span className="block text-[13vw] leading-[1] sm:inline sm:text-[1em] sm:leading-[inherit]">
+              Hi, I'm<br className="sm:hidden" /> Cheli Gan Mor,
+            </span>
+          </Line>{" "}
           <Line delay={0.55}>
+            {/* Mobile: same bigger size, on two lines ("product" / "designer."). */}
             <span
-              className="bg-clip-text text-transparent"
+              className="block text-[13vw] leading-[1] sm:inline sm:text-[1em] sm:leading-[inherit] bg-clip-text text-transparent"
               style={{ backgroundImage: "linear-gradient(90deg, #F17E63 0%, #FF4E7E 45%, #4DA3FF 100%)" }}
             >
-              product designer.
+              product<br className="sm:hidden" /> designer.
             </span>
           </Line>
         </h1>
@@ -139,40 +145,66 @@ function HeroGlows({ springX, springY, progress }) {
 }
 
 const SHAPES = [
-  // Evenly spaced around the perimeter, always clear of the centered text block.
+  // Desktop set: evenly spaced around the perimeter, clear of the centered text block.
   // Top band — clear above the text on every breakpoint
-  { type: "ring", color: "#FF4E7E", top: "9%", left: "8%", size: 52, depth: 1.5, mobile: true },
-  { type: "diamond", color: "#F17E63", top: "11%", left: "30%", size: 28, depth: 2.4, mobile: true },
-  { type: "diamond", color: "#4DA3FF", top: "11%", left: "70%", size: 28, depth: 2.2, mobile: true },
-  { type: "cross", color: "#FF4E7E", top: "9%", left: "88%", size: 32, depth: 1.6, mobile: true },
-  // Side gutters — desktop only (text spans the full width on mobile)
+  { type: "ring", color: "#FF4E7E", top: "9%", left: "8%", size: 52, depth: 1.5 },
+  { type: "diamond", color: "#F17E63", top: "11%", left: "30%", size: 28, depth: 2.4 },
+  { type: "diamond", color: "#4DA3FF", top: "11%", left: "70%", size: 28, depth: 2.2 },
+  { type: "cross", color: "#FF4E7E", top: "9%", left: "88%", size: 32, depth: 1.6 },
+  // Side gutters
   { type: "triangle", color: "#4DA3FF", top: "44%", left: "6%", size: 30, depth: 2.2 },
   { type: "square", color: "#F17E63", top: "44%", left: "90%", size: 34, depth: 1.8 },
   // Bottom band — below the text block
-  { type: "cross", color: "#F17E63", top: "88%", left: "8%", size: 30, depth: 1.4, mobile: true },
+  { type: "cross", color: "#F17E63", top: "88%", left: "8%", size: 30, depth: 1.4 },
   { type: "zigzag", color: "#4DA3FF", top: "86%", left: "30%", size: 44, depth: 2.5 },
   { type: "ring", color: "#FF4E7E", top: "86%", left: "70%", size: 26, depth: 1.7 },
-  { type: "diamond", color: "#F17E63", top: "88%", left: "88%", size: 36, depth: 2, mobile: true },
+  { type: "diamond", color: "#F17E63", top: "88%", left: "88%", size: 36, depth: 2 },
   // InSightec purple — one in each band, all clear of the title
-  { type: "square", color: "#B47AFF", top: "5%", left: "50%", size: 26, depth: 2.1, mobile: true },
+  { type: "square", color: "#B47AFF", top: "5%", left: "50%", size: 26, depth: 2.1 },
   { type: "ring", color: "#B47AFF", top: "26%", left: "4%", size: 36, depth: 1.9 },
   { type: "triangle", color: "#B47AFF", top: "26%", left: "93%", size: 28, depth: 2.3 },
   { type: "zigzag", color: "#B47AFF", top: "68%", left: "92%", size: 36, depth: 1.6 },
   { type: "cross", color: "#B47AFF", top: "70%", left: "5%", size: 26, depth: 2.4 },
-  { type: "diamond", color: "#B47AFF", top: "93%", left: "62%", size: 24, depth: 1.8, mobile: true },
+  { type: "diamond", color: "#B47AFF", top: "93%", left: "62%", size: 24, depth: 1.8 },
+];
+
+// Mobile has its own set: smaller shapes scattered through the whole hero, from just
+// under the navbar to the bottom edge. Only the band holding the title and subtitle
+// (about 31-69% of the height) stays clear, so no shape ever sits on the text.
+const MOBILE_SHAPES = [
+  // Above the text
+  { type: "ring", color: "#FF4E7E", top: "13%", left: "12%", size: 36, depth: 1.5 },
+  { type: "diamond", color: "#F17E63", top: "12%", left: "55%", size: 20, depth: 2.4 },
+  { type: "cross", color: "#4DA3FF", top: "16%", left: "86%", size: 24, depth: 1.6 },
+  { type: "square", color: "#B47AFF", top: "21%", left: "34%", size: 20, depth: 2.1 },
+  { type: "triangle", color: "#F17E63", top: "22%", left: "70%", size: 22, depth: 2.2 },
+  { type: "zigzag", color: "#4DA3FF", top: "27%", left: "8%", size: 30, depth: 1.8 },
+  { type: "diamond", color: "#B47AFF", top: "28%", left: "88%", size: 20, depth: 2 },
+  // Below the text
+  { type: "cross", color: "#FF4E7E", top: "72%", left: "14%", size: 22, depth: 1.4 },
+  { type: "ring", color: "#4DA3FF", top: "72%", left: "62%", size: 28, depth: 1.7 },
+  { type: "triangle", color: "#B47AFF", top: "79%", left: "38%", size: 22, depth: 2.3 },
+  { type: "square", color: "#F17E63", top: "79%", left: "86%", size: 20, depth: 2 },
+  { type: "diamond", color: "#4DA3FF", top: "86%", left: "12%", size: 22, depth: 2.2 },
+  { type: "zigzag", color: "#FF4E7E", top: "86%", left: "60%", size: 30, depth: 1.6 },
+  { type: "cross", color: "#F17E63", top: "92%", left: "34%", size: 22, depth: 2.4 },
+  { type: "ring", color: "#B47AFF", top: "91%", left: "82%", size: 30, depth: 1.9 },
 ];
 
 function FloatingShapes({ springX, springY, progress }) {
   return (
     <div className="absolute inset-0 pointer-events-none">
       {SHAPES.map((shape, i) => (
-        <FloatingShape key={i} shape={shape} index={i} springX={springX} springY={springY} progress={progress} />
+        <FloatingShape key={`d${i}`} shape={shape} index={i} springX={springX} springY={springY} progress={progress} className="hidden md:block" />
+      ))}
+      {MOBILE_SHAPES.map((shape, i) => (
+        <FloatingShape key={`m${i}`} shape={shape} index={i} springX={springX} springY={springY} progress={progress} className="md:hidden" />
       ))}
     </div>
   );
 }
 
-function FloatingShape({ shape, index, springX, springY, progress }) {
+function FloatingShape({ shape, index, springX, springY, progress, className }) {
   // Direction from the center of the hero to this shape: on scroll it flies further
   // out along that line, spins (alternating directions) and grows a little.
   const dx = parseFloat(shape.left) - 50;
@@ -186,7 +218,7 @@ function FloatingShape({ shape, index, springX, springY, progress }) {
   const style = { x: tx, y: ty, rotate: rot, position: "absolute", top: shape.top, left: shape.left };
 
   return (
-    <motion.div style={style} className={shape.mobile ? "" : "hidden md:block"} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.5 + index * 0.08 }}>
+    <motion.div style={style} className={className} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.5 + index * 0.08 }}>
       <motion.div style={{ scale: grow }}>
         <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 3 + index * 0.3, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}>
           <ShapeSVG shape={shape} />

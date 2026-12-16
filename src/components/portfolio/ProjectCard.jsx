@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
@@ -24,7 +24,19 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
 
   const isWip = project.wip;
   const accent = project.accent || "#3B82F6";
-  const showAccent = (isActive || isHovered) && !isWip;
+  // Touch screens have no hover, so there the cards always show their project color.
+  const [noHover, setNoHover] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none)");
+    const update = () => setNoHover(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const showAccent = (isActive || isHovered || noHover) && !isWip;
+  // Lift and cursor glow are pointer effects, so only on real hover.
+  const isLifted = (isActive || isHovered) && !isWip;
 
   const handleClick = () => {
     if (isWip) return;
@@ -46,7 +58,7 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
         onClick={handleClick}
         onMouseEnter={() => !isWip && setIsHovered(true)}
         onMouseLeave={() => !isWip && setIsHovered(false)}
-        className={`relative grid grid-cols-1 md:grid-cols-2 items-center w-full text-left rounded-[24px] border overflow-hidden transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090D16] ${showAccent ? "-translate-y-1" : ""} ${isWip ? "cursor-default" : ""}`}
+        className={`relative grid grid-cols-1 md:grid-cols-2 items-center w-full text-left rounded-[24px] border overflow-hidden transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090D16] ${isLifted ? "-translate-y-1" : ""} ${isWip ? "cursor-default" : ""}`}
         style={{
           background: `linear-gradient(100deg, #111827 0%, #111827 45%, ${accent}14 100%), #111827`,
           borderColor: showAccent ? `${accent}99` : "rgba(255,255,255,0.08)",
@@ -58,7 +70,7 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
-            opacity: showAccent ? 1 : 0,
+            opacity: isLifted ? 1 : 0,
             background: `radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), ${accent}26, transparent 65%)`,
           }}
         />
@@ -74,7 +86,7 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
             {project.category}
             {project.year ? ` · ${project.year}` : ""}
           </p>
-          <h3 className="font-heading text-[#F8FAFC] text-[26px] md:text-[32px] lg:text-[36px] tracking-[-0.02em] leading-[1.15] mb-4 transition-colors duration-300 group-hover:text-[var(--accent)]">
+          <h3 className="font-heading text-[26px] md:text-[32px] lg:text-[36px] tracking-[-0.02em] leading-[1.15] mb-4 transition-colors duration-300" style={{ color: showAccent ? accent : "#F8FAFC" }}>
             {project.title}
           </h3>
           {project.impact && (
