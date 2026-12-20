@@ -38,7 +38,7 @@ const PROJECTS = [
     id: 5,
     title: "Simplifying Sdarim's Workflow",
     slug: "/case-study/sdarim",
-    company: "OneDatAI",
+    company: "Sdarim",
     category: "B2B/Enterprise SaaS · Operations",
     year: "2023",
     image: "images/sdarim/1.1 Home Page_1x.png",
