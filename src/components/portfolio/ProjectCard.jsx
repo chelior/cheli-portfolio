@@ -166,8 +166,8 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={`w-full h-auto object-contain block transition-opacity duration-500 ease-out ${
-                    project.video && isLifted ? "opacity-0 delay-300" : "opacity-100"
+                  className={`w-full h-auto object-contain block transition-opacity ease-in-out ${
+                    project.video && isLifted ? "opacity-0 duration-700 delay-150" : "opacity-100 duration-500"
                   }`}
                   loading="lazy"
                 />
@@ -179,8 +179,8 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
                     loop
                     playsInline
                     preload="metadata"
-                    className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${
-                      isLifted ? "opacity-100 delay-300" : "opacity-0"
+                    className={`absolute inset-0 w-full h-full object-cover transition-opacity ease-in-out ${
+                      isLifted ? "opacity-100 duration-700 delay-150" : "opacity-0 duration-500"
                     }`}
                   />
                 )}
