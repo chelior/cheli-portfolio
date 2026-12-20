@@ -16,6 +16,7 @@ const PROJECTS = [
     category: "B2B SaaS · FinTech",
     year: "2026",
     image: "images/user-creation/TM mockup.png",
+    video: "images/user-creation/user-creation-prototype.mp4",
     accent: "#F17E63",
     problem: "A wizard modal with four steps where admins gave up partway.",
     solution: "A dynamic modal on one screen, using progressive disclosure to flatten four steps into one flow.",

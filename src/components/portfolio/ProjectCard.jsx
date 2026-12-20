@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
@@ -6,12 +6,13 @@ import { useNavigate } from "react-router-dom";
 // Image panel — inset inside the card. Tinted with the project accent,
 // fills with the full accent on hover.
 const CARD_OUTER = "relative overflow-hidden rounded-[18px] aspect-[4/3] flex items-center justify-center p-6 md:p-8 lg:p-10 m-3 md:m-4 transition-colors duration-300 ease-in-out";
-const CARD_INNER_PLAIN = "w-[80%] mx-auto overflow-hidden shadow-lg bg-[#0F172A] transition-transform duration-700 ease-out";
+const CARD_INNER_PLAIN = "relative w-[80%] mx-auto overflow-hidden shadow-lg bg-[#0F172A] transition-transform duration-700 ease-out";
 
 export default function ProjectCard({ project, index, onOpen, isDimmed, isActive }) {
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate();
   const cardRef = useRef(null);
+  const videoRef = useRef(null);
 
   // Cursor spotlight: track the pointer in CSS variables (no re-render per move).
   const handleMove = (e) => {
@@ -28,6 +29,18 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
   // a stronger lift, a brighter border and glow, and a bigger image.
   const showAccent = !isWip;
   const isLifted = (isActive || isHovered) && !isWip;
+
+  // Hover video: zoom happens first (the card-wide scale transition), then this
+  // crossfades the still mockup into the looping screen recording.
+  useEffect(() => {
+    if (!project.video || !videoRef.current) return;
+    if (isLifted) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    } else {
+      videoRef.current.pause();
+    }
+  }, [isLifted, project.video]);
 
   const handleClick = () => {
     if (isWip) return;
@@ -153,9 +166,24 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-auto object-contain block"
+                  className={`w-full h-auto object-contain block transition-opacity duration-500 ease-out ${
+                    project.video && isLifted ? "opacity-0 delay-300" : "opacity-100"
+                  }`}
                   loading="lazy"
                 />
+                {project.video && (
+                  <video
+                    ref={videoRef}
+                    src={project.video}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-500 ease-out ${
+                      isLifted ? "opacity-100 delay-300" : "opacity-0"
+                    }`}
+                  />
+                )}
               </div>
             )}
           </div>
