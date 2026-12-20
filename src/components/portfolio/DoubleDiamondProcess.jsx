@@ -37,8 +37,6 @@ export default function DoubleDiamondProcess({ phases, accent = "#F17E63" }) {
         role="img"
         aria-label="Double Diamond process: Discover, Define, Develop, Deliver"
       >
-        {/* Center axis */}
-        <line x1="0" y1={mid} x2="1000" y2={mid} stroke="rgba(248,250,252,0.08)" strokeDasharray="4 6" />
         {halves.map((d, i) => {
           const active = hovered === i;
           return (
@@ -49,13 +47,15 @@ export default function DoubleDiamondProcess({ phases, accent = "#F17E63" }) {
               onMouseLeave={() => setHovered(null)}
               onClick={() => go(phases[i].href)}
               style={{
-                fill: accent,
-                fillOpacity: active ? 0.28 : i % 2 === 0 ? 0.08 : 0.14,
+                // Outline only, no translucent fill. pointerEvents "all" keeps the
+                // whole half hoverable even without a fill.
+                fill: "none",
+                pointerEvents: "all",
                 stroke: accent,
-                strokeOpacity: active ? 0.9 : 0.45,
-                strokeWidth: 1.5,
+                strokeWidth: active ? 2.5 : 1.5,
+                strokeLinejoin: "round",
                 cursor: "pointer",
-                transition: "fill-opacity 200ms ease, stroke-opacity 200ms ease",
+                transition: "stroke-width 200ms ease",
               }}
             />
           );

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 // Image panel — inset inside the card. Tinted with the project accent,
 // fills with the full accent on hover.
 const CARD_OUTER = "relative overflow-hidden rounded-[18px] aspect-[4/3] flex items-center justify-center p-6 md:p-8 lg:p-10 m-3 md:m-4 transition-colors duration-300 ease-in-out";
-const CARD_INNER_PLAIN = "w-[80%] mx-auto overflow-hidden shadow-lg bg-[#0F172A] transition-all duration-500";
+const CARD_INNER_PLAIN = "w-[80%] mx-auto overflow-hidden shadow-lg bg-[#0F172A] transition-transform duration-700 ease-out";
 
 export default function ProjectCard({ project, index, onOpen, isDimmed, isActive }) {
   const [isHovered, setIsHovered] = useState(false);
@@ -24,18 +24,9 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
 
   const isWip = project.wip;
   const accent = project.accent || "#3B82F6";
-  // Touch screens have no hover, so there the cards always show their project color.
-  const [noHover, setNoHover] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(hover: none)");
-    const update = () => setNoHover(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  const showAccent = (isActive || isHovered || noHover) && !isWip;
-  // Lift and cursor glow are pointer effects, so only on real hover.
+  // Cards always show their project color. Hover adds emphasis on top:
+  // a stronger lift, a brighter border and glow, and a bigger image.
+  const showAccent = !isWip;
   const isLifted = (isActive || isHovered) && !isWip;
 
   const handleClick = () => {
@@ -58,11 +49,13 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
         onClick={handleClick}
         onMouseEnter={() => !isWip && setIsHovered(true)}
         onMouseLeave={() => !isWip && setIsHovered(false)}
-        className={`relative grid grid-cols-1 md:grid-cols-2 items-center w-full text-left rounded-[24px] border overflow-hidden transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090D16] ${isLifted ? "-translate-y-1" : ""} ${isWip ? "cursor-default" : ""}`}
+        className={`relative grid grid-cols-1 md:grid-cols-2 items-center w-full text-left rounded-[24px] border overflow-hidden transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090D16] ${isLifted ? "-translate-y-2" : ""} ${isWip ? "cursor-default" : ""}`}
         style={{
           background: `linear-gradient(100deg, #111827 0%, #111827 45%, ${accent}14 100%), #111827`,
-          borderColor: showAccent ? `${accent}99` : "rgba(255,255,255,0.08)",
-          boxShadow: showAccent ? `0 0 32px ${accent}26, 0 20px 48px rgba(0,0,0,0.5)` : "0 8px 24px rgba(0,0,0,0.3)",
+          borderColor: isLifted ? accent : showAccent ? `${accent}66` : "rgba(255,255,255,0.08)",
+          boxShadow: isLifted
+            ? `0 0 56px ${accent}40, 0 28px 64px rgba(0,0,0,0.55)`
+            : "0 8px 24px rgba(0,0,0,0.3)",
         }}
       >
         {/* Cursor spotlight — a soft accent glow that follows the pointer */}
@@ -120,7 +113,7 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
                 <img
                   src={project.composite.desktop}
                   alt={project.title}
-                  className={`w-full h-auto object-contain block transition-transform duration-700 ease-out ${showAccent ? "scale-105" : "scale-100"}`}
+                  className={`w-full h-auto object-contain block transition-transform duration-700 ease-out ${isLifted ? "scale-110" : "scale-100"}`}
                   style={{ filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.25))" }}
                   loading="lazy"
                 />
@@ -128,7 +121,7 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
                   src={project.composite.mobile}
                   alt=""
                   className={`absolute right-0 bottom-0 md:right-1 md:bottom-1 w-[40%] md:w-[36%] h-auto object-contain block transition-transform duration-700 ease-out ${
-                    showAccent ? "scale-105" : "scale-100"
+                    isLifted ? "scale-110" : "scale-100"
                   }`}
                   style={{ filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.32))" }}
                 />
@@ -151,12 +144,12 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
                 src={project.image}
                 alt={project.title}
                 className={`w-[80%] mx-auto h-auto object-contain object-center block transition-transform duration-700 ease-out ${
-                  showAccent ? "scale-105" : "scale-100"
+                  isLifted ? "scale-110" : "scale-100"
                 }`}
                 loading="lazy"
               />
             ) : (
-              <div className={`${CARD_INNER_PLAIN} ${showAccent ? "scale-110" : "scale-100"}`}>
+              <div className={`${CARD_INNER_PLAIN} ${isLifted ? "scale-125" : "scale-100"}`}>
                 <img
                   src={project.image}
                   alt={project.title}
