@@ -44,6 +44,7 @@ const PROJECTS = [
     category: "B2B/Enterprise SaaS · Operations",
     year: "2023",
     image: "images/sdarim/1.1 Home Page_1x.png",
+    video: "images/sdarim/sdarim-prototype.mp4",
     accent: "#B47AFF",
     problem: "A cluttered, uncharacterized enterprise platform, four years old, with feature bloat and hidden power features.",
     solution: "Redesigned with navigation built around text labels, onboarding split into two paths, a master and detail model, and a modern aesthetic while keeping all existing functionality.",
