@@ -34,7 +34,7 @@ const PROJECTS = [
     accent: "#FF4E7E",
     problem: "A rigid, legacy tool built for one app and one user, unable to scale with Tipalti's growing client base.",
     solution: "Rebuilt DevHub on Tipalti's modern Design System with support for multiple tenants, a global context switcher, and API testing developers can run themselves.",
-    impact: "27% faster time to market, cutting development effort by 35 dev days (from 168 to 133).",
+    impact: "DevHub scales across every client and app now, and developers test their own API integrations without waiting on engineering.",
   },
   {
     id: 5,

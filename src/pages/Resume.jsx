@@ -31,7 +31,7 @@ const EXPERIENCE = [
     location: "Enterprise Fintech Platform",
     bullets: [
       "Led UX/UI, start to finish, for the Administration domain: access based on roles, permissions across multiple tenants and user identity controls for enterprise admins.",
-      "Redesigned the DevHub developer portal into a platform with multiple apps, audit/API logs and API testing developers can run themselves, cutting engineering effort by 27%.",
+      "Redesigned the DevHub developer portal into a platform with multiple apps, audit/API logs and API testing developers can run themselves.",
       "Designed a domain verification and email security flow for IT admins, closing a vulnerability that let domains be spoofed.",
       "Flattened a wizard with four steps for user creation into one dynamic modal using progressive disclosure.",
       "Designed all flows within Tipalti's enterprise Figma design system, delivering user flows, wireframes and detailed specs to engineers.",
