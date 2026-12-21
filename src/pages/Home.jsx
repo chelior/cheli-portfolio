@@ -30,6 +30,7 @@ const PROJECTS = [
     category: "B2B SaaS · FinTech",
     year: "2025",
     image: "images/devhub/devhub - my apps.png",
+    video: "images/devhub/devhub-prototype.mp4",
     accent: "#FF4E7E",
     problem: "A rigid, legacy tool built for one app and one user, unable to scale with Tipalti's growing client base.",
     solution: "Rebuilt DevHub on Tipalti's modern Design System with support for multiple tenants, a global context switcher, and API testing developers can run themselves.",
