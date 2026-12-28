@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 const INTERESTS = [
-  { image: "images/shared/cfa292972_image.png", caption: "Forever student" },
-  { image: "images/shared/d436789e1_image.png", caption: "Outdoor lover" },
-  { image: "images/shared/209c7f586_image.png", caption: "Always reading" },
-  { image: "images/shared/233f92a8c_image.png", caption: "Sunset chaser" },
+  { image: "/images/shared/cfa292972_image.png", caption: "Forever student" },
+  { image: "/images/shared/d436789e1_image.png", caption: "Outdoor lover" },
+  { image: "/images/shared/209c7f586_image.png", caption: "Always reading" },
+  { image: "/images/shared/233f92a8c_image.png", caption: "Sunset chaser" },
 ];
 
 // Bio, split into a short lede and two short paragraphs. Key phrases ([[...]]) are

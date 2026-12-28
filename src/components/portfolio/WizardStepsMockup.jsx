@@ -7,22 +7,22 @@ const STEPS = [
   {
     num: "01",
     name: "Profile",
-    image: "images/user-creation/4248f1bef_AddnewuserTM1.png",
+    image: "/images/user-creation/4248f1bef_AddnewuserTM1.png",
   },
   {
     num: "02",
     name: "Roles",
-    image: "images/user-creation/b1c2150d1_AddnewuserTM2.png",
+    image: "/images/user-creation/b1c2150d1_AddnewuserTM2.png",
   },
   {
     num: "03",
     name: "Additional Info",
-    image: "images/user-creation/70542a368_AddnewuserTM3.png",
+    image: "/images/user-creation/70542a368_AddnewuserTM3.png",
   },
   {
     num: "04",
     name: "Summary",
-    image: "images/user-creation/0ea01fb79_AddnewuserTM4.png",
+    image: "/images/user-creation/0ea01fb79_AddnewuserTM4.png",
   },
 ];
 

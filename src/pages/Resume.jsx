@@ -18,7 +18,7 @@ const EMAIL = "cheliganmor@gmail.com";
 const PHONE = "+972 503301290";
 const PHONE_TEL = "+972503301290";
 const LOCATION = "Ramat Gan";
-const PDF_HREF = "images/CV/Cheli Gan Mor - CV 2026.pdf";
+const PDF_HREF = "/images/CV/Cheli Gan Mor - CV 2026.pdf";
 const LINKEDIN_HREF = "https://www.linkedin.com/in/cheliganmor95836b215";
 
 const BRAND = "#3B82F6";

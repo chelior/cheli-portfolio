@@ -96,7 +96,7 @@ const SOLUTIONS = [
     beforeBody: "One app, one page. No way to run separate apps for different integrations.",
     afterLabel: "MY DECISION",
     afterBody: "A home page of app cards, sized for the few apps each developer has at launch.",
-    image: "images/devhub/devhub - my apps.png",
+    image: "/images/devhub/devhub - my apps.png",
   },
   {
     num: "02",
@@ -108,7 +108,7 @@ const SOLUTIONS = [
     beforeBody: "One flow type with one fixed set of settings.",
     afterLabel: "MY DECISION",
     afterBody: "One creation modal for both flows. The fields change with the flow type.",
-    image: "images/devhub/9d97eb3bc_2createapppopup.svg",
+    image: "/images/devhub/9d97eb3bc_2createapppopup.svg",
   },
   {
     num: "03",
@@ -120,7 +120,7 @@ const SOLUTIONS = [
     beforeBody: "A chevron next to the payer name would suggest switching, which the MVP doesn't support.",
     afterLabel: "MY DECISION",
     afterBody: "The payer name stays visible, with no chevron, so it doesn't look clickable.",
-    image: "images/devhub/prototype/payersnamemockup2.svg",
+    image: "/images/devhub/prototype/payersnamemockup2.svg",
   },
   {
     num: "04",
@@ -132,7 +132,7 @@ const SOLUTIONS = [
     beforeBody: "A long checkbox list with no search. Developers scanned dozens of near-identical names.",
     afterLabel: "MY DECISION",
     afterBody: "A searchable multi-select. Type part of a name, pick it, and review the full selection at a glance.",
-    image: "images/devhub/prototype/oldnew1.svg",
+    image: "/images/devhub/prototype/oldnew1.svg",
   },
 ];
 
@@ -152,10 +152,10 @@ const TAKEAWAYS = [
 ];
 
 const STARTING_POINT_IMAGES = [
-  { src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "App details: Edit mode" },
-  { src: "images/devhub/c5c287de2_Authorizationcodeflow.png", alt: "Authorization code flow: View mode" },
-  { src: "images/devhub/232ed612c_Createflow-clickonbackbutton381.png", alt: "Create application: Authorization code flow" },
-  { src: "images/devhub/2bc144b05_Createflow-clickonbackbutton38.png", alt: "Create application: Client credentials flow" },
+  { src: "/images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "App details: Edit mode" },
+  { src: "/images/devhub/c5c287de2_Authorizationcodeflow.png", alt: "Authorization code flow: View mode" },
+  { src: "/images/devhub/232ed612c_Createflow-clickonbackbutton381.png", alt: "Create application: Authorization code flow" },
+  { src: "/images/devhub/2bc144b05_Createflow-clickonbackbutton38.png", alt: "Create application: Client credentials flow" },
 ];
 
 export default function CaseStudyDevHub() {
@@ -250,7 +250,7 @@ export default function CaseStudyDevHub() {
             >
               <div className="w-full max-w-[560px]">
                 <img
-                  src="images/devhub/Desktop mockup.png"
+                  src="/images/devhub/Desktop mockup.png"
                   alt="DevHub, a developer portal for multiple apps"
                   className="w-full h-auto object-contain block"
                   loading="eager"
@@ -268,7 +268,7 @@ export default function CaseStudyDevHub() {
           >
             <div className="mx-auto">
               <ZoomableImage
-                src="images/devhub/Herolargemockupdevhub 1.svg"
+                src="/images/devhub/Herolargemockupdevhub 1.svg"
                 alt="DevHub, the redesigned developer portal for multiple apps"
                 imgClassName="w-full h-auto object-contain block"
                 loading="eager"
@@ -483,7 +483,7 @@ export default function CaseStudyDevHub() {
             <motion.div>
               <div className="rounded-2xl overflow-hidden">
                 <img
-                  src="images/devhub/Research & Business ROI.svg"
+                  src="/images/devhub/Research & Business ROI.svg"
                   alt="Benchmarked developer portals"
                   className="w-full h-auto block"
                   loading="lazy"
@@ -600,8 +600,8 @@ export default function CaseStudyDevHub() {
 
       {/* ── Before & After ── */}
       <BeforeAfterBlock
-        beforeImage={{ src: "images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "Before, Legacy DevHub portal" }}
-        afterImage={{ src: "images/devhub/devhub.after.mockup.svg", alt: "After, Modern DevHub" }}
+        beforeImage={{ src: "/images/devhub/f8a9b2071_Appdetails-Editmode52.png", alt: "Before, Legacy DevHub portal" }}
+        afterImage={{ src: "/images/devhub/devhub.after.mockup.svg", alt: "After, Modern DevHub" }}
       />
       </div>
 

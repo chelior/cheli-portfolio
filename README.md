@@ -24,7 +24,7 @@ The `.github/workflows/deploy.yml` workflow builds the site and publishes `dist/
 2. In the repo: **Settings → Pages → Source**, choose **GitHub Actions**.
 3. Your site is published at `https://<username>.github.io/<repo>/`.
 
-The site uses `HashRouter` and relative asset paths, so it works on any subpath without extra configuration.
+The site uses `BrowserRouter` and is served from the root of a custom domain, so it won't work on a subpath like `/<repo>/`. The build writes an HTML file for each page. When you add a route in `src/App.jsx`, add it to `ROUTES` in `vite.config.js` too.
 
 ## Project structure
 

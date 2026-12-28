@@ -5,35 +5,35 @@ import ImageLightbox from "@/components/portfolio/ImageLightbox";
 
 const DEFAULT_SLIDES = [
   {
-    image: "images/user-creation/9e0da0110_Frame30975.svg",
+    image: "/images/user-creation/9e0da0110_Frame30975.svg",
     caption: "Design detail 01",
   },
   {
-    image: "images/user-creation/a1e7beda8_Frame30976.svg",
+    image: "/images/user-creation/a1e7beda8_Frame30976.svg",
     caption: "Design detail 02",
   },
   {
-    image: "images/user-creation/448a8b286_Frame309761.svg",
+    image: "/images/user-creation/448a8b286_Frame309761.svg",
     caption: "Design detail 03",
   },
   {
-    image: "images/user-creation/3de16e5fa_Frame30977.svg",
+    image: "/images/user-creation/3de16e5fa_Frame30977.svg",
     caption: "Design detail 04",
   },
   {
-    image: "images/devhub/4d7a6d30d_Frame309771.svg",
+    image: "/images/devhub/4d7a6d30d_Frame309771.svg",
     caption: "Design detail 05",
   },
   {
-    image: "images/user-creation/adddc880e_Frame30978.svg",
+    image: "/images/user-creation/adddc880e_Frame30978.svg",
     caption: "Design detail 06",
   },
   {
-    image: "images/user-creation/b28616675_Frame30979.svg",
+    image: "/images/user-creation/b28616675_Frame30979.svg",
     caption: "Design detail 07",
   },
   {
-    image: "images/ea0396044_Frame30980.svg",
+    image: "/images/ea0396044_Frame30980.svg",
     caption: "Design detail 08",
   },
 ];

@@ -15,8 +15,8 @@ const PROJECTS = [
     company: "Tipalti",
     category: "B2B SaaS · FinTech",
     year: "2026",
-    image: "images/user-creation/TM mockup.png",
-    video: "images/user-creation/user-creation-prototype.mp4",
+    image: "/images/user-creation/TM mockup.png",
+    video: "/images/user-creation/user-creation-prototype.mp4",
     accent: "#F17E63",
     problem: "A wizard modal with four steps where admins gave up partway.",
     solution: "A dynamic modal on one screen, using progressive disclosure to flatten four steps into one flow.",
@@ -29,8 +29,8 @@ const PROJECTS = [
     company: "Tipalti",
     category: "B2B SaaS · FinTech",
     year: "2025",
-    image: "images/devhub/devhub - my apps.png",
-    video: "images/devhub/devhub-prototype.mp4",
+    image: "/images/devhub/devhub - my apps.png",
+    video: "/images/devhub/devhub-prototype.mp4",
     accent: "#FF4E7E",
     problem: "A rigid, legacy tool built for one app and one user, unable to scale with Tipalti's growing client base.",
     solution: "Rebuilt DevHub on Tipalti's modern Design System with support for multiple tenants, a global context switcher, and API testing developers can run themselves.",
@@ -43,8 +43,8 @@ const PROJECTS = [
     company: "Sdarim",
     category: "B2B/Enterprise SaaS · Operations",
     year: "2023",
-    image: "images/sdarim/1.1 Home Page_1x.png",
-    video: "images/sdarim/sdarim-prototype.mp4",
+    image: "/images/sdarim/1.1 Home Page_1x.png",
+    video: "/images/sdarim/sdarim-prototype.mp4",
     accent: "#B47AFF",
     problem: "A cluttered, uncharacterized enterprise platform, four years old, with feature bloat and hidden power features.",
     solution: "Redesigned with navigation built around text labels, onboarding split into two paths, a master and detail model, and a modern aesthetic while keeping all existing functionality.",
@@ -57,7 +57,7 @@ export default function Home() {
   const location = useLocation();
 
   // Case study pages navigate back here with state={{ scrollTo: "work" }} instead of
-  // a literal "/#work" link, which HashRouter can't resolve (it would double up the hash).
+  // a "/#work" link, so the address stays clean.
   useEffect(() => {
     const id = location.state?.scrollTo;
     if (!id) return;

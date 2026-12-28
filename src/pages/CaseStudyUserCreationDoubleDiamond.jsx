@@ -117,10 +117,10 @@ const PAIN_POINTS = [
 ];
 
 const STARTING_POINT_IMAGES = [
-  { src: "images/user-creation/starting point/1.svg", alt: "Step 1: Profile" },
-  { src: "images/user-creation/starting point/2.svg", alt: "Step 2: Roles" },
-  { src: "images/user-creation/starting point/3.svg", alt: "Step 3: Additional Info" },
-  { src: "images/user-creation/starting point/4.svg", alt: "Step 4: Summary" },
+  { src: "/images/user-creation/starting point/1.svg", alt: "Step 1: Profile" },
+  { src: "/images/user-creation/starting point/2.svg", alt: "Step 2: Roles" },
+  { src: "/images/user-creation/starting point/3.svg", alt: "Step 3: Additional Info" },
+  { src: "/images/user-creation/starting point/4.svg", alt: "Step 4: Summary" },
 ];
 
 const USER_CREATION_SOLUTIONS = [
@@ -130,7 +130,7 @@ const USER_CREATION_SOLUTIONS = [
     subtitle: "Turning a sprawled checklist into a quick, two second search",
     beforeBody: "An exposed checklist created endless vertical scrolling to locate edge case roles.",
     afterBody: "A compact input with integrated search and dismissible chips.",
-    image: "images/user-creation/Search field.svg?v=2",
+    image: "/images/user-creation/Search field.svg?v=2",
     body: "Searching through open checklists created endless scrolling and cognitive drag. By combining inline search with dismissible chips inside a single compact field, we cut vertical space by 60% and made role assignment instant.",
   },
   {
@@ -139,20 +139,20 @@ const USER_CREATION_SOLUTIONS = [
     subtitle: "Showing organization settings only when needed",
     beforeBody: "Users who weren't Approvers hit a confusing disabled Step 3, followed by a redundant summary step.",
     afterBody: "The Organization section reveals inline only when an approver role is selected.",
-    image: "images/user-creation/newmodal.svg",
+    image: "/images/user-creation/newmodal.svg",
     preview: {
       defaultIndex: 1,
       tabs: [
         {
           label: "Before: Legacy Wizard",
-          image: "images/user-creation/oldwizard.svg",
+          image: "/images/user-creation/oldwizard.svg",
           alt: "Legacy wizard: a disconnected flow with multiple steps for user creation",
           badge: "Legacy wizard: disconnected steps",
           tone: "muted",
         },
         {
           label: "After: New Modal",
-          image: "images/user-creation/newmodal.svg",
+          image: "/images/user-creation/newmodal.svg",
           alt: "New modal on a single screen: organization fields revealed inline",
           badge: "Single screen modal: progressive disclosure",
           tone: "accent",
@@ -167,7 +167,7 @@ const USER_CREATION_SOLUTIONS = [
     subtitle: "Replacing an overbuilt wizard with inline structure",
     beforeBody: "Wizards suit heavy flows, but here they created artificial friction across 4 screens.",
     afterBody: "A layout on a single view, grouped into clear logical sections with immediate primary actions.",
-    image: "images/user-creation/Sccanable form.svg",
+    image: "/images/user-creation/Sccanable form.svg",
     body: "Wizards with multiple steps work well for complex onboarding, but here they created unnecessary friction for a routine task. We collapsed four disconnected steps into a single scannable view with clear visual grouping, allowing admins to complete and submit the form in one continuous flow.",
   },
 ];
@@ -179,7 +179,7 @@ const ITERATIONS = [
     tag: "Considered",
     tradeOff: "High Cognitive Load",
     reason: "Loss of orientation between pages.",
-    image: "images/user-creation/Design Explorations & Trade-offs /wireframe-01-full-page.png",
+    image: "/images/user-creation/Design Explorations & Trade-offs /wireframe-01-full-page.png",
     alt: "Full Screen Page: wireframe concept",
     isWinner: false,
   },
@@ -189,7 +189,7 @@ const ITERATIONS = [
     tag: "Considered",
     tradeOff: "Layout Shifts",
     reason: "Configuring dynamic, conditional roles caused page jumping and layout shifts.",
-    image: "images/user-creation/Design Explorations & Trade-offs /wireframe-02-accordion.png",
+    image: "/images/user-creation/Design Explorations & Trade-offs /wireframe-02-accordion.png",
     alt: "Accordion inline expansion: wireframe concept",
     isWinner: false,
   },
@@ -199,7 +199,7 @@ const ITERATIONS = [
     tag: "Selected",
     tradeOff: "Selected Direction",
     reason: "Kept users in their workspace, collapsed 4 steps into 1 screen, and matched the design system.",
-    image: "images/user-creation/Design Explorations & Trade-offs /wireframe-03-modal.png",
+    image: "/images/user-creation/Design Explorations & Trade-offs /wireframe-03-modal.png",
     alt: "Dynamic single screen modal: wireframe concept",
     isWinner: true,
   },
@@ -427,7 +427,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
             >
               <div className="w-full max-w-[560px]">
                 <img
-                  src="images/user-creation/User creation-hero.svg?v=3"
+                  src="/images/user-creation/User creation-hero.svg?v=3"
                   alt="User Creation: single screen dynamic modal"
                   className="w-full h-auto object-contain block"
                   loading="eager"
@@ -445,7 +445,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
           >
             <div className="mx-auto">
               <img
-                src="images/user-creation/Herolargemockup.svg?v=3"
+                src="/images/user-creation/Herolargemockup.svg?v=3"
                 alt="User Creation: finalized single screen flow"
                 className="w-full h-auto object-contain block"
                 loading="eager"
@@ -663,7 +663,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
             <motion.div>
               <div className="rounded-2xl overflow-hidden">
                 <img
-                  src="images/user-creation/competition research.svg"
+                  src="/images/user-creation/competition research.svg"
                   alt="Competitive research of add user patterns: full page, accordion modal, and modal with multi select fields"
                   className="w-full h-auto block"
                   loading="lazy"
@@ -937,8 +937,8 @@ export default function CaseStudyUserCreationDoubleDiamond() {
       {/* ── 5b. Deliver — Before & After ── */}
       <BeforeAfterBlock
         headingSize="feature-lg"
-        beforeImage={{ src: "images/user-creation/0ea01fb79_AddnewuserTM4.png", alt: "Before: Wizard with four steps for user creation flow" }}
-        afterImage={{ src: "images/user-creation/202bc23cf_Addnewusercollapes.svg", alt: "After: single screen dynamic modal" }}
+        beforeImage={{ src: "/images/user-creation/0ea01fb79_AddnewuserTM4.png", alt: "Before: Wizard with four steps for user creation flow" }}
+        afterImage={{ src: "/images/user-creation/202bc23cf_Addnewusercollapes.svg", alt: "After: single screen dynamic modal" }}
         captions={{
           before: "4 disconnected steps, heavy abandonment, zero context.",
           after: "A single unified modal with progressive disclosure.",

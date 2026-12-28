@@ -117,7 +117,7 @@ const RESEARCH = [
 
 const SURVEY_SCREENS = [
   {
-    src: "images/sdarim/5d470fd86_formss1.png",
+    src: "/images/sdarim/5d470fd86_formss1.png",
     alt: "Survey - Hard to find features in tiny icons",
     translation: "Hard to find features in tiny icons",
     category: "Icons & Visuals",
@@ -127,7 +127,7 @@ const SURVEY_SCREENS = [
     accent: "bg-[#3B82F6]",
   },
   {
-    src: "images/sdarim/22626aae5_formss2.png",
+    src: "/images/sdarim/22626aae5_formss2.png",
     alt: "Survey - Report updates need separate window",
     translation: "Report updates need a separate window",
     category: "Workflow Friction",
@@ -137,7 +137,7 @@ const SURVEY_SCREENS = [
     accent: "bg-[#F59E0B]",
   },
   {
-    src: "images/sdarim/ce784e0a4_formss3.png",
+    src: "/images/sdarim/ce784e0a4_formss3.png",
     alt: "Survey - Need parallel view of active Avrechim",
     translation: "Need a parallel view of active Avrechim",
     category: "Bulk Management",
@@ -147,7 +147,7 @@ const SURVEY_SCREENS = [
     accent: "bg-[#B47AFF]",
   },
   {
-    src: "images/sdarim/ca1fe5223_formss5.png",
+    src: "/images/sdarim/ca1fe5223_formss5.png",
     alt: "Survey - Add new fingerprint",
     translation: "Add new fingerprint",
     category: "System Age",
@@ -157,7 +157,7 @@ const SURVEY_SCREENS = [
     accent: "bg-[#10B981]",
   },
   {
-    src: "images/sdarim/9b36a8f55_formss6.png",
+    src: "/images/sdarim/9b36a8f55_formss6.png",
     alt: "Survey - Settings changes one by one",
     translation: "Settings changes one by one",
     category: "Workflow Friction",
@@ -167,7 +167,7 @@ const SURVEY_SCREENS = [
     accent: "bg-[#F59E0B]",
   },
   {
-    src: "images/sdarim/5775f5330_formss8.png",
+    src: "/images/sdarim/5775f5330_formss8.png",
     alt: "Survey - Inaccessible, outdated system",
     translation: "Inaccessible, outdated system",
     category: "System Age",
@@ -190,7 +190,7 @@ const SOLUTIONS = [
     // legacy fallback
     painPoint: "Navigation relied on redundant tabs and ambiguous icons that hid core actions.",
     body: "Replaced redundant tabs with contextual filters and swapped ambiguous icons for clear text labels.",
-    image: "images/sdarim/Text-First Navigation & Decluttering - filters@1x.svg",
+    image: "/images/sdarim/Text-First Navigation & Decluttering - filters@1x.svg",
   },
   {
     icon: <Split size={18} />,
@@ -203,8 +203,8 @@ const SOLUTIONS = [
     // keep legacy fields for fallback
     painPoint: "Monolithic wizard forced 14 required fields before saving a draft.",
     body: "A small modal captures the essentials and defers the rest.",
-    image: "images/sdarim/Dual-Path Onboarding/DD.svg",
-    processMap: "images/sdarim/Dual-Path Onboarding/UpdatedFlow.png",
+    image: "/images/sdarim/Dual-Path Onboarding/DD.svg",
+    processMap: "/images/sdarim/Dual-Path Onboarding/UpdatedFlow.png",
     prototypeUrl:
       "https://www.figma.com/proto/Wa7MyQVZa55sZ6DlO1Qsbd/Sdarim---New?page-id=0%3A1&node-id=1-414&t=HSZkFFsXpd11c6rs-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A414",
     prototypeLabel: "View Interactive Prototype",
@@ -219,7 +219,7 @@ const SOLUTIONS = [
     afterBody: "Replaced the cluttered legacy profile view with a clean 3 tab structure. Collapsible accordion sections within each tab cut cognitive load and make specific information quick to find.",
     painPoint: "The legacy profile exposed too many fields and tabs at once, making it hard to navigate.",
     body: "Replaced the cluttered legacy profile view with a clean 3 tab structure. Collapsible accordion sections within each tab cut cognitive load and make specific information quick to find.",
-    image: "images/sdarim/2.6.2 Avrechim List - Edit Avrech t Tab1@1x.png",
+    image: "/images/sdarim/2.6.2 Avrechim List - Edit Avrech t Tab1@1x.png",
   },
   {
     icon: <Palette size={18} />,
@@ -231,7 +231,7 @@ const SOLUTIONS = [
     afterBody: "Consolidated the pie charts into one interactive chart with a toggle. Added quick access to attendance reports and a customizable shortcut area, so users can pin the features they use most and reach them from the home screen.",
     painPoint: "The legacy homepage was crowded with bulky graphs, and attendance reports sat behind several tabs, which made them hard to access.",
     body: "Consolidated the pie charts into one interactive chart with a toggle. Added quick access to attendance reports and a customizable shortcut area, so users can pin the features they use most and reach them from the home screen.",
-    image: "images/sdarim/1.4.2 Home page - Shortcut added_1x.png",
+    image: "/images/sdarim/1.4.2 Home page - Shortcut added_1x.png",
     prototypeUrl:
       "https://www.figma.com/proto/Wa7MyQVZa55sZ6DlO1Qsbd/Sdarim---New?node-id=43-12912&t=YSVNA9KN6vnLo1jW-1&scaling=scale-down&content-scaling=fixed&page-id=43%3A12911",
     prototypeLabel: "View Interactive Prototype",
@@ -239,10 +239,10 @@ const SOLUTIONS = [
 ];
 
 const STARTING_POINT_IMAGES = [
-  { src: "images/sdarim/old system/771c2c716_Oldsystem-HomePage.png", alt: "Old system: Main dashboard" },
-  { src: "images/sdarim/old system/70d5f602e_Oldsystem2.png", alt: "Old system: Avrechim list" },
-  { src: "images/sdarim/old system/a47b4b146_Oldsystem3.png", alt: "Old system: Report form" },
-  { src: "images/sdarim/old system/cbde4d24c_Oldsystem5.png", alt: "Old system: Monthly report" },
+  { src: "/images/sdarim/old system/771c2c716_Oldsystem-HomePage.png", alt: "Old system: Main dashboard" },
+  { src: "/images/sdarim/old system/70d5f602e_Oldsystem2.png", alt: "Old system: Avrechim list" },
+  { src: "/images/sdarim/old system/a47b4b146_Oldsystem3.png", alt: "Old system: Report form" },
+  { src: "/images/sdarim/old system/cbde4d24c_Oldsystem5.png", alt: "Old system: Monthly report" },
 ];
 
 const TAKEAWAYS = [
@@ -356,7 +356,7 @@ export default function CaseStudySdarim() {
             >
               <div className="w-full max-w-[420px]">
                 <ZoomableImage
-                  src="images/sdarim/Mockup.sdarim.png"
+                  src="/images/sdarim/Mockup.sdarim.png"
                   alt="Sdarim redesigned home page"
                   imgClassName="w-full h-auto object-contain block"
                   loading="eager"
@@ -374,7 +374,7 @@ export default function CaseStudySdarim() {
           >
             <div className="mx-auto">
               <ZoomableImage
-                src="images/sdarim/Herolargemockupsdarim.svg?v=3"
+                src="/images/sdarim/Herolargemockupsdarim.svg?v=3"
                 alt="Sdarim finalized redesigned flow"
                 imgClassName="w-full h-auto object-contain block"
                 loading="eager"
@@ -793,9 +793,9 @@ export default function CaseStudySdarim() {
                 <div
                   className="overflow-hidden rounded-lg cursor-pointer"
                   style={{ borderRadius: "8px" }}
-                  onClick={() => setSurveyLightbox({ src: "images/sdarim/inspiration/mashov.png", alt: "Mashov, competitor screenshot" })}
+                  onClick={() => setSurveyLightbox({ src: "/images/sdarim/inspiration/mashov.png", alt: "Mashov, competitor screenshot" })}
                 >
-                  <img src="images/sdarim/inspiration/mashov.png" alt="Mashov" className="w-full h-auto object-contain object-top block rounded-lg" style={{ borderRadius: "8px" }} />
+                  <img src="/images/sdarim/inspiration/mashov.png" alt="Mashov" className="w-full h-auto object-contain object-top block rounded-lg" style={{ borderRadius: "8px" }} />
                 </div>
                 <h4 className="font-heading text-lg text-[#E2E8F0] mt-5 mb-3 leading-[1.4]">Mashov</h4>
                 <ul className="space-y-2.5">
@@ -815,9 +815,9 @@ export default function CaseStudySdarim() {
                 <div
                   className="overflow-hidden rounded-lg cursor-pointer"
                   style={{ borderRadius: "8px" }}
-                  onClick={() => setSurveyLightbox({ src: "images/sdarim/inspiration/OpenEduCat.png", alt: "OpenEduCat, competitor screenshot" })}
+                  onClick={() => setSurveyLightbox({ src: "/images/sdarim/inspiration/OpenEduCat.png", alt: "OpenEduCat, competitor screenshot" })}
                 >
-                  <img src="images/sdarim/inspiration/OpenEduCat.png" alt="OpenEduCat" className="w-full h-auto object-contain object-top block rounded-lg" style={{ borderRadius: "8px" }} />
+                  <img src="/images/sdarim/inspiration/OpenEduCat.png" alt="OpenEduCat" className="w-full h-auto object-contain object-top block rounded-lg" style={{ borderRadius: "8px" }} />
                 </div>
                 <h4 className="font-heading text-lg text-[#E2E8F0] mt-5 mb-3 leading-[1.4]">OpenEduCat</h4>
                 <ul className="space-y-2.5">
@@ -841,7 +841,7 @@ export default function CaseStudySdarim() {
             <SectionHeader title="Old System Mapping" className="mb-0" />
             {/* Reused expand button — identical to WizardStepsMockup image preview expand */}
             <button
-              onClick={() => setSurveyLightbox({ src: "images/sdarim/old system mapping2.svg", alt: "Old System Mapping" })}
+              onClick={() => setSurveyLightbox({ src: "/images/sdarim/old system mapping2.svg", alt: "Old System Mapping" })}
               className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B47AFF] shrink-0 shadow-sm"
               aria-label="Expand Old System Mapping diagram"
             >
@@ -850,14 +850,14 @@ export default function CaseStudySdarim() {
           </motion.div>
           <motion.div
             className="relative group w-full cursor-pointer rounded-2xl overflow-hidden border border-white/[0.07] bg-slate-900/40 backdrop-blur-sm p-4 md:p-6 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
-            onClick={() => setSurveyLightbox({ src: "images/sdarim/old system mapping2.svg", alt: "Old System Mapping" })}
+            onClick={() => setSurveyLightbox({ src: "/images/sdarim/old system mapping2.svg", alt: "Old System Mapping" })}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSurveyLightbox({ src: "images/sdarim/old system mapping2.svg", alt: "Old System Mapping" }); } }}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSurveyLightbox({ src: "/images/sdarim/old system mapping2.svg", alt: "Old System Mapping" }); } }}
             aria-label="Expand Old System Mapping diagram"
           >
             <img
-              src="images/sdarim/old system mapping2.svg"
+              src="/images/sdarim/old system mapping2.svg"
               alt="Old System Mapping, Information Architecture site tree of the legacy system"
               className="w-full h-auto object-contain rounded-xl block"
             />
@@ -1040,7 +1040,7 @@ export default function CaseStudySdarim() {
           <motion.div className="mt-14 md:mt-16">
             <div className="w-full rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
               <ZoomableImage
-                src="images/sdarim/1.1 Home Page_1x.png"
+                src="/images/sdarim/1.1 Home Page_1x.png"
                 alt="Sdarim primary overview home page"
                 imgClassName="w-full h-auto block"
                 loading="eager"
@@ -1054,8 +1054,8 @@ export default function CaseStudySdarim() {
           {/* Secondary workflows — 2-column grid */}
           <div className="cs-split mt-12">
             {[
-              { src: "images/sdarim/2.2.1 Abrechim List - Default@1x (3).png", alt: "Avrechim management deep list view", caption: "Avrechim Management: deep list view with inline search & filters" },
-              { src: "images/sdarim/2.3.1 Avrechim List - Edit Avrech t Tab1@1x (4).png", alt: "Avrechim onboarding detail form", caption: "Avrechim Onboarding: guided step by step form with progressive disclosure" },
+              { src: "/images/sdarim/2.2.1 Abrechim List - Default@1x (3).png", alt: "Avrechim management deep list view", caption: "Avrechim Management: deep list view with inline search & filters" },
+              { src: "/images/sdarim/2.3.1 Avrechim List - Edit Avrech t Tab1@1x (4).png", alt: "Avrechim onboarding detail form", caption: "Avrechim Onboarding: guided step by step form with progressive disclosure" },
             ].map((screen, i) => (
               <motion.figure
                 key={screen.src}
@@ -1201,8 +1201,8 @@ export default function CaseStudySdarim() {
 
       {/* ── Before & After ── */}
       <BeforeAfterBlock
-        beforeImage={{ src: "images/sdarim/old system/771c2c716_Oldsystem-HomePage.png", alt: "Before, Old System Home Page" }}
-        afterImage={{ src: "images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After, Redesigned Home Page" }}
+        beforeImage={{ src: "/images/sdarim/old system/771c2c716_Oldsystem-HomePage.png", alt: "Before, Old System Home Page" }}
+        afterImage={{ src: "/images/sdarim/3d0fd9abf_11HomePage_1x.png", alt: "After, Redesigned Home Page" }}
       />
       </div>
 

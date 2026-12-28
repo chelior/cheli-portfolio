@@ -67,10 +67,10 @@ const SOLUTIONS = [
 ];
 
 const DESIGN_DETAILS_SLIDES = [
-  { src: "images/insightec/UI Sales dashboard 2_2x.png", alt: "Executive dashboard, flat UI overview" },
-  { src: "images/shared/cfa292972_image.png", alt: "Investigation dashboard, flat UI detail" },
-  { src: "images/shared/d436789e1_image.png", alt: "Revenue leak visualization, flat UI" },
-  { src: "images/shared/209c7f586_image.png", alt: "Data grid, flat UI" },
+  { src: "/images/insightec/UI Sales dashboard 2_2x.png", alt: "Executive dashboard, flat UI overview" },
+  { src: "/images/shared/cfa292972_image.png", alt: "Investigation dashboard, flat UI detail" },
+  { src: "/images/shared/d436789e1_image.png", alt: "Revenue leak visualization, flat UI" },
+  { src: "/images/shared/209c7f586_image.png", alt: "Data grid, flat UI" },
 ];
 
 const TAKEAWAYS = [
@@ -129,13 +129,13 @@ export default function CaseStudyInSightec() {
         title="InSightec: Uncovering Revenue Leaks Through Data Visualization"
         titleAccent="Revenue Leaks"
         description="I turned a complex medical equipment sales and analytics platform into a clean, intuitive system tailored for two very different user groups: senior executives and financial analysts."
-        preview={{ src: "images/insightec/Insightech mockup.png", alt: "InSightec, dual audience dashboard visualization" }}
+        preview={{ src: "/images/insightec/Insightech mockup.png", alt: "InSightec, dual audience dashboard visualization" }}
       />
 
       {/* ── Before & After ── */}
       <BeforeAfterBlock
-        beforeImage={{ src: "images/insightec/e970e184d_INSIGHTCHDESKTOPMOCKUP.png", alt: "Before, Legacy analytics dashboard" }}
-        afterImage={{ src: "images/insightec/05f6d6da5_insightechiphoneMOCKUP.png", alt: "After, Redesigned dual audience dashboard" }}
+        beforeImage={{ src: "/images/insightec/e970e184d_INSIGHTCHDESKTOPMOCKUP.png", alt: "Before, Legacy analytics dashboard" }}
+        afterImage={{ src: "/images/insightec/05f6d6da5_insightechiphoneMOCKUP.png", alt: "After, Redesigned dual audience dashboard" }}
       />
 
       {/* ── The Starting Point & The Problem ── */}

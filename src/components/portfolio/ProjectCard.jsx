@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 // Wide dark project card with a faint project-accent wash toward the image side.
 // Image panel — inset inside the card. Tinted with the project accent,
@@ -10,7 +10,6 @@ const CARD_INNER_PLAIN = "relative w-[80%] mx-auto overflow-hidden shadow-lg bg-
 
 export default function ProjectCard({ project, index, onOpen, isDimmed, isActive }) {
   const [isHovered, setIsHovered] = useState(false);
-  const navigate = useNavigate();
   const cardRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -42,28 +41,30 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
     }
   }, [isLifted, project.video]);
 
-  const handleClick = () => {
-    if (isWip) return;
-    if (project.slug) {
-      navigate(project.slug);
-    } else {
-      onOpen(project);
-    }
-  };
+  // Cards with a page are real links, so they can be opened in a new tab and
+  // followed by crawlers. Only cards without a page stay buttons.
+  const isLink = Boolean(project.slug) && !isWip;
+  const CardElement = isLink ? Link : "button";
+  const cardProps = isLink
+    ? { to: project.slug }
+    : { onClick: () => !isWip && onOpen(project) };
 
   return (
     <motion.article
       style={{ "--accent": accent }}
       className="group relative transition-opacity duration-300"
     >
-      <button
+      <CardElement
+        {...cardProps}
         ref={cardRef}
         onMouseMove={handleMove}
-        onClick={handleClick}
         onMouseEnter={() => !isWip && setIsHovered(true)}
         onMouseLeave={() => !isWip && setIsHovered(false)}
         className={`relative grid grid-cols-1 md:grid-cols-2 items-center w-full text-left rounded-[24px] border overflow-hidden transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-4 focus-visible:ring-offset-[#090D16] ${isLifted ? "-translate-y-2" : ""} ${isWip ? "cursor-default" : ""}`}
         style={{
+          // Links inherit the site-wide font-size-adjust, buttons don't. Reset it
+          // so the card text keeps its size.
+          fontSizeAdjust: "none",
           background: `linear-gradient(100deg, #111827 0%, #111827 45%, ${accent}14 100%), #111827`,
           borderColor: isLifted ? accent : showAccent ? `${accent}66` : "rgba(255,255,255,0.08)",
           boxShadow: isLifted
@@ -201,7 +202,7 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
             </div>
           )}
         </div>
-      </button>
+      </CardElement>
     </motion.article>
   );
 }
