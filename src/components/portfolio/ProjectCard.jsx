@@ -8,6 +8,86 @@ import { Link } from "react-router-dom";
 const CARD_OUTER = "relative overflow-hidden rounded-[18px] aspect-[4/3] flex items-center justify-center p-6 md:p-8 lg:p-10 m-3 md:m-4 transition-colors duration-300 ease-in-out";
 const CARD_INNER_PLAIN = "relative w-[80%] mx-auto overflow-hidden shadow-lg bg-[#0F172A] transition-transform duration-700 ease-out";
 
+// Resting: an upright screen turned to the side, running off the panel's corner, with
+// pieces of the UI floating in front of it. Hover: the same screen turns to face the
+// viewer, the pieces settle back into it, and the recording plays from its first frame.
+const COVER_REST = "translate(15%, 5%) rotateY(24deg) rotateX(3deg) scale(1.14)";
+const COVER_FLAT = "translate(0%, 0%) rotateY(0deg) rotateX(0deg) scale(1)";
+// Strong ease in-out, like Easy Ease with the handles pulled in.
+const COVER_EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
+const COVER_MS = { piece: 520, stagger: 70, screenDelay: 220, screen: 900 };
+// The recording waits until the screen has landed. The still under it is the
+// recording's first frame, so the swap isn't visible.
+const COVER_PLAY_AT = COVER_MS.screenDelay + COVER_MS.screen;
+
+// In: pieces sink into the screen one after another. Out: they come back in the same
+// order, once the screen is most of the way back to its angle.
+function pieceTransition(i, isLifted) {
+  const delay = (isLifted ? 0 : COVER_MS.screen * 0.55) + i * COVER_MS.stagger;
+  const fadeDelay = isLifted ? delay + COVER_MS.piece * 0.35 : delay;
+  return `transform ${COVER_MS.piece}ms ${COVER_EASE} ${delay}ms, opacity ${COVER_MS.piece * 0.65}ms ${COVER_EASE} ${fadeDelay}ms`;
+}
+
+function ProjectCover({ project, isLifted, videoRef }) {
+  const { screen, pieces } = project.cover;
+
+  return (
+    <div className="absolute inset-0 flex items-center px-[5%]" style={{ perspective: "1300px" }}>
+      <div
+        className="relative w-full"
+        style={{
+          transform: isLifted ? COVER_FLAT : COVER_REST,
+          transformStyle: "preserve-3d",
+          transition: `transform ${COVER_MS.screen}ms ${COVER_EASE} ${isLifted ? COVER_MS.screenDelay : 0}ms`,
+        }}
+      >
+        <div
+          className="relative overflow-hidden rounded-[10px] md:rounded-[14px] border-[4px] md:border-[7px] border-[#0A0F1D] bg-[#0A0F1D]"
+          style={{
+            boxShadow: isLifted ? "0px 24px 48px rgba(9,13,22,0.35)" : "-20px 36px 70px rgba(9,13,22,0.45)",
+            transition: `box-shadow ${COVER_MS.screen}ms ${COVER_EASE} ${isLifted ? COVER_MS.screenDelay : 0}ms`,
+          }}
+        >
+          <img src={screen} alt={project.title} className="w-full h-auto block" loading="lazy" />
+          {project.video && (
+            <video
+              ref={videoRef}
+              src={project.video}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{
+                opacity: isLifted ? 1 : 0,
+                transition: `opacity 200ms linear ${isLifted ? COVER_PLAY_AT - 200 : 0}ms`,
+              }}
+            />
+          )}
+        </div>
+        {pieces.map((piece, i) => (
+          <img
+            key={piece.src}
+            src={piece.src}
+            alt=""
+            loading="lazy"
+            className="absolute h-auto rounded-[8px]"
+            style={{
+              right: piece.right,
+              bottom: piece.bottom,
+              width: piece.width,
+              opacity: isLifted ? 0 : 1,
+              transform: `translateZ(${isLifted ? 1 : piece.depth}px) scale(${isLifted ? 0.86 : 1})`,
+              transition: pieceTransition(i, isLifted),
+              boxShadow: "-18px 30px 50px rgba(9,13,22,0.35), 0 4px 12px rgba(9,13,22,0.18)",
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectCard({ project, index, onOpen, isDimmed, isActive }) {
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef(null);
@@ -33,13 +113,17 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
   // crossfades the still mockup into the looping screen recording.
   useEffect(() => {
     if (!project.video || !videoRef.current) return;
-    if (isLifted) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {});
-    } else {
+    if (!isLifted) {
       videoRef.current.pause();
+      return;
     }
-  }, [isLifted, project.video]);
+    videoRef.current.currentTime = 0;
+    const timer = window.setTimeout(
+      () => videoRef.current?.play().catch(() => {}),
+      project.cover ? COVER_PLAY_AT : 0
+    );
+    return () => window.clearTimeout(timer);
+  }, [isLifted, project.video, project.cover]);
 
   // Cards with a page are real links, so they can be opened in a new tab and
   // followed by crawlers. Only cards without a page stay buttons.
@@ -121,7 +205,9 @@ export default function ProjectCard({ project, index, onOpen, isDimmed, isActive
           style={{ backgroundColor: showAccent ? accent : `${accent}24` }}
         >
           <div className="w-full h-full flex items-center justify-center overflow-hidden">
-            {project.composite ? (
+            {project.cover ? (
+              <ProjectCover project={project} isLifted={isLifted} videoRef={videoRef} />
+            ) : project.composite ? (
               /* InSightec — desktop smaller, mobile fully visible right-down, both transparent */
               <div className="relative w-[78%] md:w-[75%] mx-auto h-full flex items-center justify-center overflow-visible">
                 <img

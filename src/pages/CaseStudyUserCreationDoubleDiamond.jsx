@@ -85,34 +85,34 @@ const PERSONAS = [
     icon: <FinanceAvatar size={20} />,
     title: "The Finance Team Member",
     where: "Smaller companies",
-    context: "Runs payables and approvals. In a small company, whoever owns finance also ends up adding new colleagues to the system.",
-    need: "Add someone quickly, set the right role, and get back to their actual work.",
+    context: "Owns payables and approvals, and ends up adding new colleagues too.",
+    need: "Add someone quickly, set the right role, and get back to work.",
   },
   {
     icon: <UserCog size={20} />,
     title: "The IT Admin",
     where: "Larger companies",
-    context: "Manages access across many tools. Adding a user to Tipalti is one request out of many.",
-    need: "Assign the right roles and permissions without hunting through long lists.",
+    context: "Manages access across many tools. Tipalti is one of them.",
+    need: "Assign the right roles without hunting through long lists.",
   },
 ];
 
 const PAIN_POINTS = [
   {
     title: "Four screens for a short task",
-    body: "The wizard took every admin through every step in a fixed order, even when they had nothing to fill in.",
+    body: "Every admin went through every step, even with nothing to fill in.",
   },
   {
     title: "Steps that didn't apply to them",
-    body: "Only Approvers needed the extra fields, but everyone else still landed on a disabled step.",
+    body: "Only Approvers needed the extra fields. Everyone else hit a disabled step.",
   },
   {
     title: "An extra summary step",
-    body: "Step 4 was added only so the wizard wouldn't end abruptly when step 3 was skipped.",
+    body: "Added only so the wizard wouldn't end abruptly.",
   },
   {
     title: "Long permission lists",
-    body: "There was no filter, so setting basic access meant a lot of scrolling.",
+    body: "No filter, so basic access meant a lot of scrolling.",
   },
 ];
 
@@ -127,18 +127,15 @@ const USER_CREATION_SOLUTIONS = [
   {
     num: "01",
     label: "Taming the Infinite Role List",
-    subtitle: "Turning a sprawled checklist into a quick, two second search",
-    beforeBody: "An exposed checklist created endless vertical scrolling to locate edge case roles.",
-    afterBody: "A compact input with integrated search and dismissible chips.",
+    beforeBody: "A long open checklist with endless scrolling.",
+    afterBody: "A compact field with search and removable chips.",
     image: "/images/user-creation/Search field.svg?v=2",
-    body: "Searching through open checklists created endless scrolling and cognitive drag. By combining inline search with dismissible chips inside a single compact field, we cut vertical space by 60% and made role assignment instant.",
   },
   {
     num: "02",
     label: "Dynamic Role Disclosure",
-    subtitle: "Showing organization settings only when needed",
-    beforeBody: "Users who weren't Approvers hit a confusing disabled Step 3, followed by a redundant summary step.",
-    afterBody: "The Organization section reveals inline only when an approver role is selected.",
+    beforeBody: "Everyone hit an Approver step, disabled for most, then a redundant summary.",
+    afterBody: "Organization fields appear only when an approver role is selected.",
     image: "/images/user-creation/newmodal.svg",
     preview: {
       defaultIndex: 1,
@@ -152,24 +149,20 @@ const USER_CREATION_SOLUTIONS = [
         },
         {
           label: "After: New Modal",
-          image: "/images/user-creation/crops/role-disclosure.png",
-          full: "/images/user-creation/newmodal.svg",
+          image: "/images/user-creation/newmodal.svg",
           alt: "New modal on a single screen: organization fields revealed inline",
           badge: "Single screen modal: progressive disclosure",
           tone: "accent",
         },
       ],
     },
-    body: "Roles without approver access were hitting disabled screens and redundant steps in the old wizard. We moved organization settings into an inline progressive disclosure pattern, keeping the default form light and only revealing advanced fields when an approver role is selected.",
   },
   {
     num: "03",
     label: "Scannable Form Hierarchy",
-    subtitle: "Replacing an overbuilt wizard with inline structure",
-    beforeBody: "Wizards suit heavy flows, but here they created artificial friction across 4 screens.",
-    afterBody: "A layout on a single view, grouped into clear logical sections with immediate primary actions.",
+    beforeBody: "A wizard spread a routine task across 4 screens.",
+    afterBody: "One view, grouped into clear sections.",
     image: "/images/user-creation/Sccanable form.svg",
-    body: "Wizards with multiple steps work well for complex onboarding, but here they created unnecessary friction for a routine task. We collapsed four disconnected steps into a single scannable view with clear visual grouping, allowing admins to complete and submit the form in one continuous flow.",
   },
 ];
 
@@ -189,7 +182,7 @@ const ITERATIONS = [
     label: "Accordion (Inline Expansion)",
     tag: "Considered",
     tradeOff: "Layout Shifts",
-    reason: "Configuring dynamic, conditional roles caused page jumping and layout shifts.",
+    reason: "Conditional roles made the page jump.",
     image: "/images/user-creation/Design Explorations & Trade-offs /wireframe-02-accordion.png",
     alt: "Accordion inline expansion: wireframe concept",
     isWinner: false,
@@ -199,7 +192,7 @@ const ITERATIONS = [
     label: "Dynamic Single Screen Modal",
     tag: "Selected",
     tradeOff: "Selected Direction",
-    reason: "Kept users in their workspace, collapsed 4 steps into 1 screen, and matched the design system.",
+    reason: "Keeps users in context, on one screen, and matches the design system.",
     image: "/images/user-creation/Design Explorations & Trade-offs /wireframe-03-modal.png",
     alt: "Dynamic single screen modal: wireframe concept",
     isWinner: true,
@@ -209,15 +202,15 @@ const ITERATIONS = [
 const TAKEAWAYS = [
   {
     title: "Stop Making Everyone Pay for One Role",
-    body: "Only Approvers needed extra fields, yet a wizard with four steps pulled everyone through. A single screen now replaces all four.",
+    body: "Only Approvers needed extra fields, yet everyone went through four steps.",
   },
   {
     title: "Design for a Side Task, Not a Heavy Flow",
-    body: "Adding a user is a quick secondary task for Finance and IT. A modal over Team Management kept users in context.",
+    body: "A modal over Team Management keeps users in context.",
   },
   {
     title: "Replace Long Lists with Fast Filtering",
-    body: "Inline search and removable chips replaced a long role checklist, speeding up access setup in a dense view.",
+    body: "Inline search and removable chips replaced a long role checklist.",
   },
 ];
 
@@ -280,7 +273,7 @@ function SolutionTabbedPreview({ preview, onOpenLightbox }) {
         id={`sol-panel-${active}`}
         aria-labelledby={`sol-tab-${active}`}
         className="rounded-2xl border border-white/[0.07] bg-slate-900/40 backdrop-blur-sm overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)] cursor-pointer group hover:border-[#F17E63]/30 transition-colors duration-300"
-        onClick={() => onOpenLightbox({ src: tab.full ?? tab.image, alt: tab.alt })}
+        onClick={() => onOpenLightbox({ src: tab.image, alt: tab.alt })}
       >
         {/* Contextual status badge */}
         <div className="flex items-center gap-3 px-4 md:px-5 py-3 border-b border-white/[0.06]">
@@ -392,7 +385,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-[#94A3B8] text-[17px] md:text-[20px] lg:text-[18px] xl:text-[19px] 2xl:text-[20px] leading-relaxed max-w-[660px] mb-8"
               >
-                Adding a user is a quick, secondary task for Finance (smaller companies) and IT admins (larger ones). It's not their main job. Only the Approver role needed extra fields, but the flow ran everyone through four steps for them. We cut four screens down to one.
+                Only Approvers needed extra fields, but everyone went through four steps. We cut four screens down to one.
               </motion.p>
 
               {/* Project at a glance */}
@@ -463,7 +456,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
             size="feature-lg"
             eyebrow="The Process"
             title="How I Worked"
-            subtitle="V1 went straight to a solution. For the redesign I followed the Double Diamond. I started with the users, narrowed it down to one problem, explored a few directions and then picked one."
+            subtitle="V1 went straight to a solution. For the redesign, I started with the users."
           />
           <DoubleDiamondProcess phases={PROCESS_PHASES} accent="#F17E63" />
         </div>
@@ -486,15 +479,15 @@ export default function CaseStudyUserCreationDoubleDiamond() {
                   {[
                     {
                       label: "Kickoff",
-                      body: "When I joined Tipalti, user creation was a wizard with two steps, still in progress. A new Approver role needed extra fields, so the team planned a 3rd step that only opened for that role.",
+                      body: "The wizard had two steps. A new Approver role needed extra fields, so a 3rd step was planned just for it.",
                     },
                     {
                       label: "The V1 compromise",
-                      body: "To keep the wizard from feeling cut off when step 3 was skipped, a 4th summary step was added. I flagged that this bloated a simple task into 4 screens, but deadlines pushed V1 forward.",
+                      body: "A 4th summary step was added. I flagged that it bloated a simple task, but deadlines pushed V1 forward.",
                     },
                     {
                       label: "The pushback",
-                      body: "Soon after release, the flow met friction and abandonment. That gave the team the backing to step back, understand who actually adds users, and rethink it from scratch.",
+                      body: "Users complained and dropped off soon after release. That gave us the backing to rethink it from scratch.",
                     },
                   ].map((item) => (
                     <li key={item.label} className="flex items-start gap-3">
@@ -548,7 +541,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
             size="feature-lg"
             eyebrow="Phase 01 · Discover"
             title="Who Actually Adds a User?"
-            subtitle="There's no dedicated admin team. In smaller companies it's usually someone from Finance, and in larger ones an IT admin. For both, adding a user is a side task they want to finish quickly."
+            subtitle="For both Finance and IT, adding a user is a side task they want to finish quickly."
           />
 
           {/* Personas */}
@@ -587,7 +580,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
                 className="mb-6"
               />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed max-w-xl">
-                Both ran into the same problems in V1. Right after launch we got complaints, and users dropped off in the middle of the flow.
+                Both ran into the same problems in V1.
               </p>
             </div>
             <ul className="divide-y divide-white/10">
@@ -625,21 +618,21 @@ export default function CaseStudyUserCreationDoubleDiamond() {
             <motion.div>
               <SectionHeader title="Competitive Research" className="mb-6" />
               <p className="font-body text-[#94A3B8] text-base leading-[1.7] mb-6 max-w-[450px]">
-                I looked at Mobbin for inspiration on how real products handle adding a new user, searching for something simple and intuitive. Three patterns came up again and again.
+                On Mobbin, three patterns for adding a user came up again and again.
               </p>
               <div className="space-y-6 max-w-[450px]">
                 {[
                   {
                     label: "Full Page",
-                    body: "A dedicated page for adding a user, giving each field room to breathe.",
+                    body: "A dedicated page with room for every field.",
                   },
                   {
                     label: "Accordion Modal",
-                    body: "Fields grouped into collapsible sections inside a single modal.",
+                    body: "Fields grouped into collapsible sections.",
                   },
                   {
                     label: "Modal with Multiple Select Fields",
-                    body: "A compact modal using multiple select inputs to keep role and permission fields dense but scannable.",
+                    body: "A compact modal, dense but scannable.",
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-5">
@@ -683,7 +676,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
             size="feature-lg"
             eyebrow="Phase 03 · Develop"
             title="Three Ways to Fix the Flow"
-            subtitle="We didn't touch the roles and permissions data model. The problem was the flow, not the data. I sketched three directions and compared them on consistency, cognitive load and edge cases."
+            subtitle="The problem was the flow, not the data. I compared three directions on consistency, cognitive load and edge cases."
           />
 
           <div ref={spreadRef} className="grid md:grid-cols-3 gap-8 md:gap-6 mb-0 items-stretch pr-5 md:pr-0">
@@ -818,7 +811,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
             size="feature-lg"
             eyebrow="Phase 04 · Deliver"
             title="Key Solutions"
-            subtitle="Review caught the sharpest case: users without approver access were hitting a step built only for Approvers. Progressive disclosure fixed it, and we used the same pattern in the rest of the flow."
+            className="mb-12"
           />
 
           <div className="space-y-20 md:space-y-28">
@@ -837,12 +830,9 @@ export default function CaseStudyUserCreationDoubleDiamond() {
                       <span className="inline-flex items-center font-label text-xs tracking-wide text-[#F17E63] bg-[#F17E63]/10 px-2.5 py-1 rounded-md border border-[#F17E63]/20 mb-3">
                         {sol.num}
                       </span>
-                      <h3 className="font-heading font-semibold text-[#F1F5F9] text-[22px] tracking-[-0.02em] mb-1">
+                      <h3 className="font-heading font-semibold text-[#F1F5F9] text-[22px] tracking-[-0.02em] mb-6">
                         {sol.label}
                       </h3>
-                      <p className="text-sm text-[#94A3B8] mb-6">
-                        {sol.subtitle}
-                      </p>
 
                       <div className="relative">
                         <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -876,12 +866,9 @@ export default function CaseStudyUserCreationDoubleDiamond() {
                     <span className="inline-flex items-center font-label text-xs tracking-wide text-[#F17E63] bg-[#F17E63]/10 px-2.5 py-1 rounded-md border border-[#F17E63]/20 mb-3">
                       {sol.num}
                     </span>
-                    <h3 className="font-heading font-semibold text-[#F1F5F9] text-[22px] tracking-[-0.02em] mb-1">
+                    <h3 className="font-heading font-semibold text-[#F1F5F9] text-[22px] tracking-[-0.02em] mb-6">
                       {sol.label}
                     </h3>
-                    <p className="text-sm text-[#94A3B8] mb-6">
-                      {sol.subtitle}
-                    </p>
 
                     <div className="relative">
                       <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -941,8 +928,8 @@ export default function CaseStudyUserCreationDoubleDiamond() {
         beforeImage={{ src: "/images/user-creation/0ea01fb79_AddnewuserTM4.png", alt: "Before: Wizard with four steps for user creation flow" }}
         afterImage={{ src: "/images/user-creation/202bc23cf_Addnewusercollapes.svg", alt: "After: single screen dynamic modal" }}
         captions={{
-          before: "4 disconnected steps, heavy abandonment, zero context.",
-          after: "A single unified modal with progressive disclosure.",
+          before: "4 disconnected steps.",
+          after: "One modal with progressive disclosure.",
         }}
       />
 
@@ -950,7 +937,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
       <PrototypeSection
         headingSize="feature-lg"
         title="The Unified Flow: Designed for Speed and Certainty"
-        subtitle="We combined the entire setup into one continuous screen instead of a rigid wizard. Complex settings only appear when relevant, so admins fill in one screen instead of four."
+        subtitle="Complex settings only appear when they're relevant."
         instructions={
           <>
             This is a fully interactive prototype: click the{" "}

@@ -53,22 +53,22 @@ const PERSONAS = [
     icon: <ManagerAvatar size={20} />,
     title: "The Kollel Manager",
     where: "Primary user",
-    context: "Runs the Kollel day to day: tracks Avrechim attendance and approves reports, often switching between two screens to do it.",
-    need: "See who's present and what needs approval at a glance, without digging through tabs.",
+    context: "Tracks attendance and approves reports, often across two screens.",
+    need: "See who's present and what needs approval at a glance.",
   },
   {
     icon: <UserRoundCog size={20} />,
     title: "The Admin Employee",
     where: "Full access",
-    context: "Handles the daily operations: adding Avrechim, entering reports and preparing the monthly summary.",
-    need: "Clear forms for fast, safe data entry that prevent costly mistakes.",
+    context: "Adds Avrechim, enters reports and prepares the monthly summary.",
+    need: "Clear forms that prevent costly mistakes.",
   },
   {
     icon: <AvrechAvatar size={20} />,
     title: "The Avrech",
     where: "Observer · Limited access",
-    context: "The yeshiva student himself. He reports when he arrives and leaves, and in some Kollels can also view his own details.",
-    need: "A quick, obvious way to report attendance, with nothing else in the way.",
+    context: "The yeshiva student himself. Reports when he arrives and leaves.",
+    need: "A quick, obvious way to report attendance.",
   },
 ];
 
@@ -103,15 +103,15 @@ const CHALLENGES = [
 const RESEARCH = [
   {
     label: "System Auditing",
-    body: "Conducted 10 working sessions with the client to audit every page and map friction points.",
+    body: "10 working sessions with the client, auditing every page.",
   },
   {
     label: "User Survey",
-    body: "Sent a user survey to capture usage habits from managers and administrative staff.",
+    body: "Usage habits of managers and administrative staff.",
   },
   {
     label: "Key Personas",
-    body: "Managers (operators tracking attendance and approvals across two screens), Admin Employees (daily operators), and Observers.",
+    body: "Managers, Admin Employees and Observers.",
   },
 ];
 
@@ -182,28 +182,20 @@ const SOLUTIONS = [
   {
     icon: <Type size={18} />,
     title: "Text First Navigation & Decluttering",
-    subtitle: "Replacing icon clutter with clear text filters.",
     beforeLabel: "BEFORE (PAIN)",
-    beforeBody: "Navigation relied on redundant tabs and ambiguous icons that hid core actions.",
+    beforeBody: "Redundant tabs and ambiguous icons hid core actions.",
     afterLabel: "AFTER (SOLUTION)",
-    afterBody: "Replaced redundant tabs with contextual filters and swapped ambiguous icons for clear text labels.",
-    // legacy fallback
-    painPoint: "Navigation relied on redundant tabs and ambiguous icons that hid core actions.",
-    body: "Replaced redundant tabs with contextual filters and swapped ambiguous icons for clear text labels.",
+    afterBody: "Contextual filters and clear text labels.",
     image: "/images/sdarim/crops/filters.png",
     full: "/images/sdarim/2.2.1 Abrechim List - Default@1x (3).png",
   },
   {
     icon: <Split size={18} />,
     title: "Dual Path Onboarding",
-    subtitle: "Redesigning the intake flow to fit daily work.",
     beforeLabel: "BEFORE (PAIN)",
-    beforeBody: "Monolithic wizard forced 14 required fields before saving a draft.",
+    beforeBody: "14 required fields before saving a draft.",
     afterLabel: "AFTER (SOLUTION)",
-    afterBody: "A small modal captures the essentials and defers the rest.",
-    // keep legacy fields for fallback
-    painPoint: "Monolithic wizard forced 14 required fields before saving a draft.",
-    body: "A small modal captures the essentials and defers the rest.",
+    afterBody: "A small modal for the essentials. The rest can wait.",
     image: "/images/sdarim/Dual-Path Onboarding/DD.svg",
     processMap: "/images/sdarim/Dual-Path Onboarding/UpdatedFlow.png",
     prototypeUrl:
@@ -213,26 +205,20 @@ const SOLUTIONS = [
   {
     icon: <Columns size={18} />,
     title: "Avrech Profile Architecture",
-    subtitle: "Condensing an overloaded profile into a focused system with three tabs.",
     beforeLabel: "BEFORE (PAIN)",
-    beforeBody: "The legacy profile exposed too many fields and tabs at once, making it hard to navigate.",
+    beforeBody: "Too many fields and tabs at once.",
     afterLabel: "AFTER (SOLUTION)",
-    afterBody: "Replaced the cluttered legacy profile view with a clean 3 tab structure. Collapsible accordion sections within each tab cut cognitive load and make specific information quick to find.",
-    painPoint: "The legacy profile exposed too many fields and tabs at once, making it hard to navigate.",
-    body: "Replaced the cluttered legacy profile view with a clean 3 tab structure. Collapsible accordion sections within each tab cut cognitive load and make specific information quick to find.",
+    afterBody: "3 tabs, with collapsible sections inside each one.",
     image: "/images/sdarim/crops/profile-tabs.png",
     full: "/images/sdarim/2.3.1 .Avrechim List - Edit Avrech t Tab1@1x.png",
   },
   {
     icon: <Palette size={18} />,
     title: "Homepage Redesign",
-    subtitle: "Turning a cluttered dashboard into a home screen users can customize.",
     beforeLabel: "BEFORE (PAIN)",
-    beforeBody: "The legacy homepage was crowded with bulky graphs, and attendance reports sat behind several tabs, which made them hard to access.",
+    beforeBody: "Bulky graphs, with attendance reports hidden behind several tabs.",
     afterLabel: "AFTER (SOLUTION)",
-    afterBody: "Consolidated the pie charts into one interactive chart with a toggle. Added quick access to attendance reports and a customizable shortcut area, so users can pin the features they use most and reach them from the home screen.",
-    painPoint: "The legacy homepage was crowded with bulky graphs, and attendance reports sat behind several tabs, which made them hard to access.",
-    body: "Consolidated the pie charts into one interactive chart with a toggle. Added quick access to attendance reports and a customizable shortcut area, so users can pin the features they use most and reach them from the home screen.",
+    afterBody: "One chart with a toggle, quick access to reports, and shortcuts users can pin.",
     image: "/images/sdarim/crops/home-shortcuts.png",
     full: "/images/sdarim/1.1 Home Page_1x.png",
     prototypeUrl:
@@ -251,15 +237,15 @@ const STARTING_POINT_IMAGES = [
 const TAKEAWAYS = [
   {
     title: "Clarity for Non Tech Users",
-    body: "Clear text labels and explicit hierarchy outperform cryptic icons and minimalism that hides what things do.",
+    body: "Clear text labels beat cryptic icons.",
   },
   {
     title: "The Answer Was Already There",
-    body: "Many useful tools existed but were hidden. Surfacing them beat building new ones.",
+    body: "Useful tools were hidden. Surfacing them beat building new ones.",
   },
   {
     title: "Let Users Decide What Matters",
-    body: "Instead of guessing one perfect home screen, I let users pin the tools they use most.",
+    body: "Users pin the tools they use most, instead of me guessing.",
   },
 ];
 
@@ -323,7 +309,7 @@ export default function CaseStudySdarim() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-[#94A3B8] text-[17px] md:text-[20px] leading-relaxed max-w-xl mb-8"
               >
-                I turned a cluttered, uncharacterized enterprise platform, four years old, into a system that users without a technical background could navigate, reducing cognitive load and uncovering hidden features.
+                I turned a cluttered enterprise platform into a system that users without a technical background could navigate.
               </motion.p>
 
               {/* Project at a glance */}
@@ -392,7 +378,7 @@ export default function CaseStudySdarim() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <SectionHeader
             title="How I Worked"
-            subtitle="A straightforward process: research and discovery, wireframing and prototyping, design iterations, and delivery and handoff."
+            className="mb-12"
           />
 
           <div className="relative">
@@ -404,7 +390,7 @@ export default function CaseStudySdarim() {
                 {
                   num: "01",
                   title: "Research & Discovery",
-                  desc: "Conducted 10 stakeholder sessions and surveys, mapped workflows, and ran competitive research.",
+                  desc: "10 stakeholder sessions, a user survey and competitive research.",
                   color: "#B47AFF",
                   border: "border-[#B47AFF]/20",
                   glow: "rgba(180,122,255,0.25)",
@@ -412,7 +398,7 @@ export default function CaseStudySdarim() {
                 {
                   num: "02",
                   title: "Wireframing & Prototyping",
-                  desc: "Designed low fidelity flows and quick sketches to align on requirements.",
+                  desc: "Low fidelity flows to align on requirements.",
                   color: "#B47AFF",
                   border: "border-[#B47AFF]/20",
                   glow: "rgba(180,122,255,0.25)",
@@ -420,7 +406,7 @@ export default function CaseStudySdarim() {
                 {
                   num: "03",
                   title: "Design Iterations",
-                  desc: "Defined visual language, responsive layouts, and accessible components.",
+                  desc: "Visual language, responsive layouts and accessible components.",
                   color: "#B47AFF",
                   border: "border-[#B47AFF]/20",
                   glow: "rgba(180,122,255,0.25)",
@@ -428,7 +414,7 @@ export default function CaseStudySdarim() {
                 {
                   num: "04",
                   title: "Delivery & Handoff",
-                  desc: "Prepared the final screens and interactive prototypes for handoff.",
+                  desc: "Final screens and interactive prototypes.",
                   color: "#B47AFF",
                   border: "border-[#B47AFF]/20",
                   glow: "rgba(180,122,255,0.25)",
@@ -462,7 +448,7 @@ export default function CaseStudySdarim() {
             <div>
               <SectionHeader as="h2" size="feature" title="Where We Started: The Legacy System" className="mb-6 relative z-10" />
               <p className="font-body text-[#94A3B8] text-base leading-[1.75]">
-                Built without dedicated design for four years, features were just added as they came. The result was a messy dashboard with cluttered charts and confusing tables that overwhelmed admins.
+                Four years of features, added without dedicated design, led to cluttered charts and confusing tables.
               </p>
             </div>
             {/* Collage: three legacy screens stacked on the left, the tall monthly
@@ -520,7 +506,7 @@ export default function CaseStudySdarim() {
           <SectionHeader
             size="feature"
             title="Who Uses Sdarim?"
-            subtitle="Three roles inside each Kollel (a Torah study institution for Avrechim, yeshiva students), each with a very different level of access."
+            subtitle="Three roles inside each Kollel, a Torah study institution, each with a different level of access."
           />
           <div className="grid md:grid-cols-3 gap-6">
             {PERSONAS.map((p) => (
@@ -555,7 +541,7 @@ export default function CaseStudySdarim() {
             <motion.div>
               <SectionHeader as="h3" size="feature" title="Bridging the Gap for Non Technical Educators" className="mb-7" />
               <p className="font-body text-[#94A3B8] text-base leading-relaxed">
-                The primary users are not digital natives; they are school administrators and educators managing hundreds of Avrechim. They did not need a complex analytics dashboard. They needed clear, dependable answers to daily operational tasks.
+                Educators managing hundreds of Avrechim, not digital natives. They needed clear answers to daily tasks, not an analytics dashboard.
               </p>
             </motion.div>
 
@@ -564,15 +550,15 @@ export default function CaseStudySdarim() {
                 {[
                   {
                     title: "Action First, Not Data Dumps",
-                    body: "Replaced decorative charts and unactionable widgets with instant daily workflows and live Avrechim status.",
+                    body: "Daily workflows and live Avrechim status instead of decorative charts.",
                   },
                   {
                     title: "Calm, Jargon Free UX",
-                    body: "Restructured dense, multiple level navigation into plain language and predictable paths that feel intuitive from day one.",
+                    body: "Plain language and predictable paths instead of dense navigation.",
                   },
                   {
                     title: "Safe Workflows",
-                    body: "Prevented costly data entry mistakes during Avrechim onboarding through guided progressive disclosure.",
+                    body: "Guided onboarding that helps prevent data entry mistakes.",
                   },
                 ].map((item, i) => (
                   <motion.div
@@ -886,14 +872,9 @@ export default function CaseStudySdarim() {
                       <span className="inline-flex items-center font-label text-xs text-[#B47AFF] bg-[#B47AFF]/10 px-2.5 py-1 rounded-md border border-[#B47AFF]/20 mb-3">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="font-heading text-[#E2E8F0] text-[22px] tracking-[-0.02em] mb-1">
+                      <h3 className="font-heading text-[#E2E8F0] text-[22px] tracking-[-0.02em] mb-6">
                         {solution.title}
                       </h3>
-                      {solution.subtitle && (
-                        <p className="text-sm text-[#94A3B8] mb-6">
-                          {solution.subtitle}
-                        </p>
-                      )}
 
                       <div className="relative">
                         <div className="grid grid-cols-2 gap-3 md:gap-4 items-stretch">
@@ -902,7 +883,7 @@ export default function CaseStudySdarim() {
                               {solution.beforeLabel || "BEFORE (PAIN)"}
                             </p>
                             <p className="text-sm text-[#94A3B8] leading-relaxed">
-                              {solution.beforeBody || solution.painPoint}
+                              {solution.beforeBody}
                             </p>
                           </div>
                           <div className="bg-[#B47AFF]/10 backdrop-blur-sm border border-[#B47AFF]/20 rounded-2xl p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
@@ -910,7 +891,7 @@ export default function CaseStudySdarim() {
                               {solution.afterLabel || "AFTER (SOLUTION)"}
                             </p>
                             <p className="text-sm font-medium text-[#E2E8F0] leading-relaxed">
-                              {solution.afterBody || solution.body}
+                              {solution.afterBody}
                             </p>
                           </div>
                         </div>
@@ -1026,14 +1007,10 @@ export default function CaseStudySdarim() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="mb-10">
             <SectionHeader title="Clarity Over Decoration" className="mb-6" />
-            {/* Both paragraphs stacked in the left column of the shared grid */}
             <div className="cs-split">
               <div className="space-y-4">
               <p className="font-body text-[#94A3B8] text-[16px] leading-[1.7]">
-                With almost no existing brand guidelines and a requirement to keep the old logo, the focus was purely on functional clarity.
-              </p>
-              <p className="font-body text-[#94A3B8] text-[16px] leading-[1.7]">
-                We relied on a simple blue palette, clean typography, and plenty of whitespace to make dense screens easy to read and keep key actions obvious.
+                With almost no brand guidelines, I kept it simple: a blue palette, clean typography and plenty of whitespace.
               </p>
               </div>
             </div>

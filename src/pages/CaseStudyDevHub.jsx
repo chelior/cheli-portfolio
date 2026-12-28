@@ -30,15 +30,15 @@ const PERSONAS = [
     icon: <User size={20} />,
     title: "The Internal Developer",
     where: "Inside the client company",
-    context: "An engineer employed by the business using Tipalti, integrating Tipalti's API directly into their company's own internal systems.",
-    need: "Create apps, manage their API credentials, pick the scopes each app needs, and run separate apps to test different integrations.",
+    context: "An engineer connecting Tipalti's API to their own company's systems.",
+    need: "Create apps, manage credentials and scopes, and test integrations separately.",
   },
   {
     icon: <Building2 size={20} />,
     title: "The Agency Developer",
     where: "Outside the client company",
-    context: "A third party or agency developer building the integration on behalf of a client company, without being employed by Tipalti or the client.",
-    need: "The same tools the internal developer relies on, from outside the client's team, often for more than one client company (payer).",
+    context: "A third party building the integration on behalf of a client company.",
+    need: "The same tools, often for more than one client company (payer).",
   },
 ];
 
@@ -89,51 +89,39 @@ const SOLUTIONS = [
   {
     num: "01",
     label: "From One Page to a Home Page",
-    subtitle: "How to show many apps at once",
-    reason:
-      "With one app, the legacy tool had no home page. With many, I had to decide how to show them: a table, cards, widgets, or a toggle between table and cards. I wanted the toggle, since cards suit a few apps and tables suit many. But at launch most developers would have only a few apps, so I went with cards only. Benchmarking developer portals showed a clear split between what goes on the card and what stays on the app page, so each card shows only what developers need at a glance: app name, Client ID with one-click copy, and who created it and when.",
     beforeLabel: "BEFORE",
-    beforeBody: "One app, one page. No way to run separate apps for different integrations.",
+    beforeBody: "One app, one page.",
     afterLabel: "MY DECISION",
-    afterBody: "A home page of app cards, sized for the few apps each developer has at launch.",
+    afterBody: "Cards, not a table. Most developers start with only a few apps.",
     image: "/images/devhub/crops/app-cards.png",
     full: "/images/devhub/devhub - my apps.png",
   },
   {
     num: "02",
     label: "Creating an App with Two Flow Types",
-    subtitle: "A modal or a page, and when to choose the flow",
-    reason:
-      "Client credentials flow was added alongside Authorization code flow, and each needs different settings. I had to decide where creation lives, a full page or a modal, and when developers pick the flow, before creation or inside it. I chose a modal with the flow type as the first field, and the fields adapt to that choice: Return URLs only appear for Authorization code flow. Modals are Tipalti's existing pattern for creating items, and developers are likely to set up several apps in a row, then refine each one on its full edit page.",
     beforeLabel: "BEFORE",
     beforeBody: "One flow type with one fixed set of settings.",
     afterLabel: "MY DECISION",
-    afterBody: "One creation modal for both flows. The fields change with the flow type.",
+    afterBody: "One modal for both flows. Flow type comes first, and the fields adapt to it.",
     image: "/images/devhub/crops/create-app.png",
     full: "/images/devhub/9d97eb3bc_2createapppopup.svg",
   },
   {
     num: "03",
     label: "Showing Context Without a False Promise",
-    subtitle: "The payer name in the header",
-    reason:
-      "The original brief included switching between payers, so agency developers could move between the client companies they work for. Switching was cut from the MVP, so each developer works under one payer. I kept the payer name visible but removed the dropdown chevron, so the header doesn't suggest an action that doesn't exist yet.",
     beforeLabel: "THE RISK",
-    beforeBody: "A chevron next to the payer name would suggest switching, which the MVP doesn't support.",
+    beforeBody: "A chevron would suggest switching payers, which was cut from the MVP.",
     afterLabel: "MY DECISION",
-    afterBody: "The payer name stays visible, with no chevron, so it doesn't look clickable.",
+    afterBody: "Keep the payer name visible, without the chevron.",
     image: "/images/devhub/prototype/payersnamemockup2.svg",
   },
   {
     num: "04",
     label: "Finding the Right Scopes Fast",
-    subtitle: "Search in both the create modal and the edit page",
-    reason:
-      "Every app needs a set of API scopes, permissions like tipalti.api.payee.read. There are dozens of them, with long names that look almost the same. In the legacy tool, developers picked them from a long checkbox list with no search, scanning line by line. I replaced it with a multi-select field with search, used in both the create modal and the edit page. Developers type part of a name and the list filters instantly. Selected scopes collapse into chips, and the full selection appears below in columns, so it's easy to review.",
     beforeLabel: "BEFORE",
-    beforeBody: "A long checkbox list with no search. Developers scanned dozens of near-identical names.",
+    beforeBody: "Dozens of near-identical names in a checkbox list, with no search.",
     afterLabel: "MY DECISION",
-    afterBody: "A searchable multi-select. Type part of a name, pick it, and review the full selection at a glance.",
+    afterBody: "A searchable multi-select, in both the create modal and the edit page.",
     image: "/images/devhub/crops/scopes.png",
     full: "/images/devhub/prototype/oldnew1.svg",
   },
@@ -142,15 +130,15 @@ const SOLUTIONS = [
 const TAKEAWAYS = [
   {
     title: "Scoping Is a Design Decision",
-    body: "Choosing what not to ship, and how to hide the gaps, shaped the MVP more than any single screen.",
+    body: "What we left out shaped the MVP more than any single screen.",
   },
   {
     title: "Every Cut Needs a UI Decision",
-    body: "When a feature is cut, the interface still has to handle its absence, like removing the chevron so the header doesn't promise switching.",
+    body: "Payer switching was cut, so the chevron had to go too.",
   },
   {
     title: "Decide What Shows at a Glance",
-    body: "Going from one app to many meant choosing what earns a spot on the card, and what waits for the app page.",
+    body: "Some details earn a spot on the card. The rest wait for the app page.",
   },
 ];
 
@@ -217,7 +205,7 @@ export default function CaseStudyDevHub() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-[#94A3B8] text-[17px] md:text-[20px] leading-relaxed max-w-xl mb-8"
               >
-                Tipalti's developer portal supported one app per developer, on a single page. As the sole designer, I redesigned it into a hub for multiple apps, then scoped it down to an MVP that could ship on deadline.
+                I turned a one-app developer portal into a hub for multiple apps, scoped to an MVP that could ship on deadline.
               </motion.p>
 
               {/* Project at a glance */}
@@ -287,7 +275,7 @@ export default function CaseStudyDevHub() {
           <SectionHeader
             eyebrow="The Process"
             title="How I Worked"
-            subtitle="I followed the Double Diamond: mapped the legacy tool's limits, defined the brief and the MVP cut, explored layouts and flows, and delivered four key decisions."
+            subtitle="From the legacy tool's limits to four key decisions."
           />
           <DoubleDiamondProcess phases={PROCESS_PHASES} accent="#FF4E7E" />
         </div>
@@ -303,10 +291,7 @@ export default function CaseStudyDevHub() {
               <SectionHeader as="h2" size="feature" eyebrow="Phase 01 · Discover" title="Where We Started: The Legacy Tool" className="mb-6" />
               <div className="space-y-4 max-w-xl">
                 <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  Tipalti’s legacy DevHub was built around one app and one developer. The whole product was a single app page.
-                </p>
-                <p className="font-body text-[#94A3B8] text-base leading-[1.7]">
-                  Developers couldn't run separate apps to test different integrations, and many needed help from Tipalti's team just to test an API connection. For a tool built for the product's most technical users, it did very little.
+                  The whole product was a single app page. Many developers needed Tipalti's help just to test an API connection.
                 </p>
               </div>
             </motion.div>
@@ -355,7 +340,7 @@ export default function CaseStudyDevHub() {
             size="feature"
             eyebrow="Phase 01 · Discover"
             title="Who Actually Uses DevHub?"
-            subtitle="Both are developers, not admins: one works inside the client's own team, the other builds the integration from outside."
+            subtitle="Two kinds of developers, one inside the client's team and one outside."
           />
           <div className="grid md:grid-cols-2 gap-8">
             {PERSONAS.map((p) => (
@@ -391,10 +376,10 @@ export default function CaseStudyDevHub() {
               <SectionHeader as="h3" size="feature" eyebrow="The Problem" title="The Brief, and What Changed" className="mb-7" />
               <div className="space-y-4">
                 <p className="font-body text-[#94A3B8] text-base leading-relaxed">
-                  The brief was to turn DevHub into a place where multiple developers manage multiple apps, including agency developers who work across several payers (client companies). At the same time, a second authorization type, Client credentials flow, was added alongside Authorization code flow, which changed how apps are created.
+                  The brief: let multiple developers manage multiple apps, across several payers (client companies), with a second authorization type.
                 </p>
                 <p className="font-body text-[#94A3B8] text-base leading-relaxed">
-                  Midway, the MVP deadline cut the scope to multiple apps only. My job became to decide what the first version shows, and make sure it doesn't feel cut or promise features that aren't there.
+                  Midway, the deadline cut the scope to multiple apps only. My job was to make the first version feel complete, without promising features that weren't there.
                 </p>
               </div>
             </motion.div>
@@ -404,15 +389,15 @@ export default function CaseStudyDevHub() {
                 {[
                   {
                     title: "One App, One Page",
-                    body: "No way to manage multiple apps, or run separate apps for different integrations.",
+                    body: "No way to run separate apps for different integrations.",
                   },
                   {
                     title: "Dependence on Support",
-                    body: "Developers needed help from Tipalti's team for basic API testing, which slowed integrations down.",
+                    body: "Basic API testing needed help from Tipalti's team.",
                   },
                   {
                     title: "Strict MVP Constraints",
-                    body: "Only multiple apps made the MVP. Team features and payer switching were cut for the deadline.",
+                    body: "Team features and payer switching were cut for the deadline.",
                   },
                 ].map((item, i) => (
                   <motion.div
@@ -457,11 +442,11 @@ export default function CaseStudyDevHub() {
                 {[
                   {
                     label: "Competitive Benchmarking",
-                    body: "Compared demos and walkthroughs of leading developer portals. They showed a consistent pattern for what belongs on an app card and what belongs on the app page, which shaped the DevHub home page.",
+                    body: "Leading developer portals shared a clear split between the app card and the app page.",
                   },
                   {
                     label: "Design System Alignment",
-                    body: "Built DevHub on Tipalti's modern Design System instead of patching the legacy UI, so it matches the rest of the product.",
+                    body: "Built on Tipalti's modern Design System instead of patching the legacy UI.",
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-5">
@@ -503,7 +488,7 @@ export default function CaseStudyDevHub() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <SectionHeader
             title="Key Design Decisions"
-            subtitle="As the sole designer, I made four decisions that shaped the MVP. Each one balanced what developers needed now against what the deadline allowed."
+            className="mb-12"
           />
 
           <div className="space-y-20 md:space-y-28">
@@ -516,11 +501,9 @@ export default function CaseStudyDevHub() {
                       <span className="inline-flex items-center font-label text-xs text-[#FF4E7E] bg-[#FF4E7E]/10 px-2.5 py-1 rounded-md border border-[#FF4E7E]/20 mb-3">
                         {sol.num}
                       </span>
-                      <h3 className="font-heading text-[#F1F5F9] text-[22px] tracking-[-0.02em] mb-1">
+                      <h3 className="font-heading text-[#F1F5F9] text-[22px] tracking-[-0.02em] mb-6">
                         {sol.label}
                       </h3>
-                      {sol.subtitle && <p className="text-sm text-[#94A3B8] mb-4">{sol.subtitle}</p>}
-                      {sol.reason && <p className="font-body text-[#94A3B8] text-base leading-relaxed mb-6">{sol.reason}</p>}
 
                       <div className="relative">
                         <div className="grid grid-cols-2 gap-3 md:gap-4">
