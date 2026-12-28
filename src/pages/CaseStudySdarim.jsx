@@ -190,7 +190,8 @@ const SOLUTIONS = [
     // legacy fallback
     painPoint: "Navigation relied on redundant tabs and ambiguous icons that hid core actions.",
     body: "Replaced redundant tabs with contextual filters and swapped ambiguous icons for clear text labels.",
-    image: "/images/sdarim/Text-First Navigation & Decluttering - filters@1x.svg",
+    image: "/images/sdarim/crops/filters.png",
+    full: "/images/sdarim/2.2.1 Abrechim List - Default@1x (3).png",
   },
   {
     icon: <Split size={18} />,
@@ -219,7 +220,8 @@ const SOLUTIONS = [
     afterBody: "Replaced the cluttered legacy profile view with a clean 3 tab structure. Collapsible accordion sections within each tab cut cognitive load and make specific information quick to find.",
     painPoint: "The legacy profile exposed too many fields and tabs at once, making it hard to navigate.",
     body: "Replaced the cluttered legacy profile view with a clean 3 tab structure. Collapsible accordion sections within each tab cut cognitive load and make specific information quick to find.",
-    image: "/images/sdarim/2.6.2 Avrechim List - Edit Avrech t Tab1@1x.png",
+    image: "/images/sdarim/crops/profile-tabs.png",
+    full: "/images/sdarim/2.3.1 .Avrechim List - Edit Avrech t Tab1@1x.png",
   },
   {
     icon: <Palette size={18} />,
@@ -231,7 +233,8 @@ const SOLUTIONS = [
     afterBody: "Consolidated the pie charts into one interactive chart with a toggle. Added quick access to attendance reports and a customizable shortcut area, so users can pin the features they use most and reach them from the home screen.",
     painPoint: "The legacy homepage was crowded with bulky graphs, and attendance reports sat behind several tabs, which made them hard to access.",
     body: "Consolidated the pie charts into one interactive chart with a toggle. Added quick access to attendance reports and a customizable shortcut area, so users can pin the features they use most and reach them from the home screen.",
-    image: "/images/sdarim/1.4.2 Home page - Shortcut added_1x.png",
+    image: "/images/sdarim/crops/home-shortcuts.png",
+    full: "/images/sdarim/1.1 Home Page_1x.png",
     prototypeUrl:
       "https://www.figma.com/proto/Wa7MyQVZa55sZ6DlO1Qsbd/Sdarim---New?node-id=43-12912&t=YSVNA9KN6vnLo1jW-1&scaling=scale-down&content-scaling=fixed&page-id=43%3A12911",
     prototypeLabel: "View Interactive Prototype",
@@ -425,7 +428,7 @@ export default function CaseStudySdarim() {
                 {
                   num: "04",
                   title: "Delivery & Handoff",
-                  desc: "Ran usability testing and prototyping feedback loops.",
+                  desc: "Prepared the final screens and interactive prototypes for handoff.",
                   color: "#B47AFF",
                   border: "border-[#B47AFF]/20",
                   glow: "rgba(180,122,255,0.25)",
@@ -936,7 +939,7 @@ export default function CaseStudySdarim() {
                     {solution.title === "Text First Navigation & Decluttering" ? (
                       <div
                         className="bg-white/[0.06]/70 border border-white/[0.08] rounded-2xl p-6 shadow-xs cursor-pointer group"
-                        onClick={() => setSurveyLightbox({ src: solution.image, alt: solution.title })}
+                        onClick={() => setSurveyLightbox({ src: solution.full ?? solution.image, alt: solution.title })}
                       >
                         <img
                           src={solution.image}
@@ -983,7 +986,7 @@ export default function CaseStudySdarim() {
                       <div className="space-y-4">
                         <div
                           className="rounded-xl overflow-hidden shadow-lg border border-white/[0.08] cursor-pointer group bg-[#111827]"
-                          onClick={() => setSurveyLightbox({ src: solution.image, alt: solution.title })}
+                          onClick={() => setSurveyLightbox({ src: solution.full ?? solution.image, alt: solution.title })}
                         >
                           <img
                             src={solution.image}
@@ -1208,7 +1211,7 @@ export default function CaseStudySdarim() {
 
       {/* ── Key Takeaways ── */}
       <div id="reflection" className="scroll-mt-20">
-      <TakeawayGrid items={TAKEAWAYS} accent="#B47AFF" numbered />
+      <TakeawayGrid items={TAKEAWAYS} accent="#B47AFF" numbered measureNext="How long it takes to add a new Avrech, which shortcuts users pin to the home screen, and the same three survey questions, asked again after launch." />
       </div>
 
       <MoreProjects currentSlug="/case-study/sdarim" />

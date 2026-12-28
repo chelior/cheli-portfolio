@@ -96,7 +96,8 @@ const SOLUTIONS = [
     beforeBody: "One app, one page. No way to run separate apps for different integrations.",
     afterLabel: "MY DECISION",
     afterBody: "A home page of app cards, sized for the few apps each developer has at launch.",
-    image: "/images/devhub/devhub - my apps.png",
+    image: "/images/devhub/crops/app-cards.png",
+    full: "/images/devhub/devhub - my apps.png",
   },
   {
     num: "02",
@@ -108,7 +109,8 @@ const SOLUTIONS = [
     beforeBody: "One flow type with one fixed set of settings.",
     afterLabel: "MY DECISION",
     afterBody: "One creation modal for both flows. The fields change with the flow type.",
-    image: "/images/devhub/9d97eb3bc_2createapppopup.svg",
+    image: "/images/devhub/crops/create-app.png",
+    full: "/images/devhub/9d97eb3bc_2createapppopup.svg",
   },
   {
     num: "03",
@@ -132,7 +134,8 @@ const SOLUTIONS = [
     beforeBody: "A long checkbox list with no search. Developers scanned dozens of near-identical names.",
     afterLabel: "MY DECISION",
     afterBody: "A searchable multi-select. Type part of a name, pick it, and review the full selection at a glance.",
-    image: "/images/devhub/prototype/oldnew1.svg",
+    image: "/images/devhub/crops/scopes.png",
+    full: "/images/devhub/prototype/oldnew1.svg",
   },
 ];
 
@@ -546,7 +549,7 @@ export default function CaseStudyDevHub() {
                   <motion.div className={`${i % 2 === 1 ? "lg:order-1" : ""} self-center w-full`}>
                     <div
                       className="rounded-2xl overflow-hidden border border-white/[0.07] bg-slate-900/40 backdrop-blur-sm p-4 md:p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] cursor-pointer group hover:border-[#FF4E7E]/30 transition-colors duration-300"
-                      onClick={() => sol.image && setLightbox({ src: sol.image, alt: sol.label })}
+                      onClick={() => sol.image && setLightbox({ src: sol.full ?? sol.image, alt: sol.label })}
                     >
                       <img
                         src={sol.image}
@@ -607,7 +610,7 @@ export default function CaseStudyDevHub() {
 
       {/* ── Key Takeaways ── */}
       <div id="reflection" className="scroll-mt-20">
-      <TakeawayGrid items={TAKEAWAYS} accent="#FF4E7E" numbered />
+      <TakeawayGrid items={TAKEAWAYS} accent="#FF4E7E" numbered measureNext="How many apps each developer creates, how long it takes to set one up, and how many support requests are about basic API testing." />
       </div>
 
       <MoreProjects currentSlug="/case-study/dev-hub" />

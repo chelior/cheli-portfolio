@@ -4,7 +4,8 @@ import SectionHeader from "@/components/portfolio/SectionHeader";
 // The "Key Takeaways" section repeated on every case study: a header plus a
 // grid of icon + title + body cards. Column count follows the item count (2
 // or 3) rather than being hardcoded, since case studies land on either.
-export default function TakeawayGrid({ items, accent, headingSize = "standard", numbered = false }) {
+// `measureNext` (optional) adds a closing "What I'd Measure Next" line.
+export default function TakeawayGrid({ items, accent, headingSize = "standard", numbered = false, measureNext }) {
   const cols = items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
   return (
@@ -29,6 +30,15 @@ export default function TakeawayGrid({ items, accent, headingSize = "standard", 
             </div>
           ))}
         </div>
+
+        {measureNext && (
+          <div className="mt-12 pt-8 border-t border-white/[0.08]">
+            <h3 className="font-label text-[11px] tracking-widest uppercase text-[#F8FAFC]/45 mb-3">
+              What I'd Measure Next
+            </h3>
+            <p className="font-body text-[#94A3B8] text-base leading-[1.7] max-w-[660px]">{measureNext}</p>
+          </div>
+        )}
       </div>
     </section>
   );

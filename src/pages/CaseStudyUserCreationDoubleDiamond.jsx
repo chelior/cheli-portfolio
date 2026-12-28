@@ -152,7 +152,8 @@ const USER_CREATION_SOLUTIONS = [
         },
         {
           label: "After: New Modal",
-          image: "/images/user-creation/newmodal.svg",
+          image: "/images/user-creation/crops/role-disclosure.png",
+          full: "/images/user-creation/newmodal.svg",
           alt: "New modal on a single screen: organization fields revealed inline",
           badge: "Single screen modal: progressive disclosure",
           tone: "accent",
@@ -208,7 +209,7 @@ const ITERATIONS = [
 const TAKEAWAYS = [
   {
     title: "Stop Making Everyone Pay for One Role",
-    body: "Only Approvers needed extra fields, yet a wizard with four steps pulled everyone through. A single screen cut setup to about 30 seconds.",
+    body: "Only Approvers needed extra fields, yet a wizard with four steps pulled everyone through. A single screen now replaces all four.",
   },
   {
     title: "Design for a Side Task, Not a Heavy Flow",
@@ -279,7 +280,7 @@ function SolutionTabbedPreview({ preview, onOpenLightbox }) {
         id={`sol-panel-${active}`}
         aria-labelledby={`sol-tab-${active}`}
         className="rounded-2xl border border-white/[0.07] bg-slate-900/40 backdrop-blur-sm overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)] cursor-pointer group hover:border-[#F17E63]/30 transition-colors duration-300"
-        onClick={() => onOpenLightbox({ src: tab.image, alt: tab.alt })}
+        onClick={() => onOpenLightbox({ src: tab.full ?? tab.image, alt: tab.alt })}
       >
         {/* Contextual status badge */}
         <div className="flex items-center gap-3 px-4 md:px-5 py-3 border-b border-white/[0.06]">
@@ -391,7 +392,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-[#94A3B8] text-[17px] md:text-[20px] lg:text-[18px] xl:text-[19px] 2xl:text-[20px] leading-relaxed max-w-[660px] mb-8"
               >
-                Adding a user is a quick, secondary task for Finance (smaller companies) and IT admins (larger ones). It's not their main job. Only the Approver role needed extra fields, but the flow ran everyone through four steps for them. We cut it to one screen and about 30 seconds.
+                Adding a user is a quick, secondary task for Finance (smaller companies) and IT admins (larger ones). It's not their main job. Only the Approver role needed extra fields, but the flow ran everyone through four steps for them. We cut four screens down to one.
               </motion.p>
 
               {/* Project at a glance */}
@@ -949,7 +950,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
       <PrototypeSection
         headingSize="feature-lg"
         title="The Unified Flow: Designed for Speed and Certainty"
-        subtitle="We combined the entire setup into one continuous screen instead of a rigid wizard. Complex settings only appear when relevant, cutting admin setup time down to 30 seconds."
+        subtitle="We combined the entire setup into one continuous screen instead of a rigid wizard. Complex settings only appear when relevant, so admins fill in one screen instead of four."
         instructions={
           <>
             This is a fully interactive prototype: click the{" "}
@@ -982,7 +983,7 @@ export default function CaseStudyUserCreationDoubleDiamond() {
 
       {/* ── 6. Reflection & Next Steps ── */}
       <div id="reflection" className="scroll-mt-20">
-      <TakeawayGrid items={TAKEAWAYS} accent="#F17E63" headingSize="feature-lg" numbered />
+      <TakeawayGrid items={TAKEAWAYS} accent="#F17E63" headingSize="feature-lg" numbered measureNext="How many admins finish adding a user once they open the modal, how long it takes them, and whether approvers and other roles differ." />
       </div>
 
       <MoreProjects currentSlug="/case-study/user-creation" />
